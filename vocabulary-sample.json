@@ -1,0 +1,42 @@
+{
+ "_howToUse": [
+  "Put a vocabulary list like this one inside library.json (beside shelfTitle, lectures and books), and every visitor's typewriter learns its words.",
+  "Each domain needs an id, a name and its terms. A group gathers domains under one heading in the Descriptions menu; spec marks specialty terms, which stay out of the core lexicon.",
+  "Each term is [term, definition] or [term, definition, flags]. The flag epo keeps an eponym's capital letter. The definition is what the card shows; words that would give the answer away are blanked automatically.",
+  "A domain whose id matches one already in the lexicon (gait, skin-lesions, wounds and so on) adds its terms to that domain instead of starting a new one.",
+  "On its own, the typewriter also reads a lexicon.json kept beside writing-machine.html, and the drawer can bring in a file like this one by hand."
+ ],
+ "vocabulary": [
+  {
+   "id": "derm-deep",
+   "group": "Specialty: dermatology",
+   "name": "Dermatology: deeper terms",
+   "spec": true,
+   "terms": [
+    [
+     "Poikiloderma",
+     "Mottled patches of atrophy, telangiectasia and pigment change, all together."
+    ],
+    [
+     "Livedo racemosa",
+     "A broken, irregular, net-like violaceous pattern that does not fade with warming."
+    ],
+    [
+     "Koebner phenomenon",
+     "New lesions appearing along a line of skin trauma, such as a scratch.",
+     "epo"
+    ]
+   ]
+  },
+  {
+   "id": "gait",
+   "name": "Gait",
+   "terms": [
+    [
+     "Magnetic gait",
+     "Feet seem stuck to the floor; short, shuffling steps that struggle to lift off, as in normal-pressure hydrocephalus."
+    ]
+   ]
+  }
+ ]
+}
