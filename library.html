@@ -2315,7 +2315,8 @@ function buildCase(id, wall, origin, len, units, depth, cupboards) {
   const rowsOut = [];
   for (let u = 0; u < units; u++) {
     const x0 = p + u * (wu + p);
-    if (cupboards) {
+    if (cupboards && id === 'BR' && u === 0) Object.assign(TW_CUP, { F, x0, wu, depth });   // this cupboard's door opens, so it is built apart
+    else if (cupboards) {
       put(G.cbox(wu - 0.006, 0.455, 0.024, 0.005, u), x0 + wu / 2, 0.385, depth - 0.012, [0.92, 0.88, 0.84]);
       put(G.cbox(wu - 0.13, 0.32, 0.02, 0.012, u + 0.5), x0 + wu / 2, 0.385, depth + 0.006, [1.1, 1.05, 1.0]);
       Bt('brass').add(G.sphere(0.014, 10, 7), M4.mul(F, T(x0 + wu / 2 + (u % 2 ? -1 : 1) * (wu / 2 - 0.05), 0.4, depth + 0.012)));
@@ -3414,7 +3415,7 @@ function placeShelfObjects() {
   put('BR:0:5', 0.7, M => decorObject('plant', M, mulberry32(4)));
   put('BR:0:2', 0.15, M => decorObject('casket', M, Math.random));
   put('BR:0:4', 0.62, M => buildBust(M));
-  put('BR:0:1', 0.43, M => buildTypewriterProp(M));   // the typewriter: the low shelf above the cupboard, to the right of the window
+  buildTwCupboard();   // the typewriter, kept in the cupboard to the right of the window
   // the hidden compartment: a niche behind a hinged panel of false books
   const row = rowById(PANEL.row), F = row.F;
   const dk = new Batch(); dk.add(G.box(0.4, row.h, 0.2), M4.mul(F, T(row.x0 + PANEL.x0 + 0.2, row.yb + row.h / 2, 0.12)));
@@ -4766,6 +4767,7 @@ function act(name, p) {
     case 'unmarked': { const b = LIB.books.get('seed-unmarked'); if (b) openReader(b, {}); return; }
     case 'philosophy': { if (CAM.vname === 'bust' || FALLBACK) return openPhilosophy(); goView('bust', { done: openPhilosophy }); return; }
     case 'typewriter': return TWB.act();
+    case 'twcupboard': return twCupboardAct();
     case 'chronicle': { const b = LIB.books.get('seed-chronicle'); if (b) openReader(b, {}); return; }
   }
 }
@@ -4804,7 +4806,7 @@ function setupInput(cv) {
     if (PTR.down) {
       PTR.moved += Math.abs(dx) + Math.abs(dy);
       if (PTR.moved > 6 && !CAM.trans) {
-        if (TWT.on) { TWT.orbitT.yaw = clamp(TWT.orbitT.yaw - dx * 0.006, -0.8, 0.8); TWT.orbitT.pitch = clamp(TWT.orbitT.pitch + dy * 0.005, 0.1, 1.1); return; }   // the mouse walks round the machine
+        if (TWT.on) { TWT.yaw = clamp(TWT.yaw - dx * 0.006, -0.8, 0.8); TWT.dp = clamp(TWT.dp + dy * 0.004, -0.4, 0.5); return; }   // the mouse walks round the machine
         const k = (CAM.fov / CAM.zoom) / rect.height * 1.1, V = VIEWS[CAM.vname], lim = V ? V.lim : [PI, 1.2];
         if (CAM.vname === 'telescope') { CAM.lookT[0] = clamp(CAM.lookT[0] + dx * k, -0.75 - CAM.yaw, 0.75 - CAM.yaw); CAM.lookT[1] = clamp(CAM.lookT[1] + dy * k, 0.02 - CAM.pitch, 1.08 - CAM.pitch); }
         else { CAM.lookT[0] = CAM.vname === 'free' ? CAM.lookT[0] + dx * k : clamp(CAM.lookT[0] + dx * k, -lim[0], lim[0]);
@@ -4820,7 +4822,7 @@ function setupInput(cv) {
     if (PTR.moved <= 6 && !CAM.trans && !UI_modal()) { const hit = pickAt(e.clientX, e.clientY); onPick(hit); }
   });
   cv.addEventListener('pointerleave', () => { setHover(null); UI_label(null); CAM.parT = [0, 0]; });
-  cv.addEventListener('wheel', e => { e.preventDefault(); if (TWT.on) { TWT.orbitT.dist = clamp(TWT.orbitT.dist * (e.deltaY > 0 ? 1.08 : 0.93), 0.35, 1.6); return; } CAM.zoomT = clamp(CAM.zoomT * (e.deltaY > 0 ? 0.92 : 1.08), CAM.vname === 'telescope' ? 0.5 : 0.8, CAM.vname === 'telescope' ? 4 : 1.9); }, { passive: false });
+  cv.addEventListener('wheel', e => { e.preventDefault(); if (TWT.on) { TWT.zoom = clamp(TWT.zoom * (e.deltaY > 0 ? 1.08 : 0.93), 0.6, 1.6); return; } CAM.zoomT = clamp(CAM.zoomT * (e.deltaY > 0 ? 0.92 : 1.08), CAM.vname === 'telescope' ? 0.5 : 0.8, CAM.vname === 'telescope' ? 4 : 1.9); }, { passive: false });
   window.addEventListener('keydown', e => {
     if (UI_modal() || isTyping()) return;
     const k = e.key;
@@ -5958,7 +5960,36 @@ const TWR_CSS = ":host{--ink:#2b1d12;--ink2:#5a4330;--parch:#efe3c6;--gold:#b892
 const TWR_HUD = "<div id=\"hud\">\n  <section id=\"card\" aria-label=\"What to type\">\n    <div class=\"cmeta\"><span class=\"ltitle\"></span><span class=\"lprog\"></span></div>\n    <div class=\"cdesc\"></div>\n    <div class=\"copts\"></div>\n    <div class=\"crow\"><div class=\"chands\"></div><div class=\"cmain\"><div class=\"cword\" aria-hidden=\"true\"></div><div class=\"cfinger\"></div></div><div class=\"cpad\"></div></div>\n    <div class=\"cline\" aria-hidden=\"true\"></div>\n    <div class=\"cnote\"></div>\n    <div id=\"live\" class=\"sr\" aria-live=\"polite\"></div>\n  </section>\n  <aside id=\"plaque\" aria-label=\"Your score\">\n    <div class=\"pts\"><div class=\"odo\" aria-hidden=\"true\"></div><span class=\"plab\">points</span></div>\n    <div class=\"stats\">\n      <div><b class=\"wpm\">0</b><span>words a minute</span></div>\n      <div><b class=\"acc\">100%</b><span>accuracy</span></div>\n      <div><b class=\"streak\">0</b><span>in a row<i class=\"mult\">\u00d71</i></span></div>\n      <div class=\"trow\"><b class=\"terms\">0 of 0</b><span>right this round</span></div>\n    </div>\n  </aside>\n  <nav id=\"controls\" aria-label=\"Controls\"></nav>\n  <div id=\"caption\" role=\"status\" aria-live=\"polite\"></div>\n</div>\n";
 const twrMake = LX => {
 
+const SANS = 'Futura,"Century Gothic","Avenir Next","Gill Sans","Helvetica Neue",Arial,sans-serif';   // the lettering on the keys
 const DESK_Y = 0.76;   // the old desk's height: kept only so the machine's measurements read as they were written
+const S = { mats: {}, tex: {} }, R = { quad: LX.quad(), shDirty: false };   // the machine's own materials and textures, apart from the library's
+// replace part of a canvas texture (the library's texture upload is the same as the machine's, so this matches it)
+function texSub(t, src, x, y, mips = true) {
+  gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, x, t.h - y - src.height, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+}
+function batchSet() { const B = {}; B.add = (k, g, M, c) => { (B[k] || (B[k] = new Batch())).add(g, M || M4.I(), c); }; return B; }
+function flushSet(B, model = M4.I(), target = null) {
+  for (const k in B) { if (k === 'add') continue; const b = B[k]; if (b.empty) continue; const d = draw(mesh(b), S.mats[k], model); if (target) target.push(d); }
+}
+// the materials the machine shared with its old room, made again here for the machine alone
+function borrowedMaterials() {
+  const m = S.mats, cv = canvas(128, 128), x = cv.getContext('2d'), id = x.createImageData(128, 128), r = mulberry32(11);
+  for (let i = 0; i < 128 * 128; i++) { const v = 236 + r() * 19; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
+  x.putImageData(id, 0, 0); S.tex.crinkle = texCanvas(cv, { repeat: true });
+  m.chrome = SM([], { uColor: lin3('#d2d4d7'), uRough: 0.27, uMetal: 1, uEnvI: 0.9 });
+  m.nickel = SM([], { uColor: lin3('#c2bbab'), uRough: 0.32, uMetal: 1, uEnvI: 0.85 });
+  m.steel = SM([], { uColor: lin3('#aeb2b6'), uRough: 0.26, uMetal: 1, uEnvI: 1.05 });
+  m.rubber = SM([], { uColor: lin3('#151515'), uRough: 0.56, uEnvI: 0.35, uSpecK: 0.6 });
+  m.bakelite = SM([], { uColor: lin3('#0c0908'), uRough: 0.18, uCoat: 0.8, uEnvI: 0.8 });
+  m.felt = SM([], { uColor: lin3('#122016'), uRough: 1.0, uSheen: 0.6, uWrap: 0.3, uEnvI: 0.02, uSpecK: 0.1 });
+  m.redMark = SM([], { uColor: lin3('#8e1c15'), uRough: 0.45, uEnvI: 0.3 });
+  m.enamel = SM(['USE_MAP', 'USE_BUMP'], { uMap: S.tex.crinkle, uColor: lin3('#0b0a0a'), uRough: 0.3, uBump: 0, uCoat: 1, uEnvI: 1.0, uUvS: [1 / 0.13, 1 / 0.13] });
+  m.enamelIn = SM([], { uColor: lin3('#090808'), uRough: 0.6, uEnvI: 0.2 });
+  m.ring = SM([], { uColor: [0, 0, 0], uRough: 1, uEnvI: 0 });   // the key-glow rings stay hidden at the library's desk
+}
 
 'use strict';
 /* ============================================================
@@ -6644,7 +6675,6 @@ function fiberPattern() {
   return c;
 }
 function paperFresh() {
-  PAPER.dirty = true;
   const W = PAGE.cvW, H = PAGE.cvH, x = PAPER.x;
   x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.filter = 'none';
   x.fillStyle = '#f1e9d6'; x.fillRect(0, 0, W, H);
@@ -8499,82 +8529,12 @@ if (false) {
 
 
 /* ============================================================
-   In the library: the library draws the desk and the machine; this keeps the mechanism, the words and the card
+   In the library: the machine is built into the library's scene and drawn by its renderer, on its desk, in its light
    ============================================================ */
-(function () {   // the space bar and the typebars become plain records: the mechanism keeps time with them, the library shows them
-  const k = { id: 'space', kind: 'space', x: 0, y: SPACEBAR.y, z: SPACEBAR.z, r: 0.006, finger: 5, p: 0, down: false, depth: 0.0058 };
-  KEY.set('space', k); TW.space = k;
-  for (const kk of KEYS) { kk.p = 0; kk.down = false; if (kk.kind === 'char') { kk.bar = { t: -1, key: kk, th: 0 }; TW.bars.push(kk.bar); } }
-  TW.hammer = { t: -1 }; TW.lever = { swing: 0 };
-})();
-function keyTap(k, hold = 0.07) { if (k) k.tapT = Math.max(k.tapT || 0, hold); }
-function bellCheck() { if (!MECH.rung && MECH.col >= MECH.BELL) { MECH.rung = true; AUDIO.bell(); mechEmit({ type: 'bell' }); } }
-function keyAnim(k, dt) {
-  if (!k) return false;
-  if (k.tapT > 0) k.tapT -= dt;
-  let target = (k.down || k.tapT > 0) ? 1 : 0;
-  if ((k.id === 'shiftL' && (MECH.shiftL || (MECH.autoShift > 0 && MECH.autoSide === 'L'))) || (k.id === 'shiftR' && (MECH.shiftR || (MECH.autoShift > 0 && MECH.autoSide === 'R'))) || (k.id === 'lock' && MECH.lock)) target = k.id === 'lock' ? 0.85 : 1;
-  const p0 = k.p || 0; k.p = p0 + (target - p0) * (1 - Math.exp(-dt * (target > p0 ? 75 : 30)));
-  return Math.abs(k.p - p0) > 1e-5;
-}
-function mechUpdate(dt) {
-  let moving = false;
-  for (const k of KEYS) if (keyAnim(k, dt)) moving = true;
-  if (keyAnim(TW.space, dt)) moving = true;
-  for (const b of TW.bars) if (b.t >= 0) {
-    moving = true; const t0 = b.t; b.t += dt / BAR_DUR;
-    if (!b.half && t0 < IMPACT && b.t >= IMPACT) barImpact(b);
-    if (b.half && t0 < IMPACT && b.t >= IMPACT) AUDIO.thud();
-    if (b.t >= 1) b.t = -1;
-  }
-  for (let i = MECH.esc.length - 1; i >= 0; i--) { const e = MECH.esc[i]; e.t -= dt; if (e.t <= 0) { MECH.carCol = e.col; MECH.esc.splice(i, 1); AUDIO.escape(); } }
-  if (MECH.ret) {
-    const r = MECH.ret; r.t += dt; moving = true;
-    const k = clamp((r.t - 0.05) / r.dur, 0, 1);
-    MECH.carX = lerp(r.x0, r.x1, k * k * (2.2 - 1.2 * k));
-    if (k >= 1 && !r.done) { r.done = true; r.tEnd = r.t; AUDIO.carriageStop(); mechEmit({ type: 'stopped' }); }
-    if (r.done) { const u = r.t - r.tEnd; MECH.carX = r.x1 + 0.0011 * Math.sin(u * 70) * Math.exp(-u * 30); if (u > 0.22) { MECH.ret = null; MECH.carX = r.x1; } }
-  } else {
-    const tx = colX(MECH.carCol), nx = MECH.carX + (tx - MECH.carX) * (1 - Math.exp(-dt * 62));
-    if (Math.abs(nx - MECH.carX) > 1e-7) moving = true; MECH.carX = nx;
-  }
-  if (MECH.autoShift > 0) MECH.autoShift -= dt;
-  MECH.vibT -= dt;
-  if (MECH.feed) { const f = MECH.feed; f.t += dt / f.dur; moving = true; paperSetFeed(lerp(f.from, f.to, easeOut(Math.min(1, f.t)))); if (f.t >= 1) MECH.feed = null; }
-  if (MECH.page) {
-    const P = MECH.page; P.t += dt; moving = true;
-    if (P.phase === 0) {
-      const k = Math.min(1, P.t / 1.15); paperSetFeed(P.from + easeIO(k) * (PAGE.H + 0.33 - P.from));
-      if (k >= 1) { P.phase = 1; P.t = 0; pileAdd(); paperFresh(); MECH.line = 0; MECH.col = 0; MECH.carCol = 0; MECH.rung = false; paperSetFeed(-0.08); AUDIO.feedRun(0.9); }
-    } else { const k = Math.min(1, P.t / 0.95); paperSetFeed(-0.08 + easeOut(k) * (PAGE.top + 0.08)); if (k >= 1) { const cb = P.cb; MECH.page = null; cb && cb(); } }
-  }
-  if (MECH.queue.length && !MECH.ret && !MECH.page) {   // the machine typing by itself
-    MECH.qT -= dt;
-    if (MECH.qT <= 0) {
-      const a = MECH.queue.shift();
-      if (a.kind === 'return') { mechReturn(); GHOST.autoPress('\n'); MECH.qT = 0.5; }
-      else if (a.kind === 'call') { a.fn(); MECH.qT = 0; }
-      else if (a.kind === 'back') { mechBack(); MECH.qT = MECH.qRate; }
-      else {
-        const ch = a.ch;
-        if (ch === ' ') { mechSpace(); GHOST.autoPress(' '); }
-        else { const k = CHAR_KEY.get(ch); if (k && ch !== k.lo) { MECH.autoShift = 0.16; MECH.autoSide = leftHanded(k) ? 'R' : 'L'; } mechStrike(ch, { red: a.red }); GHOST.autoPress(ch); }
-        MECH.qT = MECH.qRate * (0.65 + Math.random() * 0.7);
-      }
-    }
-  }
-  MECH.moving = moving;
-}
-// the sheet: the same ink on the same paper, drawn in 2D; the library shows the part above the printing line
-function paperInit() { PAPER.cv = canvas(PAGE.cvW, PAGE.cvH); PAPER.x = PAPER.cv.getContext('2d'); paperFresh(); }
-function paperUpload() { PAPER.dirty = true; }
-function paperUploadAll() { PAPER.dirty = true; }
-function paperSetFeed(yS) { PAPER.yS = yS; PAPER.dirty = true; }
-function inkChar(ch, col, line, opt = {}) { if (!ch || ch === ' ') return; if (!opt.replay) recStrike(ch, col, line, opt); inkOnto(PAPER.x, PAGE.pxm, ch, col, line, opt); PAPER.dirty = true; }
 // what belonged to the old room only
-function setGlow() { } function glowUpdate() { } function setBlankKeys() { } function setFinish() { }
+function setGlow() { } function glowUpdate() { }
 function pileBuild() { } function pileTop() { } function genPageTex() { } function twxSync() { } function hudHeight() { }
-function goView(name) { if (VIEWS[name]) CAM.vname = name; }
+function goView(name) { if (VIEWS[name]) CAM.vname = name; LX.event('view', { name }); }   // the library moves its own camera
 // keeping and asking: straight into the library, no frame between
 async function kvInit() { KV.kind = 'library'; }
 async function kvGet(key) { return LX.sGet('tw:' + key); }
@@ -8582,12 +8542,18 @@ async function kvSet(key, val) { return LX.sSet('tw:' + key, String(val)); }
 async function kvDel(key) { return LX.sDel('tw:' + key); }
 async function brCall(op, args = {}) { return LX.request(op, args); }
 function brSend(ev, args = {}) { LX.event(ev, args); }
-function update(dt) { T_ALL += dt; mechUpdate(dt); ghostUpdate(dt); hudScore(); }
+function update(dt) { T_ALL += dt; mechUpdate(dt); ghostUpdate(dt); nodeUpdate(TW.root); hudScore(); }
 let TWR_READY = false;
+function twrBuild() {
+  borrowedMaterials(); buildTypewriter(); paperInit(); mechReset();
+  const kc = S.mats.keycap; if (kc && kc.u) { kc.u.uRough = 0.26; kc.u.uCoat = 0.15; kc.u.uEnvI = 0.35; kc.u.uSpecK = 0.5; }   // softer key tops: they should not glint
+  const lv = S.mats.lever; if (lv && lv.u) { lv.u.uRough = 0.5; lv.u.uEnvI = 0.3; }   // softer key tops: they should not glint
+  return TW.root;
+}
 async function twrInit() {
   UI.intro = false;
   try { await progLoad(); } catch (e) { console.warn(e); }
-  paperInit(); mechReset();
+  setFinish(PROG.settings.finish); if (PROG.settings.blank) setBlankKeys(true);
   DESC.deck = DECK[PROG.settings.deck] ? PROG.settings.deck : 'core';
   buildHud();
   addEventListener('resize', debounce(layoutVars, 150)); addEventListener('blur', releaseAll);
@@ -8596,8 +8562,10 @@ async function twrInit() {
   TWR_READY = true;
 }
 return {
+  build: twrBuild, place(M) { TW.root.local.set(M); nodeUpdate(TW.root); },
   init: twrInit, get ready() { return TWR_READY; }, update, keydown: onKeyDown, keyup: onKeyUp, releaseAll,
-  enter() { AUDIO.vol = LX.volume(); AUDIO.enable(LX.sound()); layoutVars(); },
+  wake() { if (!LX.sound()) return; AUDIO.vol = LX.volume(); if (!AUDIO.on) AUDIO.enable(true); if (AUDIO.ctx && AUDIO.ctx.state === 'suspended') AUDIO.ctx.resume(); },
+  enter() { layoutVars(); },
   mode(m) { if (m === 'type') { if (SESSION.mode !== 'manuscript') msFree(); } else if (SESSION.mode === 'manuscript' || (TUT.state === 'idle' && DESC.state === 'idle')) startDescribe(PROG.settings.deck || 'core'); layoutVars(); },
   addToManuscript() { openManuscript({ carry: true }); },
   leave() { releaseAll(); if (MS.bookId) msSave(); if (UI.modal) closeModal(); },
@@ -8611,7 +8579,7 @@ return {
   openPages() { openPages(); },
   resetRecord() { PROG.lessons = {}; PROG.keys = {}; PROG.terms = {}; PROG.focus = []; PROG.last = 0; PROG.total = { points: 0, lessons: 0 }; progSave(); },
   sim(sec, dt = 1 / 60) { for (let t = 0; t < sec; t += dt) update(dt); },
-  KEYS, KEY, TW, MECH, PAPER, PAGE, TERMS, DECK, SESSION, VOCAB, get PILE() { return PILE; }, get MS() { return MS; }, get TUT() { return TUT; }, get DESC() { return DESC; }, get PROG() { return PROG; }, get UI() { return UI; },
+  KEYS, KEY, TW, MECH, PAPER, PAGE, TERMS, DECK, SESSION, VOCAB, AUDIO, get PILE() { return PILE; }, get MS() { return MS; }, get TUT() { return TUT; }, get DESC() { return DESC; }, get PROG() { return PROG; }, get UI() { return UI; },
   startDescribe, desExpected, startLesson, msBegin, openManuscript, pageText, inDescribe,
 };
 
@@ -8624,196 +8592,91 @@ return {
 // The writing machine's mechanism, words, lessons, card and sound live in their own scope above (twrMake),
 // and this block shows what they do: each key goes down as far as its key does, the carriage follows its carriage,
 // and the sheet is a window onto its page, from the printing line up.
-const TWB = { node: null, M: null, parts: [], keyNodes: new Map(), keyMap: new Map(), space: null, pick: null, shelfP: null, deskP: [0, DESK.top, -3.5], deskS: 1.15, onDesk: false, anim: null,
+const TWB = { node: null, M: null, machine: null, pick: null, shelfP: null, outP: null, shelfS: 0.75, deskP: [0, DESK.top, -3.56], deskS: 1.05, onDesk: false, anim: null,
   host: null, root: null, dirty: false, lastBookId: null, lastChId: null };
-const TWT = { on: false, mode: 'type', orbit: { yaw: 0, pitch: 0.5, dist: 1.05 }, orbitT: { yaw: 0, pitch: 0.5, dist: 1.05 }, rect: [0, 0, 0, 0], carX: 0, frameEl: null, ctl: null };
-VIEWS.twtype = { pos: [0, 1.2, -2.95], target: [0, 0.95, -3.52], lim: [0.8, 0.6], label: 'the typewriter' };
+// the machine's own views, measured from the machine: around the desk, at the keys (the one it was made for), close to the page, the page close
+const TW_VIEWS = [{ at: [0, 0.09, -0.02], d: 1.1, pitch: 0.5, fov: 0.7 }, { at: [0, 0.09, -0.02], d: 0.729, pitch: 0.5, fov: 0.7 },
+  { at: [0, 0.175, -0.07], d: 0.4245, pitch: 0.262, fov: 0.5 }, { at: [0, 0.17, -0.05], d: 0.2097, pitch: 0.583, fov: 0.42 }];
+const TWT = { on: false, mode: 'type', vi: 1, back: 1, yaw: 0, dp: 0, zoom: 1, cur: null, rect: [0, 0, 0, 0], frameEl: null, ctl: null };
+// the cupboard below the window shelf: its door opens apart from the rest of the woodwork, and the machine waits inside
+const TW_CUP = { F: null, x0: 0, wu: 0, depth: 0, H: null, door: null, phi: 0, phiT: 0, open: 1.85, done: null, pick: null };
+VIEWS.twcup = { pos: [1.25, 1.02, -2.92], target: [2.06, 0.36, -4.2], lim: [0.6, 0.45], label: 'the cupboard' };
+VIEWS.twtype = { pos: [0, 1.2, -2.95], target: [0, 0.86, -3.56], lim: [0.8, 0.6], label: 'the typewriter' };
 const TW_FONT = '"Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace';
 const TW_SANS = 'Futura, "Century Gothic", "Helvetica Neue", Helvetica, Arial, sans-serif';
-function twKeyAtlas(labels) { // round key tops: black glass with a white letter; two plain swatches for the caps and their rims
-  const cols = 16, rows = 4, S0 = 64, cv = canvas(cols * S0, rows * S0), x = cv.getContext('2d');
-  labels.forEach((t, i) => {
-    const cx = (i % cols) * S0 + S0 / 2, cy = Math.floor(i / cols) * S0 + S0 / 2;
-    const g = x.createRadialGradient(cx - 9, cy - 11, 2, cx, cy, 30); g.addColorStop(0, '#2a2928'); g.addColorStop(0.6, '#121111'); g.addColorStop(1, '#070707');
-    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 30, 0, TAU); x.fill();
-    x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = 1.2; x.beginPath(); x.arc(cx, cy, 26, 0, TAU); x.stroke();
-    x.fillStyle = '#ece6d6'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = t.length > 1 ? `700 ${t.length > 4 ? 11 : 13}px ${TW_SANS}` : `700 31px ${TW_SANS}`; x.fillText(t, cx, cy + 1);
-    x.fillStyle = 'rgba(255,255,255,0.10)'; x.beginPath(); x.ellipse(cx - 8, cy - 14, 11, 5, -0.5, 0, TAU); x.fill();
-  });
-  x.fillStyle = '#0d0c0c'; x.fillRect(14 * S0, 3 * S0, S0, S0);
-  const sg = x.createLinearGradient(15 * S0, 3 * S0, 16 * S0, 4 * S0); sg.addColorStop(0, '#d8dbe0'); sg.addColorStop(1, '#8e9298'); x.fillStyle = sg; x.fillRect(15 * S0, 3 * S0, S0, S0);
-  return { tex: texCanvas(cv, { repeat: false, mips: true }), cols, rows };
+// the machine in its cupboard: the writing machine's own, built into the library's scene and drawn by its renderer
+function buildTwCupboard() {
+  const C = TW_CUP; if (!C.F) return;
+  C.H = M4.mul(C.F, T(C.x0 + C.wu, 0, C.depth));   // the hinge, down the door's right edge: it swings clear of the stone beside the window
+  C.open = M4.tp(T(0, 0, 0, 1), [-1, 0, 0])[2] > 0 ? 1.85 : -1.85;   // whichever turn about the hinge brings the free edge out into the room
+  const wood = new Batch(), brass = new Batch();
+  wood.add(G.cbox(C.wu - 0.006, 0.455, 0.024, 0.005, 0), T(-C.wu / 2, 0.385, -0.012), [0.92, 0.88, 0.84]);
+  wood.add(G.cbox(C.wu - 0.13, 0.32, 0.02, 0.012, 0.5), T(-C.wu / 2, 0.385, 0.006), [1.1, 1.05, 1.0]);
+  brass.add(G.sphere(0.014, 10, 7), T(-C.wu + 0.05, 0.4, 0.012));
+  C.door = node('twdoor', C.H.slice()); nodeDraw(C.door, wood, S.mats.shelf); nodeDraw(C.door, brass, S.mats.brass);
+  C.pick = addPick({ id: 'twcupboard', act: 'twcupboard', node: C.door, mn: [-C.wu, 0.155, -0.035], mx: [0, 0.615, 0.03], label: 'a cupboard' });
+  TWB.shelfP = M4.tp(C.F, [C.x0 + C.wu / 2, 0.156, 0.145]); TWB.outP = M4.tp(C.F, [C.x0 + C.wu / 2, 0.17, 0.66]);
+  TWB.machine = TWR.build(); twPlace(TWB.shelfP, TWB.shelfS);
+  TWB.node = { model: TWB.machine.world };   // picking reads the machine's own transform
+  TWB.pick = addPick({ id: 'typewriter', act: 'typewriter', node: TWB.node, mn: [-0.19, 0, -0.16], mx: [0.19, 0.36, 0.24], label: 'a typewriter: carry it to the desk' });
+  TWB.pick.enabled = false;   // behind a closed door
+  twrStart();   // its mechanism, its words and its card wake in the background
 }
-function twDecal() {
-  const cv = canvas(512, 48), x = cv.getContext('2d'), g = x.createLinearGradient(0, 6, 0, 42);
-  g.addColorStop(0, '#f6dc8a'); g.addColorStop(0.5, '#b08a3a'); g.addColorStop(1, '#e9c76c');
-  x.fillStyle = g; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 30px ${TW_SANS}`;
-  const word = 'MARCHBANK'; [...word].forEach((c, i) => x.fillText(c, 256 + (i - (word.length - 1) / 2) * 44, 25));
-  return texCanvas(cv, { repeat: false, mips: true });
+function twCupOpen(done) { TW_CUP.phiT = TW_CUP.open; TW_CUP.done = done || null; if (AUDIO.bookSlide) AUDIO.bookSlide(); }
+function twCupClose(done) { TW_CUP.phiT = 0; TW_CUP.done = done || null; }
+function twCupboardAct() {
+  const C = TW_CUP; if (!C.door || TWB.anim) return;
+  if (C.phiT === 0) { twCupOpen(); if (!TWB.onDesk) goView('twcup'); } else twCupClose();
 }
-function twScale() {
-  const cv = canvas(512, 24), x = cv.getContext('2d'); x.fillStyle = '#e9e1cc'; x.fillRect(0, 0, 512, 24);
-  x.fillStyle = '#2a2420'; x.font = `600 9px ${TW_SANS}`; x.textAlign = 'center';
-  for (let k = 0; k <= 70; k++) { const px = 12 + k * (488 / 70); x.fillRect(px - 0.5, 0, 1, k % 5 ? 5 : 9); if (k % 10 === 0) x.fillText(String(k), px, 20); }
-  return texCanvas(cv, { repeat: false, mips: true });
-}
-/* ---------- the sheet in the machine: the writing machine's own page, from the printing line up ---------- */
-function twPaperShow() {
-  const P = TWR.PAPER; if (!P.cv || !S.twPageCv) return; P.dirty = false;
-  const x = S.twPageCv.getContext('2d'), W = S.twPageCv.width, H = S.twPageCv.height, pxm = TWR.PAGE.pxm, hM = 0.15;
-  const sy = (P.yS - hM) * pxm, sh = hM * pxm, y0 = Math.max(0, sy), y1 = Math.min(P.cv.height, sy + sh);
-  x.clearRect(0, 0, W, H);
-  const top = Math.max(0, Math.min(H, (0 - sy) / sh * H));   // the window reaching above the sheet's top edge
-  if (top > 0 && P.yS < TWR.PAGE.H - 0.01) {   // the rest of the sheet stands behind the platen: paper, with the top edge's faint shadow
-    x.fillStyle = '#ece3cf'; x.fillRect(0, 0, W, top);
-    const g = x.createLinearGradient(0, top - 7, 0, top + 2); g.addColorStop(0, 'rgba(70,50,30,0)'); g.addColorStop(1, 'rgba(70,50,30,0.28)'); x.fillStyle = g; x.fillRect(0, top - 7, W, 9);
-  }
-  if (y1 > y0) x.drawImage(P.cv, 0, y0, P.cv.width, y1 - y0, 0, (y0 - sy) / sh * H, W, (y1 - y0) / sh * H);
-  if (S.mats.twPage) texCanvas(S.twPageCv, { tex: S.mats.twPage.u.uMap, repeat: false, mips: true });
-}
-
-/* ---------- the machine: a body, a carriage that slides, and keys that go down ---------- */
-function buildTypewriterProp(M) {
-  TWB.shelfP = M4.pos(M);
-  const m = S.mats, KEYS = ['1234567890-', 'QWERTYUIOP', 'ASDFGHJKL;', 'ZXCVBNM,./'], EXTRA = [['TAB', 1, -0.111], ['LOCK', 2, -0.104], ['SHIFT', 3, -0.097], ['SHIFT', 3, 0.110], ['\u2190', 0, 0.108]];
-  const atlas = twKeyAtlas([...KEYS.join(''), ...EXTRA.map(e => e[0])]);
-  m.twLac = SM([], { uColor: lin3('#0b0a0a'), uRough: 0.22, uEnvI: 1.0, uSpecK: 1.2 });
-  m.twChrome = SM([], { uColor: lin3('#c9cdd2'), uRough: 0.3, uMetal: 1, uEnvI: 0.9 });
-  m.twSteel = SM([], { uColor: lin3('#33363b'), uRough: 0.34, uMetal: 1, uEnvI: 0.9 });
-  m.twKeys = SM(['USE_MAP', 'ALPHA_TEST'], { uMap: atlas.tex, uRough: 0.36, uEnvI: 0.5, uSpecK: 0.6 });   // soft, so the keys do not glint
-  m.twRed = SM([], { uColor: lin3('#8e1a12'), uRough: 0.6, uEnvI: 0.2 }); m.twBlack = SM([], { uColor: lin3('#161416'), uRough: 0.55, uEnvI: 0.2 });
-  m.twDecal = SM(['USE_MAP', 'ALPHA_TEST'], { uMap: twDecal(), uRough: 0.3, uMetal: 0.6, uEnvI: 0.9 });
-  m.twScale = SM(['USE_MAP'], { uMap: twScale(), uRough: 0.4, uEnvI: 0.5 });
-  S.twPageCv = canvas(512, 356); m.twPage = SM(['USE_MAP', 'ALPHA_TEST'], { uMap: texCanvas(S.twPageCv, { repeat: false, mips: true }), uRough: 0.85, uWrap: 0.25, uEnvI: 0.04, uSpecK: 0.3 });
-  const B = () => new Batch(), lac = B(), chr = B(), stl = B(), rub = B(), red = B(), blk = B(), dec = B(), gil = B();
-  const cLac = B(), cChr = B(), cRub = B(), cScl = B(), cPap = B();
-  const alongX = (x, y, z, dir = 1) => T(x, y, z, 0, 0, dir > 0 ? -PI / 2 : PI / 2);
-  // the body on its base and rubber feet, with chrome edging, the gold name and its pinstripes
-  const W = 0.272, prof = [[0.128, 0.012], [0.128, 0.028], [0.121, 0.032], [0.034, 0.066], [0.030, 0.084], [-0.118, 0.084], [-0.128, 0.078], [-0.128, 0.012]];
-  lac.add(G.extrude(prof, [], W), T(-W / 2, 0, 0, -PI / 2)); lac.add(G.cbox(0.296, 0.008, 0.262, 0.003), T(0, 0.008, 0));
-  for (const [fx, fz] of [[-0.13, -0.115], [0.13, -0.115], [-0.13, 0.115], [0.13, 0.115]]) rub.add(G.cyl(0.007, 0.007, 0.004, 12), T(fx, 0, fz));
-  for (const s of [-1, 1]) chr.add(G.tube([[s * 0.1365, 0.032, 0.121], [s * 0.1365, 0.066, 0.034], [s * 0.1365, 0.084, 0.030], [s * 0.1365, 0.084, -0.118]], 0.0008, 5), M4.I());
-  dec.add(G.plane(0.13, 0.0122), T(0, 0.0195, 0.1286)); for (const y of [0.0262, 0.0128]) gil.add(G.box(0.25, 0.0007, 0.0005), T(0, y, 0.1287));
-  // the top cover and its window over the typebars, fanned round their segment
-  const win = []; for (let i = 0; i <= 24; i++) { const t = PI * i / 24; win.push([0.068 * Math.cos(t), 0.036 - 0.052 * Math.sin(t)]); }
-  lac.add(G.extrude(rectPts(-0.136, -0.030, 0.136, 0.040), [win], 0.008), T(0, 0.096, 0, 0, -PI / 2)); stl.add(G.shape(win), T(0, 0.0848, 0, 0, -PI / 2));
-  chr.add(G.tube(win.map(([px, py]) => [px, 0.0962, -py]).concat([[0.068, 0.0962, -0.036]]), 0.0009, 5), M4.I());
-  const P0 = [0, 0.0866, -0.040]; stl.add(G.torus(0.045, 0.0028, 30, 6, PI), T(P0[0], P0[1], P0[2], 0, PI / 2));
-  for (let i = 0; i < 40; i++) { const th = (-84 + i * 168 / 39) * DEG, sn = Math.sin(th), cs = Math.cos(th);
-    stl.add(G.box(0.0016, 0.0012, 0.040), T(sn * 0.066, P0[1] - 0.0018, P0[2] + cs * 0.066, th, 0.05)); chr.add(G.box(0.003, 0.0035, 0.004), T(sn * 0.087, P0[1] - 0.003, P0[2] + cs * 0.087, th)); }
-  // ribbon spools, and the ribbon running through its guides to the vibrator at the printing point
-  const ribbon = (ax, az, bx, bz, y0, y1, lo, hi, batch) => { const g = new Geo(), nx = -(bz - az), nz = bx - ax, l = Math.hypot(nx, nz) || 1;
-    for (const sg of [1, -1]) { const k0 = g.p.length / 3, ux = sg * nx / l, uz = sg * nz / l;
-      g.v(ax, y0 + lo, az, ux, 0, uz, 0, 0); g.v(bx, y1 + lo, bz, ux, 0, uz, 1, 0); g.v(bx, y1 + hi, bz, ux, 0, uz, 1, 1); g.v(ax, y0 + hi, az, ux, 0, uz, 0, 1);
-      if (sg > 0) g.quad(k0, k0 + 1, k0 + 2, k0 + 3); else g.quad(k0, k0 + 3, k0 + 2, k0 + 1); }
-    batch.add(g, M4.I()); };
-  for (const s of [-1, 1]) { const sx = s * 0.088, sz = -0.008;
-    stl.add(G.cyl(0.021, 0.021, 0.0008, 28), T(sx, 0.096, sz)); red.add(G.cyl(0.0165, 0.0165, 0.006, 28), T(sx, 0.0968, sz)); blk.add(G.cyl(0.0165, 0.0165, 0.006, 28), T(sx, 0.1028, sz));
-    stl.add(G.cyl(0.021, 0.021, 0.0008, 28), T(sx, 0.1088, sz));
-    for (let k = 0; k < 6; k++) { const a = k * TAU / 6; stl.add(G.cyl(0.0028, 0.0028, 0.0003, 10), T(sx + Math.cos(a) * 0.0125, 0.1097, sz + Math.sin(a) * 0.0125)); }
-    stl.add(G.cyl(0.004, 0.004, 0.0045, 12), T(sx, 0.1096, sz)); stl.add(G.cyl(0.0018, 0.0018, 0.0012, 8), T(sx, 0.1141, sz));
-    ribbon(s * 0.072, sz - 0.008, s * 0.0125, -0.0505, 0.0968, 0.109, 0, 0.006, red); ribbon(s * 0.072, sz - 0.008, s * 0.0125, -0.0505, 0.0968, 0.109, 0.006, 0.012, blk);
-    chr.add(G.box(0.0012, 0.016, 0.0012), T(s * 0.0125, 0.117, -0.0505)); }
-  ribbon(-0.0125, -0.0505, 0.0125, -0.0505, 0.109, 0.109, 0, 0.006, red); ribbon(-0.0125, -0.0505, 0.0125, -0.0505, 0.109, 0.109, 0.006, 0.012, blk);
-  chr.add(G.box(0.03, 0.0035, 0.0008), T(0, 0.1262, -0.0556));
-  // rails on the body; everything else of the carriage slides on them
-  for (const z of [-0.078, -0.112]) chr.add(G.cyl(0.0025, 0.0025, 0.33, 12), alongX(-0.165, 0.092, z));
-  for (const s of [-1, 1]) lac.add(G.cbox(0.012, 0.010, 0.046, 0.002), T(s * 0.12, 0.088, -0.095));
-  for (const x0 of [-0.09, 0.085]) chr.add(G.cbox(0.008, 0.007, 0.007, 0.0015), T(x0, 0.0955, -0.112));
-  for (const s of [-1, 1]) cLac.add(G.cbox(0.006, 0.040, 0.060, 0.002), T(s * 0.140, 0.112, -0.090));
-  cRub.add(G.cyl(0.0175, 0.0175, 0.27, 32), alongX(-0.135, 0.120, -0.072));
-  for (const s of [-1, 1]) { const x0 = s * 0.143;
-    cLac.add(G.lathe([[0, 0], [0.012, 0], [0.0135, 0.002], [0.0135, 0.014], [0.012, 0.0165], [0, 0.0165]], 24), alongX(x0, 0.120, -0.072, s));
-    for (let k = 0; k < 16; k++) { const a = k * TAU / 16; cLac.add(G.box(0.012, 0.0022, 0.0022), T(x0 + s * 0.008, 0.120 + Math.sin(a) * 0.0136, -0.072 + Math.cos(a) * 0.0136)); }
-    cChr.add(G.cyl(0.006, 0.006, 0.0009, 18), alongX(x0 + s * 0.0165, 0.120, -0.072, s)); cChr.add(G.cyl(0.0022, 0.0022, 0.006, 10), alongX(x0 - s * 0.004, 0.120, -0.072, s)); }
-  const by = 0.120 + 0.019 * Math.sin(50 * DEG), bz = -0.072 + 0.019 * Math.cos(50 * DEG);
-  cChr.add(G.cyl(0.0012, 0.0012, 0.25, 8), alongX(-0.125, by, bz));
-  for (const s of [-1, 1]) { cChr.add(G.tube([[s * 0.125, by, bz], [s * 0.132, by - 0.004, bz - 0.012], [s * 0.137, by - 0.008, bz - 0.026]], 0.0012, 6), M4.I()); cRub.add(G.cyl(0.003, 0.003, 0.008, 12), alongX(s * 0.045 - 0.004, by, bz)); }
-  cScl.add(G.plane(0.24, 0.0075), T(0, 0.1012, -0.0508, 0, -0.5));
-  cChr.add(G.tube([[-0.143, 0.128, -0.080], [-0.155, 0.134, -0.066], [-0.166, 0.142, -0.046], [-0.172, 0.152, -0.024], [-0.172, 0.160, -0.006]], 0.0018, 8), M4.I()); cLac.add(G.sphere(0.0047, 12, 8), T(-0.172, 0.161, -0.004));
-  cChr.add(G.tube([[0.140, 0.130, -0.100], [0.146, 0.145, -0.108], [0.150, 0.156, -0.112]], 0.0015, 6), M4.I()); cLac.add(G.sphere(0.003, 10, 6), T(0.150, 0.157, -0.113));
-  cLac.add(G.box(0.22, 0.07, 0.0015), T(0, 0.1677, -0.0947, 0, -0.314)); for (const s of [-1, 1]) cChr.add(G.box(0.0015, 0.05, 0.004), T(s * 0.096, 0.168, -0.093, 0, -0.314));
-  cPap.add(G.plane(0.2159, 0.15), T(0, 0.2088, -0.0977, 0, -0.314));   // a letter sheet, its width true
-  // the keys: four stepped rows on chrome stems, each its own small part so it can go down when struck
-  const slope = z => 0.032 + (0.121 - z) * (0.034 / 0.087), rowZ = [0.043, 0.062, 0.081, 0.100], rowX0 = [-0.0975, -0.0905, -0.0835, -0.0765];
-  const cellUV = (g, c) => { const u = ((c % 16) + 0.5) / 16, v = (3 - Math.floor(c / 16) + 0.5) / 4; for (let k = 0; k < g.u.length; k += 2) { g.u[k] = u; g.u[k + 1] = v; } return g; };
-  const keyTop = c => { const g = G.plane(0.0137, 0.0137); for (let k = 0; k < g.u.length; k += 2) { g.u[k] = ((c % 16) + g.u[k]) / 16; g.u[k + 1] = (3 - Math.floor(c / 16) + g.u[k + 1]) / 4; } return g; };
-  const body = TWB.node = node('typewriter', M.slice()); TWB.M = M.slice(); TWB.parts = [];
-  const part = (kind, name) => { const nd = kind === 'body' ? body : node(name, M.slice()); TWB.parts.push({ nd, kind }); return nd; };
-  let cell = 0;
-  const key = (label, kx, kz, c) => { const base = slope(kz), top = base + 0.012, kb = B();
-    chr.add(G.cyl(0.001, 0.001, top - 0.003 - base + 0.002, 6, false), T(kx, base - 0.002, kz));
-    kb.add(cellUV(G.cyl(0.0068, 0.0068, 0.003, 18), 62), T(kx, top - 0.003, kz)); kb.add(cellUV(G.torus(0.0071, 0.00095, 18, 5), 63), T(kx, top - 0.0004, kz, 0, PI / 2)); kb.add(keyTop(c), T(kx, top + 0.0002, kz, 0, -PI / 2));
-    const nd = part('key', 'twkey' + c); nodeDraw(nd, kb, m.twKeys, { shadow: false });
-    if (!TWB.keyNodes.has(label)) TWB.keyNodes.set(label, []); TWB.keyNodes.get(label).push(nd); };
-  KEYS.forEach((row, r) => { for (let k = 0; k < row.length; k++) key(row[k], rowX0[r] + k * 0.0185, rowZ[r], cell++); });
-  for (const [label, r, kx] of EXTRA) key(label, kx, rowZ[r], cell++);
-  const sp = part('key', 'twspace'), sb = B(); sb.add(G.cbox(0.118, 0.0045, 0.008, 0.0015), T(0.004, 0.0405, 0.117)); for (const s of [-1, 1]) sb.add(G.box(0.0015, 0.0015, 0.012), T(0.004 + s * 0.052, 0.038, 0.110));
-  nodeDraw(sp, sb, m.twChrome, { shadow: false }); TWB.space = sp;
-  part('body');
-  nodeDraw(body, lac, m.twLac); nodeDraw(body, chr, m.twChrome); nodeDraw(body, stl, m.twSteel); nodeDraw(body, rub, S.mats.rubber); nodeDraw(body, red, m.twRed); nodeDraw(body, blk, m.twBlack);
-  nodeDraw(body, dec, m.twDecal, { shadow: false }); nodeDraw(body, gil, S.mats.gilt, { shadow: false });
-  const car = part('car', 'twcarriage');
-  nodeDraw(car, cLac, m.twLac); nodeDraw(car, cChr, m.twChrome); nodeDraw(car, cRub, S.mats.rubber); nodeDraw(car, cScl, m.twScale, { shadow: false }); nodeDraw(car, cPap, m.twPage, { shadow: false });
-  TWB.pick = addPick({ id: 'typewriter', act: 'typewriter', node: body, mn: [-0.185, 0, -0.135], mx: [0.17, 0.26, 0.135], label: 'a typewriter: carry it to the desk' });
-  twApply();
-  twrStart();   // the mechanism, the words and the card wake in the background
-  return 0.36;
-}
-function twApply() {
-  const M = TWB.M; if (!M) return;
-  for (const P of TWB.parts) {
-    if (P.kind === 'body') P.nd.model.set(M);
-    else if (P.kind === 'car') M4.mul(M, M4.compose(TWT.carX, 0, 0), P.nd.model);
-    else { const k = TWB.keyMap.get(P.nd); M4.mul(M, M4.compose(0, -0.0032 * ((k && k.p) || 0), 0), P.nd.model); }
-  }
-}
-function twPlace(p, s) { TWB.M = M4.compose(p[0], p[1], p[2], 0, 0, 0, s, s, s); twApply(); R.spotDirty = true; }
+function twPlace(p, s) { TWB.M = M4.compose(p[0], p[1], p[2], 0, 0, 0, s, s, s); if (TWB.machine) TWR.place(TWB.M); R.spotDirty = true; }
 function twSetDesk(on) {
   TWB.onDesk = on; setSetting('twOnDesk', on);
   if (S.manuscriptDraw) S.manuscriptDraw.visible = !on; if (S.manuscriptStack) S.manuscriptStack.visible = !on;
   const mp = S.picks.find(p => p.id === 'manuscript'); if (mp) mp.enabled = !on;
   if (TWB.pick) TWB.pick.label = on ? 'the typewriter' : 'a typewriter: carry it to the desk';
 }
-function twKeyMap() {   // each of the library's keys, tied to the writing machine's key of the same name
-  const lab = { tab: 'TAB', lock: 'LOCK', back: '\u2190' }, shifts = TWB.keyNodes.get('SHIFT') || [];
-  for (const k of TWR.KEYS) {
-    let nd = null;
-    if (k.id === 'shiftL') nd = shifts[0]; else if (k.id === 'shiftR') nd = shifts[1]; else if (lab[k.id]) nd = (TWB.keyNodes.get(lab[k.id]) || [])[0];
-    else if (k.kind === 'char') nd = (TWB.keyNodes.get(k.lo.toUpperCase()) || [])[0];
-    if (nd) TWB.keyMap.set(nd, k);
-  }
-  TWB.keyMap.set(TWB.space, TWR.TW.space);
-}
 function updateTypewriterProp(dt) {
   if (!TWB.node) return;
   const A = TWB.anim; let busy = false;
-  if (A) { A.t += dt; const k = easeIO(Math.min(1, A.t / A.dur)), p = V3.lerp(A.from, A.to, k); p[1] += Math.sin(k * PI) * 0.22; TWB.M = M4.compose(p[0], p[1], p[2], 0, 0, 0, lerp(A.s0, A.s1, k), lerp(A.s0, A.s1, k), lerp(A.s0, A.s1, k)); R.spotDirty = true; busy = true; if (k >= 1) { TWB.anim = null; A.done && A.done(); } }
-  if (TWR.ready && (TWT.on || TWR.busy())) { TWR.update(Math.min(dt, 0.05)); TWT.carX = TWR.MECH.carX; busy = true; }
-  if (TWR.ready && TWR.PAPER.dirty) twPaperShow();
-  if (busy || TWT.on) twApply();
+  if (A) {   // carried: out through the cupboard door, then up and over to the desk (or the same way back)
+    A.t += dt; const k = easeIO(Math.min(1, A.t / A.dur)), [p0, p1, p2] = A.pts, j = A.outFirst ? 0.3 : 0.7;
+    let p; if (k < j) { const u = k / j; p = V3.lerp(p0, p1, u); if (!A.outFirst) p[1] += Math.sin(u * PI) * 0.22; } else { const u = (k - j) / (1 - j); p = V3.lerp(p1, p2, u); if (A.outFirst) p[1] += Math.sin(u * PI) * 0.22; }
+    twPlace(p, lerp(A.s0, A.s1, k)); if (k >= 1) { TWB.anim = null; A.done && A.done(); }
+  }
+  const C = TW_CUP;
+  if (C.door && Math.abs(C.phi - C.phiT) > 1e-4) {   // the door swings on its hinge
+    C.phi += (C.phiT - C.phi) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(C.phi - C.phiT) < 0.01) C.phi = C.phiT;
+    M4.mul(C.H, T(0, 0, 0, C.phi), C.door.model); R.spotDirty = true;   // about the vertical hinge
+    if (C.phi === C.phiT && C.done) { const f = C.done; C.done = null; f(); }
+  }
+  if (C.pick) C.pick.label = C.phiT ? 'close the cupboard' : 'a cupboard';
+  if (TWB.pick) TWB.pick.enabled = TWB.onDesk || (!TWB.anim && Math.abs(C.phi) > 1.2);
+  if (TWR.ready && (TWT.on || TWR.busy())) { TWR.update(Math.min(dt, 0.05)); R.spotDirty = true; }   // the carriage and typebars move: their shadows follow
   if (TWT.on) twFrameRect();
 }
 // on its shelf, a click carries it to the desk and sits you down at it; on the desk, a click asks what you would like
 TWB.act = () => {
   if (TWB.anim || !TWB.node) return;
   if (TWB.onDesk) { twMenu(); return; }
+  if (Math.abs(TW_CUP.phi) < 1.2) return;   // the door must be open
   goView('desk');
-  TWB.anim = { t: 0, dur: A11Y.reduced ? 0.4 : 1.7, from: M4.pos(TWB.M), to: TWB.deskP.slice(), s0: 1, s1: TWB.deskS, done: () => { twSetDesk(true); AUDIO.bookSlide(); twtEnter('type'); } };
-  caption('You lift the typewriter down from its shelf and carry it to the desk.');
+  TWB.anim = { t: 0, dur: A11Y.reduced ? 0.5 : 2.0, pts: [M4.pos(TWB.M), TWB.outP.slice(), TWB.deskP.slice()], outFirst: true, s0: TWB.shelfS, s1: TWB.deskS,
+    done: () => { twSetDesk(true); AUDIO.bookSlide(); twCupClose(); twtEnter('type'); } };
+  caption('You lift the typewriter out of the cupboard and carry it to the desk.');
 };
-function twShelve() {
+function twShelve() {   // put it away: the cupboard opens, the machine goes in, the door closes behind it
   if (!TWB.onDesk || TWB.anim || !TWB.node) return;
-  if (TWT.on) twtExit(); twSetDesk(false);
-  TWB.anim = { t: 0, dur: A11Y.reduced ? 0.4 : 1.7, from: M4.pos(TWB.M), to: TWB.shelfP.slice(), s0: TWB.deskS, s1: 1, done: () => AUDIO.bookSlide() };
-  caption('You carry the typewriter back to its shelf.');
+  if (TWT.on) twtExit(); twSetDesk(false); goView('twcup');
+  const go = () => { TWB.anim = { t: 0, dur: A11Y.reduced ? 0.5 : 2.0, pts: [M4.pos(TWB.M), TWB.outP.slice(), TWB.shelfP.slice()], outFirst: false, s0: TWB.deskS, s1: TWB.shelfS,
+    done: () => { AUDIO.bookSlide(); twCupClose(); } }; };
+  if (Math.abs(TW_CUP.phi) > 1.2) go(); else twCupOpen(go);
+  caption('You carry the typewriter back to its cupboard.');
 }
 function twMenu() {
   const old = $('#twmenu'); if (old) old.remove();
   const m = h('div', { id: 'twmenu', role: 'menu', 'aria-label': 'The typewriter' },
     h('button', { role: 'menuitem', onclick: () => { m.remove(); twtEnter('type'); } }, 'Start typing'),
-    h('button', { role: 'menuitem', onclick: () => { m.remove(); twShelve(); } }, 'Return to the shelf'));
+    h('button', { role: 'menuitem', onclick: () => { m.remove(); twShelve(); } }, 'Put it away'));
   m.style.left = clamp(PTR.x - 70, 12, innerWidth - 220) + 'px'; m.style.top = clamp(PTR.y - 100, 12, innerHeight - 130) + 'px';
   document.body.append(m); setTimeout(() => m.querySelector('button').focus(), 20);
   const off = e => { if (!m.contains(e.target)) { m.remove(); removeEventListener('pointerdown', off, true); } };
@@ -8821,17 +8684,26 @@ function twMenu() {
   m.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); m.remove(); } });
 }
 /* ---------- sitting at the typewriter ---------- */
-function twOrbitPose(o = TWT.orbit) {
-  const t = [TWB.deskP[0], DESK.top + 0.115, TWB.deskP[2] - 0.02], cp = Math.cos(o.pitch);
-  const pos = [t[0] + o.dist * Math.sin(o.yaw) * cp, t[1] + o.dist * Math.sin(o.pitch), t[2] + o.dist * Math.cos(o.yaw) * cp];
-  return { pos, yp: yawPitch(pos, t), fov: 0.62 };
+function twViewTarget() {
+  const V = TW_VIEWS[TWT.vi], s = TWB.deskS, t = M4.tp(TWB.M || M4.I(), V.at), pitch = clamp(V.pitch + TWT.dp, 0.05, 1.2), d = V.d * s * TWT.zoom;
+  return { t, d, yaw: TWT.yaw, pitch, fov: V.fov };
 }
-function twOrbitStep(dt) { const o = TWT.orbit, T2 = TWT.orbitT, k = 1 - Math.exp(-dt * 8); o.yaw = lerp(o.yaw, T2.yaw, k); o.pitch = lerp(o.pitch, T2.pitch, k); o.dist = lerp(o.dist, T2.dist, k); }
+function twOrbitPose() {
+  const o = TWT.cur || twViewTarget(), cp = Math.cos(o.pitch);
+  const pos = [o.t[0] + o.d * Math.sin(o.yaw) * cp, o.t[1] + o.d * Math.sin(o.pitch), o.t[2] + o.d * Math.cos(o.yaw) * cp];
+  return { pos, yp: yawPitch(pos, o.t), fov: o.fov };
+}
+function twOrbitStep(dt) {
+  const T2 = twViewTarget(), k = 1 - Math.exp(-dt * 5);
+  if (!TWT.cur) TWT.cur = T2; const c = TWT.cur;
+  c.t = V3.lerp(c.t, T2.t, k); c.d = lerp(c.d, T2.d, k); c.yaw = lerp(c.yaw, T2.yaw, k); c.pitch = lerp(c.pitch, T2.pitch, k); c.fov = lerp(c.fov, T2.fov, k);
+}
+function twSetView(i) { TWT.vi = clamp(i, 0, TW_VIEWS.length - 1); TWT.zoom = 1; }
 function twEnsureCtl() {
   if (TWT.ctl) return;
   TWT.frameEl = h('div', { id: 'twframe', 'aria-hidden': 'true' }); document.body.append(TWT.frameEl);
-  const go = (k) => { if (k === 'room') twtExit(); else if (k === 'type' || k === 'tutor') { TWT.mode = k; if (TWR.ready) TWR.mode(k); twCtlRender(); twHostMode(); } else if (k === 'addms') { if (TWR.ready) TWR.addToManuscript(); }
-    else if (k === 'closer') TWT.orbitT.dist = clamp(TWT.orbitT.dist * 0.8, 0.35, 1.6); else if (k === 'further') TWT.orbitT.dist = clamp(TWT.orbitT.dist * 1.25, 0.35, 1.6); };
+  const go = (k) => { if (k === 'room') twtExit(); else if (k === 'type' || k === 'tutor') { TWT.mode = k; twSetView(k === 'type' ? 2 : 1); if (TWR.ready) TWR.mode(k); twCtlRender(); twHostMode(); } else if (k === 'addms') { if (TWR.ready) TWR.addToManuscript(); }
+    else if (k === 'closer') twSetView(TWT.vi + 1); else if (k === 'further') twSetView(TWT.vi - 1); };
   TWT.ctl = h('nav', { id: 'twctl', 'aria-label': 'At the typewriter' });
   for (const [k, label] of [['room', 'Back to the room'], ['type', 'Type'], ['addms', 'Add to a manuscript'], ['tutor', 'Typing tutor'], ['closer', 'Closer'], ['further', 'Further']])
     TWT.ctl.append(h('button', { 'data-k': k, onclick: e => { go(k); e.currentTarget.blur(); } }, label));
@@ -8842,9 +8714,9 @@ function twtEnter(mode) {
   if (!TWB.onDesk || TWB.anim) return;
   twEnsureCtl(); twEnsureHost(); TWT.on = true; TWT.mode = mode || TWT.mode;
   document.body.classList.add('twtyping'); $('#caption').classList.remove('on'); setHover(null); UI_label(null);
-  if (CAM.vname !== 'twtype') { TWT.orbitT = { yaw: 0, pitch: 0.5, dist: 1.05 }; TWT.orbit = Object.assign({}, TWT.orbitT); goView('twtype', { pose: twOrbitPose() }); }
+  if (CAM.vname !== 'twtype') { TWT.yaw = 0; TWT.dp = 0; TWT.zoom = 1; TWT.vi = TWT.back = TWT.mode === 'type' ? 2 : 1; TWT.cur = twViewTarget(); goView('twtype', { pose: twOrbitPose() }); }
   TWB.host.style.display = 'block'; twHostMode();
-  const go = () => { if (TWT.on) { TWR.enter(); TWR.mode(TWT.mode); } };
+  const go = () => { if (TWT.on) { TWR.wake(); TWR.enter(); TWR.mode(TWT.mode); } };
   if (TWR.ready) go(); else twrStart().then(go);
   twCtlRender(); twFrameRect();
 }
@@ -8857,24 +8729,26 @@ function twtExit() {
 function twtClick(x, y) { const r = TWT.rect; if (x < r[0] || x > r[2] || y < r[1] || y > r[3]) twtExit(); }
 function twFrameRect() {
   if (!TWT.frameEl || !TWB.M) return;
-  const rect = gl.canvas.getBoundingClientRect(), mn = [-0.19, 0, -0.14], mx = [0.175, 0.26, 0.14]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const rect = gl.canvas.getBoundingClientRect(), mn = [-0.19, 0, -0.15], mx = [0.19, 0.30, 0.235]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (let i = 0; i < 8; i++) { const q = projW(CAM.vp, M4.tp(TWB.M, [i & 1 ? mx[0] : mn[0], i & 2 ? mx[1] : mn[1], i & 4 ? mx[2] : mn[2]])), sx = (q[0] * 0.5 + 0.5) * rect.width, sy = (0.5 - q[1] * 0.5) * rect.height;
     x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
-  const pad = Math.max(40, (x1 - x0) * 0.12); TWT.rect = [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
+  const pad = Math.max(40, (x1 - x0) * 0.12), mg = Math.max(26, rect.width * 0.035);   // close in, the frame stops short of the edges: the margin is always 'outside'
+  TWT.rect = [Math.max(mg, x0 - pad), Math.max(mg, y0 - pad), Math.min(rect.width - mg, x1 + pad), Math.min(rect.height - mg, y1 + pad)];
   const st = TWT.frameEl.style; st.left = TWT.rect[0] + 'px'; st.top = TWT.rect[1] + 'px'; st.width = (TWT.rect[2] - TWT.rect[0]) + 'px'; st.height = (TWT.rect[3] - TWT.rect[1]) + 'px';
 }
 // while you sit at the machine, or one of its own menus is open, the keys go to it
 addEventListener('keydown', e => {
   if (!TWR.ready || !(TWT.on || TWR.modalOpen()) || $('#twmenu')) return;
   if (!TWR.modalOpen() && (isTyping() || e.ctrlKey || e.metaKey)) return;
-  e.stopImmediatePropagation(); TWR.keydown(e);
+  e.stopImmediatePropagation(); TWR.wake(); TWR.keydown(e);
 }, true);
+addEventListener('pointerdown', () => { if (TWR.ready && (TWT.on || TWR.modalOpen())) TWR.wake(); }, true);   // the machine's sound may begin only with your own touch
 addEventListener('keyup', e => { if (TWR.ready && (TWT.on || TWR.modalOpen())) TWR.keyup(e); }, true);
 /* ---------- the card: the writing machine's own, in a sealed corner of the page, so its styles and the library's never mix ---------- */
 function twEnsureHost() {
   if (TWB.host) return;
   TWB.host = h('div', { id: 'twr-host' }); TWB.host.style.display = 'none'; TWB.root = TWB.host.attachShadow({ mode: 'open' });
-  TWB.root.innerHTML = `<style>${TWR_CSS}\n#hud{pointer-events:none}#card,#plaque,.overlay{pointer-events:auto}</style>${TWR_HUD}`; document.body.append(TWB.host);
+  TWB.root.innerHTML = `<style>${TWR_CSS}\n#hud{pointer-events:none}#card,#plaque,.overlay{pointer-events:auto}#card{left:.9rem!important;right:auto!important;top:.7rem!important;margin:0!important;transform:scale(.68)!important;transform-origin:0 0!important;opacity:.93}#plaque{transform:scale(.8);transform-origin:100% 0;opacity:.9}</style>${TWR_HUD}`; document.body.append(TWB.host);
 }
 function twHostMode() { if (TWB.host) TWB.host.dataset.mode = TWT.mode; }
 function twMsOpen(d) {
@@ -8894,7 +8768,7 @@ function twMsSave(d) {
 const TWR_LX = {   // what the writing machine may ask of the library
   get root() { twEnsureHost(); return TWB.root; }, get host() { twEnsureHost(); return TWB.host; },
   sGet: k => sGet(k), sSet: (k, v) => sSet(k, v), sDel: k => sDel(k),
-  sound: () => !!(LIB.meta.settings.sound && AUDIO.on), volume: () => (LIB.meta.settings.volume != null ? LIB.meta.settings.volume : 0.75),
+  sound: () => LIB.meta.settings.sound !== false, quad: () => R.quad, volume: () => (LIB.meta.settings.volume != null ? LIB.meta.settings.volume : 0.75),
   async request(op, d) {
     if (op === 'hello') return { sound: !!(LIB.meta.settings.sound && AUDIO.on), volume: LIB.meta.settings.volume, reduced: A11Y.reduced, author: LIB.meta.settings.author || '', vocabulary: STUDY.data ? (STUDY.data.vocabulary || STUDY.data.lexicon || null) : null };
     if (op === 'books') return visitorBooks().filter(b => !b.mirror).sort((a, b) => b.modified - a.modified).slice(0, 12).map(b => ({ id: b.id, title: b.title || 'Untitled', kind: b.kind, chapters: b.chapters.map(c => ({ id: c.id, title: c.title || '', words: wordCount(c.text) })) }));
@@ -8906,16 +8780,17 @@ const TWR_LX = {   // what the writing machine may ask of the library
   event(ev, d) {
     if (ev === 'caption') caption(d.text);
     else if (ev === 'close') twtExit();
+    else if (ev === 'view' && TWT.on) { const i = { sheet: 3, page: 2, typist: 1 }[d.name]; if (i != null) { if (i === 3 && TWT.vi !== 3) TWT.back = TWT.vi; twSetView(i === 1 ? TWT.back : i); } }   // a manuscript is written close to the page
     else if (ev === 'modal' && TWB.host) { TWB.host.style.display = (d.on || TWT.on) ? 'block' : 'none'; TWB.host.style.zIndex = d.on ? '97' : ''; }
   },
 };
 const TWR = twrMake(TWR_LX);
 let TWR_START = null;
-function twrStart() { if (!TWR_START) TWR_START = TWR.init().then(() => { twKeyMap(); twPaperShow(); }).catch(e => console.error('the writing machine', e)); return TWR_START; }
+function twrStart() { if (!TWR_START) TWR_START = TWR.init().catch(e => console.error('the writing machine', e)); return TWR_START; }
 /* ---------- the almanac: everything about the typewriter, in one place ---------- */
 function twAlmanacHTML() {
   return `<section id="alm-tw" class="alm-tw"><h4>Advanced: the typewriter</h4>
-   <p class="quiet">The typewriter waits on the low shelf to the right of the window. Click it and it is carried to the desk; click it there to start typing, or to put it back. <b>Type</b> is simply a typewriter: the words go onto the sheet, and <i>Add to a manuscript</i> takes them into one of your books, where the writing desk lets you correct them. <b>Typing tutor</b> teaches the keys and the words together: each card describes something seen at the bedside, the hands above it show which finger to use, and you type the word that fits. Words you miss come back sooner, and short drills work on your slowest letters. Esc at the machine opens its decks and lessons; a click outside the frame, or Back to the room, stands you up from the desk.</p>
+   <p class="quiet">The typewriter is kept in the cupboard to the right of the window. Open the cupboard and click the machine, and it is carried to the desk; click it there to start typing, or to put it away. <b>Type</b> is simply a typewriter: the words go onto the sheet, and <i>Add to a manuscript</i> takes them into one of your books, where the writing desk lets you correct them. <b>Typing tutor</b> teaches the keys and the words together: each card describes something seen at the bedside, the hands above it show which finger to use, and you type the word that fits. Words you miss come back sooner, and short drills work on your slowest letters. Esc at the machine opens its decks and lessons; a click outside the frame, or Back to the room, stands you up from the desk.</p>
    <p class="quiet">The idea behind it: if you can describe exactly what is in front of you, you can look everything else up.</p>
    <div class="twset"><span class="quiet">Reading the typewriter\u2019s settings\u2026</span></div>
    <div class="row left"><button class="twv">See the words</button><button class="twvin">Bring in a vocabulary file</button><button class="twpg">Read the typed pages</button><button class="twrs">Forget my typing record</button></div>
@@ -8968,7 +8843,7 @@ if (/[?&]test\b/.test(location.search)) {
     step(n = 1, dt = 0.016) { for (let i = 0; i < n; i++) frameStep(dt); },
     snap(n = 1) { const t0 = performance.now(); for (let i = 0; i < n; i++) frameStep(0.016); const ms = performance.now() - t0; return { url: gl.canvas.toDataURL('image/jpeg', 0.9), ms }; },
     env(n) { setEnvironment(n, true); },
-    get TWB() { return TWB; }, get TWT() { return TWT; }, get TWR() { return TWR; }, twtEnter, twtExit, twShelve, twMenu, shelfIdOf,
+    get TWB() { return TWB; }, get TWT() { return TWT; }, get TWR() { return TWR; }, get TWCUP() { return TW_CUP; }, M4, T, twtEnter, twtExit, twShelve, twMenu, shelfIdOf,
     get S() { return S; }, get CAM() { return CAM; }, get LIB() { return LIB; }, get R() { return R; }, get SHELF() { return SHELF; }, get RD() { return RD; }, get ED() { return ED; }, get SKY() { return SKY; }, get ENV() { return ENV; }, get STUDY() { return STUDY; }, get VIEWS() { return VIEWS; }, shelfBooks, openLecture, openCatalogue, openShelfPanel, openYearIndex, lectureShelves, get VID() { return VID; }, get RDx() { return RD; }, vidLift, vidPlace, showSpread, turn, closeDrawers, anyDrawerOpen, get PLATES() { return PLATES; }, mdParse, lectureChapters, notesBlocks, projW, runSearch, setDrawer,
     act, openReader, openPhilosophy, openFromSlot, scopeVisible, pointTelescope, describe, scopeTargets, starChartSVG, adoptAncient, layRibbon, showRevisions, deleteBook, saveBook, getRevs, addRevision, openEditor, closeReader, closeEditor, openCatalogue, openBinder, openAlmanac, exportLibrary, importLibrary, flushSaves, sGet, sKeys, rebuildShelves, pickAt, onPick, fmtDate,
   };
