@@ -370,6 +370,7 @@ body.twtyping #wayfinding,body.twtyping #almanac-btn,body.twtyping #hotspots,bod
 #twmenu button{font-style:italic;color:#4a2412;text-align:left;border-bottom:1px solid rgba(110,31,26,.3);font-size:1.02rem;padding:.1rem 0}
 #twmenu button:hover,#twmenu button:focus-visible{color:var(--ox)}
 .alm-tw .twset{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.3rem 1rem;margin:.5rem 0}
+.twrec table{width:100%;border-collapse:collapse;font-size:.9rem}.twrec th,.twrec td{padding:.3rem .45rem;border-bottom:1px solid rgba(110,31,26,.16);text-align:left;vertical-align:top}.twrec th{font-style:italic;font-weight:600}.twrec .tablewrap{max-height:46vh;overflow:auto;margin:.5rem 0}.twrec .tw-known{color:#2f5a3a}.twrec .tw-guessed{color:#8a6414}.twrec .tw-shown{color:#4a3c7a}.twrec .tw-missed{color:#8e1c15}.twrec .filters{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin:.4rem 0}.twrec .filters button{font-style:italic}.twrec .filters button[aria-pressed=true]{text-decoration:underline;color:var(--ox)}.twrec .twchart{width:100%;max-width:520px;height:auto;display:block;margin:.4rem 0}
 .twwords{columns:2 16rem;padding-left:1rem}.twwords li{break-inside:avoid;margin:.15rem 0}.twdecks{columns:2 14rem}.twh{margin-top:1rem}
 </style>
 </head>
@@ -3935,7 +3936,9 @@ async function exportLibrary() {
   await flushSaves();
   const revisions = {}; for (const b of LIB.books.values()) { const r = await getRevs(b.id); if (r.length) revisions[b.id] = r; }
   const meta = Object.assign({}, LIB.meta); delete meta.lastVisit0;
-  return JSON.stringify({ format: 'library-beyond-the-wood', version: 1, exported: Date.now(), meta, books: [...LIB.books.values()], revisions }, null, 1);
+  if (TWR.ready) await TWR.saveNow();   // the typewriter's record travels with the books
+  const typewriter = {}; try { for (const k of await sKeys('tw:')) { const v = await sGet(k); if (v != null) typewriter[k] = v; } } catch (e) { }
+  return JSON.stringify({ format: 'library-beyond-the-wood', version: 1, exported: Date.now(), meta, books: [...LIB.books.values()], revisions, typewriter }, null, 1);
 }
 function validateParcel(obj) {
   if (!obj || obj.format !== 'library-beyond-the-wood' || !Array.isArray(obj.books)) throw new Error('This file is not a library backup.');
@@ -3955,6 +3958,13 @@ async function importLibrary(text, mode = 'replace') {
     if (mode === 'merge' && LIB.books.has(b.id)) { const ex = LIB.books.get(b.id); if (ex.modified >= b.modified) continue; }
     LIB.books.set(b.id, b); await sSet('book:' + b.id, JSON.stringify(b)); n++;
     const rv = obj.revisions && obj.revisions[b.id]; if (rv) { LIB.revs.set(b.id, rv); await sSet('revs:' + b.id, JSON.stringify(rv)); }
+  }
+  const tw = obj.typewriter && typeof obj.typewriter === 'object' ? obj.typewriter : null;   // the typewriter's record, if the backup carries one
+  if (tw && Object.keys(tw).length && (mode === 'replace' || !(await sGet('tw:writing-machine')))) {
+    if (TWR.ready) TWR.freeze();
+    for (const k of await sKeys('tw:')) await sDel(k);
+    for (const [k, v] of Object.entries(tw)) if (k.startsWith('tw:')) await sSet(k, String(v));
+    caption('The typewriter\u2019s record has come back too; the library reopens to take it in.'); setTimeout(() => location.reload(), 1800);
   }
   await sSet('meta', JSON.stringify(LIB.meta)); libChanged('import'); return n;
 }
@@ -7312,7 +7322,7 @@ function finishLesson() {
   const weak = Object.entries(TUT.misses).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).filter(c => c.trim());
   const rec = PROG.lessons[TUT.L.id] || (PROG.lessons[TUT.L.id] = { stars: 0, wpm: 0, acc: 0, runs: 0 });
   const newBest = wpm > rec.wpm && rec.runs > 0;
-  rec.runs++; rec.stars = Math.max(rec.stars, stars); rec.wpm = Math.max(rec.wpm, wpm); rec.acc = Math.max(rec.acc, Math.round(acc * 100));
+  rec.runs++; rec.stars = Math.max(rec.stars, stars); rec.wpm = Math.max(rec.wpm, wpm); rec.acc = Math.max(rec.acc, Math.round(acc * 100)); recLesson(wpm, Math.round(acc * 100));
   PROG.total.points += TUT.score; PROG.total.lessons++;
   if (TUT.L.num) PROG.last = TUT.L.num - 1;
   progSave();
@@ -7650,7 +7660,7 @@ function openDrawer() {
   m.el.querySelector('[name=vol]').addEventListener('input', e => { setSetting('vol', +e.target.value); AUDIO.setVolume(+e.target.value); });
   m.el.querySelector('.reset').onclick = () => {
     if (!confirmTwice(m.el.querySelector('.reset'))) return;
-    PROG.lessons = {}; PROG.keys = {}; PROG.terms = {}; PROG.focus = []; PROG.last = 0; PROG.total = { points: 0, lessons: 0 }; progSave();
+    PROG.lessons = {}; PROG.keys = {}; PROG.terms = {}; PROG.focus = []; PROG.log = []; PROG.days = {}; PROG.last = 0; PROG.total = { points: 0, lessons: 0 }; progSave();
     caption('The record is cleared. A clean sheet.'); closeModal();
   };
 }
@@ -7758,6 +7768,7 @@ function nextItem() {
   if (MECH.line + 3 > PAGE.lines) { DESC.state = 'machine'; tutorRefresh(); mechNewPage(() => { if (token === TUT.token) nextItem(); }); return; }
   const x = pickTarget();
   DESC.item = { x, opts: makeOptions(x) }; DESC.typed = ''; DESC.state = 'choose'; DESC.count++;
+  DESC.acc = { first: 0, strokes: 0, err: 0, back: 0, shown: false };   // this card's own tally, for the record
   DESC.recent.push(x.id); MECH.BELL = 64; MECH.RIGHT = 72;
   tutorRefresh();
 }
@@ -7770,13 +7781,13 @@ function desChar(ch, info = {}) {
   const interval = TUT.tLast ? now - TUT.tLast : 0; TUT.tLast = now;
   shiftCheck(ch, info);
   const exp = desExpected(), next = DESC.typed + ch;
-  TUT.strokes++;
+  TUT.strokes++; const A = DESC.acc; if (A) { A.strokes++; if (!A.first) A.first = performance.now(); }
   if (desGood() === DESC.typed && desCandidates(next).length) {
     if (strikeOrSpace(ch, info) === 'locked') { TUT.strokes--; return; }
     DESC.typed = next; TUT.ok++; TUT.streak++; TUT.best = Math.max(TUT.best, TUT.streak); TUT.score += 10 * multiplier();
     statKey(exp && exp !== '\n' ? exp : ch, true, interval);
   } else {
-    TUT.err++; TUT.streak = 0; TUT.flashT = 0.45;
+    TUT.err++; TUT.streak = 0; TUT.flashT = 0.45; if (A) A.err++;
     if (exp && exp !== '\n') { statKey(exp, false, interval); DESC.roundMiss[exp] = (DESC.roundMiss[exp] || 0) + 1; }
     if (PROG.settings.mode === 'hold') { if (ch === ' ') mechSpace({ phys: info.phys, dry: true }); else mechStrike(ch, { phys: info.phys, half: true }); }
     else if (strikeOrSpace(ch, info) === true) DESC.typed = next;
@@ -7797,6 +7808,7 @@ function desReturn() {
   TUT.strokes++; TUT.ok++; TUT.tLast = performance.now(); ghostPress('\n');
   const rec = PROG.terms[it.x.id] || (PROG.terms[it.x.id] = { box: 0, right: 0, wrong: 0 });
   if (DESC.state === 'fix') { mechReturn(); DESC.n++; DESC.note = { kind: 'set', x: it.x }; progSave(); nextItem(); return; }
+  recAnswer(it, chosen === it.x);
   if (chosen === it.x) {
     rec.right++; rec.box = Math.min(4, rec.box + 1); DESC.right++;
     TUT.streak++; TUT.score += (60 + 4 * it.x.typed.length) * multiplier();
@@ -7817,9 +7829,10 @@ function desReturn() {
 function desBack() {
   if (DESC.state !== 'choose' && DESC.state !== 'fix') return;
   if (!DESC.typed.length) { mechBack({ dry: true }); return; }
-  if (mechBack()) { DESC.typed = DESC.typed.slice(0, -1); tutorRefresh(); }
+  if (mechBack()) { DESC.typed = DESC.typed.slice(0, -1); if (DESC.acc) DESC.acc.back++; tutorRefresh(); }
 }
 function desShowMe() {
+  if (DESC.acc) DESC.acc.shown = true;
   const c = desCandidates(desGood());
   if (DESC.state === 'fix' || c.length === 1) { const t = (DESC.state === 'fix' ? DESC.item.x : c[0]).typed; handsDemo(t.slice(desGood().length)); return; }
   caption('Choose your word first. Then Show me walks the fingers through the rest of it.');
@@ -7862,6 +7875,21 @@ function endDrill() {
   TUT.brief = null; TUT.state = 'idle'; TUT.L = null; DESC.state = 'machine'; hudMode(); tutorRefresh();
   mechType(`Focus: ${Math.round(acc * 100)}% accurate.\n\n`, { red: true, rate: 0.045, done: () => { if (tk !== TUT.token) return; newRound(); nextItem(); } });
 }
+
+/* ---------- the record: each answer, right or not, known or guessed, and how it was typed ---------- */
+// known: right, typed straight off (no wrong letter, no change of mind, no help); guessed: right in the end, but only after one of those;
+// shown: the answer was shown; missed: another word was given
+function dayKey(t = new Date()) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+function recDay() { const days = PROG.days || (PROG.days = {}), k = dayKey(); return days[k] || (days[k] = { n: 0, known: 0, guessed: 0, shown: 0, missed: 0, chars: 0, ms: 0, strokes: 0, err: 0, lessons: 0, lwpm: 0, lacc: 0 }); }
+function recAnswer(it, ok) {
+  const A = DESC.acc || {}, now = performance.now(), n = it.x.typed.length, ms = Math.max(250, now - (A.first || now)), strokes = A.strokes || n, err = A.err || 0;
+  const how = !ok ? 'missed' : A.shown ? 'shown' : (err || A.back) ? 'guessed' : 'known';
+  const L = PROG.log || (PROG.log = []);
+  L.push({ t: Date.now(), id: it.x.id, how, wpm: Math.round(n / 5 / (ms / 60000)), acc: Math.round(100 * Math.max(0, strokes - err) / Math.max(1, strokes)) });
+  if (L.length > 3000) L.splice(0, L.length - 3000);
+  const D = recDay(); D.n++; D[how]++; D.chars += n; D.ms += ms; D.strokes += strokes; D.err += err;
+}
+function recLesson(wpm, acc) { const D = recDay(); D.lessons++; D.lwpm += wpm; D.lacc += acc; }
 
 /* ============================================================
    18 · Hands on the card: which finger, and where it reaches
@@ -8538,8 +8566,9 @@ function goView(name) { if (VIEWS[name]) CAM.vname = name; LX.event('view', { na
 // keeping and asking: straight into the library, no frame between
 async function kvInit() { KV.kind = 'library'; }
 async function kvGet(key) { return LX.sGet('tw:' + key); }
-async function kvSet(key, val) { return LX.sSet('tw:' + key, String(val)); }
-async function kvDel(key) { return LX.sDel('tw:' + key); }
+let TWR_FROZEN = false;   // while a backup is being restored, the machine must not write its old record over the new one
+async function kvSet(key, val) { if (TWR_FROZEN) return; return LX.sSet('tw:' + key, String(val)); }
+async function kvDel(key) { if (TWR_FROZEN) return; return LX.sDel('tw:' + key); }
 async function brCall(op, args = {}) { return LX.request(op, args); }
 function brSend(ev, args = {}) { LX.event(ev, args); }
 function update(dt) { T_ALL += dt; mechUpdate(dt); ghostUpdate(dt); nodeUpdate(TW.root); hudScore(); }
@@ -8577,7 +8606,16 @@ return {
   addVocab(data) { const r = addVocabulary(data); VOCAB.fromFile.push(data); kvSet('tw-vocab', JSON.stringify(VOCAB.fromFile)); return r; },
   forgetVocab() { VOCAB.fromFile = []; kvDel('tw-vocab'); },
   openPages() { openPages(); },
-  resetRecord() { PROG.lessons = {}; PROG.keys = {}; PROG.terms = {}; PROG.focus = []; PROG.last = 0; PROG.total = { points: 0, lessons: 0 }; progSave(); },
+  resetRecord() { PROG.lessons = {}; PROG.keys = {}; PROG.terms = {}; PROG.focus = []; PROG.log = []; PROG.days = {}; PROG.last = 0; PROG.total = { points: 0, lessons: 0 }; progSave(); },
+  freeze() { TWR_FROZEN = true; },
+  async saveNow() { if (!TWR_FROZEN) await kvSet(STORE.key, JSON.stringify(PROG)); },
+  record() {   // every word met, with its tallies and its history, and the day-by-day typing
+    const byId = new Map(TERMS.map(x => [x.id, x])), hist = new Map();
+    for (const e of PROG.log || []) { const h = hist.get(e.id) || { known: 0, guessed: 0, shown: 0, missed: 0, last: null }; h[e.how] = (h[e.how] || 0) + 1; h.last = e; hist.set(e.id, h); }
+    const terms = Object.entries(PROG.terms).map(([id, r]) => { const x = byId.get(id); if (!x) return null;
+      return { id, word: x.disp || x.typed || id, domain: (x.d && x.d.name) || '', box: r.box || 0, right: r.right || 0, wrong: r.wrong || 0, hist: hist.get(id) || null }; }).filter(Boolean);
+    return { terms, days: JSON.parse(JSON.stringify(PROG.days || {})), lessons: JSON.parse(JSON.stringify(PROG.lessons || {})) };
+  },
   sim(sec, dt = 1 / 60) { for (let t = 0; t < sec; t += dt) update(dt); },
   KEYS, KEY, TW, MECH, PAPER, PAGE, TERMS, DECK, SESSION, VOCAB, AUDIO, get PILE() { return PILE; }, get MS() { return MS; }, get TUT() { return TUT; }, get DESC() { return DESC; }, get PROG() { return PROG; }, get UI() { return UI; },
   startDescribe, desExpected, startLesson, msBegin, openManuscript, pageText, inDescribe,
@@ -8793,7 +8831,7 @@ function twAlmanacHTML() {
    <p class="quiet">The typewriter is kept in the cupboard to the right of the window. Open the cupboard and click the machine, and it is carried to the desk; click it there to start typing, or to put it away. <b>Type</b> is simply a typewriter: the words go onto the sheet, and <i>Add to a manuscript</i> takes them into one of your books, where the writing desk lets you correct them. <b>Typing tutor</b> teaches the keys and the words together: each card describes something seen at the bedside, the hands above it show which finger to use, and you type the word that fits. Words you miss come back sooner, and short drills work on your slowest letters. Esc at the machine opens its decks and lessons; a click outside the frame, or Back to the room, stands you up from the desk.</p>
    <p class="quiet">The idea behind it: if you can describe exactly what is in front of you, you can look everything else up.</p>
    <div class="twset"><span class="quiet">Reading the typewriter\u2019s settings\u2026</span></div>
-   <div class="row left"><button class="twv">See the words</button><button class="twvin">Bring in a vocabulary file</button><button class="twpg">Read the typed pages</button><button class="twrs">Forget my typing record</button></div>
+   <div class="row left"><button class="twlog">Your record with the words</button><button class="twv">See the words</button><button class="twvin">Bring in a vocabulary file</button><button class="twpg">Read the typed pages</button><button class="twrs">Forget my typing record</button></div>
    <input type="file" class="twvf" accept=".json,application/json" hidden></section>`;
 }
 async function twProg() { try { const v = await sGet('tw:writing-machine'); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
@@ -8819,6 +8857,7 @@ async function twAlmanacFill(el) {
     modalBox('twwordsbox', `<h3>The typewriter\u2019s words</h3>${V ? `<p class="quiet">${V.terms} words in all, in these decks:</p><ul class="twdecks">${V.decks.map(k => `<li>${esc(k.name)} <em>(${k.n})</em></li>`).join('')}</ul>` : '<p class="quiet">Sit at the typewriter once and its decks are listed here too.</p>'}
       ${lib.length ? `<h4 class="twh">From library.json</h4>${lib.map(dom).join('')}` : ''}${fdoms.length ? `<h4 class="twh">Brought in from files</h4>${fdoms.map(dom).join('')}` : ''}<div class="row"><button class="no">Close</button></div>`).el.querySelector('.no').onclick = function () { this.closest('.overlay').querySelector('.veil').click(); };
   };
+  box.querySelector('.twlog').onclick = () => twRecordBox();
   box.querySelector('.twvin').onclick = () => box.querySelector('.twvf').click();
   box.querySelector('.twvf').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -8830,11 +8869,62 @@ async function twAlmanacFill(el) {
   const rs = box.querySelector('.twrs');
   rs.onclick = async () => {
     if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = 'Press again to forget the whole typing record'; return; }
-    if (TWR.ready) TWR.resetRecord(); else { const p = await twProg(); if (p) { Object.assign(p, { lessons: {}, keys: {}, terms: {}, focus: [], last: 0, total: { points: 0, lessons: 0 } }); await sSet('tw:writing-machine', JSON.stringify(p)); } }
+    if (TWR.ready) TWR.resetRecord(); else { const p = await twProg(); if (p) { Object.assign(p, { lessons: {}, keys: {}, terms: {}, focus: [], log: [], days: {}, last: 0, total: { points: 0, lessons: 0 } }); await sSet('tw:writing-machine', JSON.stringify(p)); } }
     rs.textContent = 'The typing record is cleared'; rs.disabled = true;
   };
 }
 
+
+/* ---------- your record with the words: every word met, how each answer went, and how the typing has come on ---------- */
+function twRecordBox() {
+  if (!TWR.ready) { caption('The typewriter is still waking; try again in a moment.'); return; }
+  const R0 = TWR.record(), D0 = R0.days, days = Object.keys(D0).sort(), act = days.filter(d => D0[d].n > 0);
+  const tot = { known: 0, guessed: 0, shown: 0, missed: 0 }; for (const d of days) for (const k in tot) tot[k] += D0[d][k] || 0;
+  const all = tot.known + tot.guessed + tot.shown + tot.missed, learned = R0.terms.filter(t => t.box >= 3).length;
+  const sum = list => list.reduce((a, d) => { const x = D0[d]; a.chars += x.chars; a.ms += x.ms; a.strokes += x.strokes; a.err += x.err; return a; }, { chars: 0, ms: 0, strokes: 0, err: 0 });
+  const wpm = a => a.ms > 0 ? a.chars / 5 / (a.ms / 60000) : 0, acc = a => a.strokes ? 100 * (a.strokes - a.err) / a.strokes : 0;
+  let trend = '<p class="quiet">Answer a few descriptions at the typewriter and your typing will be followed here, day by day.</p>';
+  if (act.length === 1) { const a = sum(act); trend = `<p>One day of practice so far: <b>${Math.round(wpm(a))}</b> words a minute, with <b>${Math.round(acc(a))}%</b> of letters right.</p>`; }
+  else if (act.length > 1) {
+    const k = Math.max(1, Math.min(3, Math.floor(act.length / 2))), a = sum(act.slice(0, k)), b = sum(act.slice(-k));
+    trend = `<p>Typing the words, from your first days to your latest: <b>${Math.round(wpm(a))} \u2192 ${Math.round(wpm(b))}</b> words a minute, and <b>${Math.round(acc(a))}% \u2192 ${Math.round(acc(b))}%</b> of letters right.</p>${twChart(act.slice(-30).map(d => ({ d, w: wpm(D0[d]), a: acc(D0[d]) })))}`;
+  }
+  const ls = Object.values(R0.lessons), lessonLine = ls.length ? ` Lessons: ${ls.reduce((a, r) => a + (r.runs || 0), 0)} typed, the best at ${Math.max(...ls.map(r => r.wpm || 0))} words a minute.` : '';
+  const STAGE = ['new', 'starting', 'learning', 'known', 'well known'];
+  const rows = R0.terms.slice().sort((x, y) => ((y.hist && y.hist.last && y.hist.last.t) || 0) - ((x.hist && x.hist.last && x.hist.last.t) || 0));
+  const fmt = t => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const tr = r => { const h = r.hist, L = h && h.last, how = L ? L.how : '';
+    return `<tr data-how="${how}"><td><b>${esc(r.word)}</b><br><span class="quiet">${esc(r.domain)}</span></td>`
+      + `<td>${L ? `<span class="tw-${how}">${how}</span><br><span class="quiet">${fmt(L.t)}</span>` : '<span class="quiet">before the record began</span>'}</td>`
+      + `<td>${r.right} right, ${r.wrong} missed${h ? `<br><span class="quiet">${['known', 'guessed', 'shown', 'missed'].filter(k => h[k]).map(k => `${h[k]} ${k}`).join(' \u00b7 ')}</span>` : ''}</td>`
+      + `<td>${L ? `${L.wpm} words a minute<br><span class="quiet">${L.acc}% of letters right</span>` : '\u2014'}</td><td>${STAGE[Math.min(4, r.box)]}</td></tr>`; };
+  const m = modalBox('twrecbox', `<div class="twrec"><h3>Your record with the words</h3>
+    <p>${R0.terms.length} ${R0.terms.length === 1 ? 'word' : 'words'} met, and <b>${learned}</b> now known well. Of ${all} ${all === 1 ? 'answer' : 'answers'} since the record began: <span class="tw-known">${tot.known} known</span>, <span class="tw-guessed">${tot.guessed} guessed</span>, <span class="tw-shown">${tot.shown} shown</span> and <span class="tw-missed">${tot.missed} missed</span>.${lessonLine}</p>
+    ${trend}
+    <p class="quiet">Known means right and typed straight off. Guessed means right in the end, but only after a wrong letter or a change of mind. Shown means the answer was shown.</p>
+    <div class="filters" role="group" aria-label="Which words">${['all', 'missed', 'guessed', 'shown', 'known'].map(f => `<button data-f="${f}" aria-pressed="${f === 'all'}">${f === 'all' ? 'All' : f[0].toUpperCase() + f.slice(1)}</button>`).join('')}</div>
+    <div class="tablewrap"><table><thead><tr><th>Word</th><th>Last time</th><th>Altogether</th><th>Typed</th><th>Stage</th></tr></thead>
+    <tbody>${rows.map(tr).join('') || '<tr><td colspan="5" class="quiet">No words yet: sit at the typewriter and choose Typing tutor.</td></tr>'}</tbody></table></div>
+    <div class="row"><button class="csv">Save as a spreadsheet</button><button class="no">Close</button></div></div>`), el = m.el;
+  el.querySelectorAll('.filters button').forEach(b => b.onclick = () => { const f = b.dataset.f; el.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); el.querySelectorAll('tbody tr[data-how]').forEach(r => { r.hidden = f !== 'all' && r.dataset.how !== f; }); });
+  el.querySelector('.csv').onclick = () => {
+    const q = v => `"${String(v).replace(/"/g, '""')}"`, head = ['word', 'domain', 'stage', 'right', 'missed', 'known', 'guessed', 'shown', 'last answer', 'last date', 'last words a minute', 'last letters right %'];
+    const lines = [head.join(',')].concat(rows.map(r => { const h = r.hist || {}, L = h.last;
+      return [r.word, r.domain, STAGE[Math.min(4, r.box)], r.right, r.wrong, h.known || 0, h.guessed || 0, h.shown || 0, L ? L.how : '', L ? new Date(L.t).toISOString().slice(0, 10) : '', L ? L.wpm : '', L ? L.acc : ''].map(q).join(','); }));
+    download('typewriter-record.csv', 'text/csv;charset=utf-8', lines.join('\n') + '\n'); caption('The record is saved as a spreadsheet.');
+  };
+  el.querySelector('.no').onclick = function () { this.closest('.overlay').querySelector('.veil').click(); };
+}
+function twChart(pts) {   // words a minute (solid) and letters right (dashed), day by day
+  if (pts.length < 2) return '';
+  const W = 520, H = 124, pad = 26, maxW = Math.max(10, ...pts.map(p => p.w)) * 1.1, x = i => pad + i * (W - 2 * pad) / (pts.length - 1);
+  const yW = v => H - pad - (v / maxW) * (H - 2 * pad - 8), yA = v => H - pad - ((Math.max(50, v) - 50) / 50) * (H - 2 * pad - 8);
+  const line = (f, k) => pts.map((p, i) => `${x(i).toFixed(1)},${f(p[k]).toFixed(1)}`).join(' ');
+  return `<svg class="twchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Typing speed and accuracy, day by day"><polyline points="${line(yW, 'w')}" fill="none" stroke="#2b1d12" stroke-width="2"/>`
+    + `<polyline points="${line(yA, 'a')}" fill="none" stroke="#8e1c15" stroke-width="1.6" stroke-dasharray="4 3"/>`
+    + `<text x="${pad}" y="14" font-size="11" fill="#2b1d12">words a minute (solid) and letters right, 50 to 100% (dashed)</text>`
+    + `<text x="${pad}" y="${H - 6}" font-size="10" fill="#5a4330">${pts[0].d}</text><text x="${W - pad}" y="${H - 6}" font-size="10" fill="#5a4330" text-anchor="end">${pts[pts.length - 1].d}</text></svg>`;
+}
 /* ---------- test hook (only active with ?test in the address) ---------- */
 if (/[?&]test\b/.test(location.search)) {
   window.__T = {
