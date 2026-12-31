@@ -365,6 +365,9 @@ body.reduced .vtissue{transition:opacity .2s}body.reduced .vtissue.lifted{transf
 #tw-overlay .twwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:30rem;text-align:center;font-style:italic;color:#cdb98f;line-height:1.6;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .4s}
 #tw-overlay.on:not(.ready) .twwait{opacity:1}
 #tw-overlay .twwait button{font-style:italic;color:var(--goldl);border-bottom:1px solid rgba(220,189,122,.5);margin-top:.8rem}
+#tw-overlay .twx{position:absolute;right:max(1rem,3.2vw);top:12.4rem;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:rgba(12,8,5,.62);border:1px solid rgba(220,189,122,.65);color:#f3e6c8;font-size:2rem;line-height:1;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5);opacity:0;transition:opacity .4s,background .25s,border-color .25s;z-index:3}
+#tw-overlay.on .twx{opacity:1}#tw-overlay.pre .twx{display:none}
+#tw-overlay .twx:hover,#tw-overlay .twx:focus-visible{background:rgba(40,26,14,.88);border-color:#f1d28a;color:#fff}
 
 </style>
 </head>
@@ -2913,7 +2916,7 @@ function buildShelfPlates() {
   }
   // each shelf of lectures is also a place to go, like the desk or the door: stand back far enough to see all of it and its plate
   for (const { sh } of lectureShelves()) {
-    const sl = SHELF.slots.filter(x => x.book && x.book.lecture && x.book.lecture.shelfId === sh.id); if (!sl.length) continue;
+    const sl = SHELF.slots.filter(x => x.book && shelfIdOf(x.book) === sh.id); if (!sl.length) continue;
     const c = [0, 1, 2].map(k => sl.reduce((a, x) => a + x.c[k], 0) / sl.length), n = sl[0].az;
     const ys = sl.map(x => x.c[1]), lo = Math.min(...ys), hi = Math.max(...ys), back = 1.1 + (hi - lo) * 0.8;
     const pos = collide([c[0] + n[0] * back, 1.58, c[2] + n[2] * back]), target = [c[0] - n[0] * 0.1, (lo + hi) / 2 - 0.03, c[2] - n[2] * 0.1];
@@ -3443,24 +3446,31 @@ function buildShelfSlots(books) {
   }
   // the study shelves, from library.json: each shelf of lectures starts on a fresh row and has its own brass plate; the old texts follow
   const shelfB = books.filter(b => b.origin === 'shelf' && !b.gone).sort((a, b) => (a.shelfGroup - b.shelfGroup) || (a.shelfOrder - b.shelfOrder));
-  const shelfKey = b => b.lecture ? 'lec:' + b.lecture.shelfId : 'books';
-  let si = 0, ri = 0, lastG = null, lastK = null; SHELF.plates = [];
-  while (si < shelfB.length && ri < STUDY_ROWS.length) {
-    const rowId = STUDY_ROWS[ri++], row = rowById(rowId); if (!row) continue; let x = 0.05, n = 0;
-    while (si < shelfB.length) {
-      const b = shelfB[si], k = shelfKey(b);
-      if (n && k !== lastK) break;
-      const t = b.lecture ? 0.036 : bookThickness(b), hgt = Math.min(b.lecture ? 0.245 : bookHeight(b), row.h - 0.02);
-      const gap = n && b.shelfGroup !== lastG ? 0.035 : 0;
-      if (x + gap + t > row.len - 0.03) break;
-      if (k !== lastK && b.lecture) SHELF.plates.push({ rowId, shelfId: b.lecture.shelfId });
-      x += gap; slots.push(makeSlot(row, x, t, hgt, 0.2, b.cover.leather, b, { lean: 0 })); usedRows.add(rowId); x += t + 0.003; lastG = b.shelfGroup; lastK = k; si++; n++;
-    }
+  // each study shelf in library.json starts on a fresh row with its own brass plate, on the rows it names or the next free ones;
+  // a shelf named before its first volumes arrive still gets its row and its plate, and old texts with no shelf of their own follow
+  const groups = []; SHELF.plates = [];
+  for (const b of shelfB) { const sid = shelfIdOf(b), k = sid ? 'sh:' + sid : 'books'; let g = groups[groups.length - 1]; if (!g || g.key !== k) groups.push(g = { key: k, shelfId: sid, books: [] }); g.books.push(b); }
+  for (const sh of STUDY.shelves) if (!groups.some(g => g.shelfId === sh.id)) groups.push({ key: 'sh:' + sh.id, shelfId: sh.id, books: [] });
+  const taken = new Set(), pool = STUDY_ROWS.concat(STUDY_ROWS_MORE);
+  const takeRow = want => { for (const list of [want || [], pool]) for (const id of list) if (!taken.has(id) && !usedRows.has(id) && rowById(id)) { taken.add(id); return id; } return null; };
+  for (const g of groups) {
+    const sh = g.shelfId ? STUDY.shelves.find(x => x.id === g.shelfId) : null; let i = 0, first = true;
+    do {
+      const rowId = takeRow(sh && sh.rows); if (!rowId) break;
+      const row = rowById(rowId); usedRows.add(rowId); if (first && sh) SHELF.plates.push({ rowId, shelfId: sh.id }); first = false;
+      let x = 0.05, n = 0, lastG = null;
+      while (i < g.books.length) {
+        const b = g.books[i], t = b.lecture ? 0.036 : bookThickness(b), hgt = Math.min(b.lecture ? 0.245 : bookHeight(b), row.h - 0.02);
+        const gap = n && b.shelfGroup !== lastG ? 0.035 : 0;
+        if (x + gap + t > row.len - 0.03) break;
+        x += gap; slots.push(makeSlot(row, x, t, hgt, 0.2, b.cover.leather, b, { lean: 0 })); x += t + 0.003; lastG = b.shelfGroup; i++; n++;
+      }
+      if (!n && i < g.books.length) i++;   // a volume too thick even for an empty row stays off the shelf
+    } while (i < g.books.length);
   }
   for (const row of S.rows) {
-    if (row.caseId === 'R' && usedRows.has(row.id)) continue;
+    if (usedRows.has(row.id)) continue;   // a row given to a study shelf, or to the visitor's own books
     if (row.caseId === 'BR' && row.unit === 0 && row.row > 0) continue; // the visitor's unit stays sparse
-    if (row.caseId === 'BR' && row.unit === 1 && usedRows.has(row.id)) continue;
     fillRow(row, slots, seeded, adopted);
   }
   return slots;
@@ -4206,6 +4216,9 @@ function ancientAsBook(info) {
    ============================================================ */
 const STUDY = { data: null, source: '', title: 'The Study Shelf', topics: new Map(), shelves: [], booksTitle: '', lit: new Set() };
 const STUDY_ROWS = ['R:3:3', 'R:4:3', 'R:4:2', 'R:3:2', 'R:3:4', 'R:4:4', 'R:3:5', 'R:4:5', 'R:3:6', 'R:4:6', 'R:2:3', 'R:2:4', 'R:2:2'];
+// rows for the shelves still to come: the rest of the right wall's middle shelves, then the left wall's
+const STUDY_ROWS_MORE = ['R:2:5', 'R:2:6', 'R:1:3', 'R:1:4', 'R:1:2', 'R:1:5', 'R:1:6', 'R:5:2', 'R:5:4', 'R:5:5', 'R:6:2', 'R:6:4', 'R:6:5', 'R:0:3', 'R:0:4', 'R:0:2', 'R:0:5', 'R:2:7', 'R:3:7', 'R:4:7', 'L:3:3', 'L:3:4', 'L:2:3', 'L:2:4', 'L:5:3', 'L:5:4', 'L:3:2', 'L:2:2', 'L:5:2', 'L:6:3'];
+const shelfIdOf = b => (b && (b.lecture ? b.lecture.shelfId : b.shelfId)) || '';
 const studySlug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'untitled';
 const hexOr = (v, d) => /^#[0-9a-f]{6}$/i.test(String(v || '')) ? v : d;
 function embedSrc(e) { // accepts Stream's whole embed code or just the address inside it
@@ -4229,7 +4242,7 @@ function applyStudyData(data) {
   STUDY.booksTitle = String(data.booksTitle || 'Old texts on the study shelf');
   STUDY.topics = new Map((data.topics || []).map(t => [String(t.id || studySlug(t.name)), t]));
   STUDY.shelves = (Array.isArray(data.shelves) && data.shelves.length ? data.shelves : [{ id: 'lectures', title: STUDY.title, series: [] }])
-    .map((x, k) => ({ id: String(x.id || 'shelf' + k), title: String(x.title || STUDY.title), series: (Array.isArray(x.series) ? x.series : []).map(String) }));
+    .map((x, k) => ({ id: String(x.id || 'shelf' + k), title: String(x.title || STUDY.title), series: (Array.isArray(x.series) ? x.series : []).map(String), rows: Array.isArray(x.rows) && x.rows.length ? x.rows.map(String) : null }));
   const lit = LIB.meta.settings.shelfLight; STUDY.lit = new Set(Array.isArray(lit) ? lit : []);
   const topicIds = [...STUDY.topics.keys()], keep = new Set(), now = Date.now();
   const shelfIndex = code => { let k = STUDY.shelves.findIndex(x => x.series.includes(code)); if (k < 0) k = STUDY.shelves.findIndex(x => !x.series.length); return Math.max(0, k); };
@@ -4245,7 +4258,8 @@ function applyStudyData(data) {
     const title = String(o.title || 'Untitled');
     const chapters = Array.isArray(o.chapters) && o.chapters.length ? o.chapters.map(c => ({ title: String(c.title || ''), text: String(c.text || ''), format: c.verse ? 'verse' : 'prose' }))
       : [{ title: '', text: String(o.text || ''), format: o.verse ? 'verse' : 'prose' }];
-    put('shelf-' + studySlug(o.id || title), { title, author: String(o.author || ''), kind: KIND_NAMES[o.kind] ? o.kind : 'reflections', chapters, shelfGroup: 100000, shelfOrder: i, lecture: null,
+    const bk = STUDY.shelves.findIndex(x => x.id === String(o.shelf || ''));   // a book may stand on a shelf of its own, named in shelves
+    put('shelf-' + studySlug(o.id || title), { title, author: String(o.author || ''), kind: KIND_NAMES[o.kind] ? o.kind : 'reflections', chapters, shelfGroup: bk >= 0 ? bk * 1000 + 999 : 100000, shelfOrder: i, lecture: null, shelfId: bk >= 0 ? STUDY.shelves[bk].id : '',
       cover: { leather: hexOr(o.leather, '#4a2a18'), tooling: 'frame', emblem: 'none', ink: 'gold' }, source: String(o.source || ''), year: String(o.year || ''), about: String(o.about || '') });
   });
   const seriesNames = data.seriesNames && typeof data.seriesNames === 'object' ? data.seriesNames : {};
@@ -4402,7 +4416,7 @@ function refreshShelfLight() {
 }
 
 /* ---------- the Year in Review: an index for each shelf of lectures ---------- */
-function lectureShelves() { const sb = shelfBooks(); return STUDY.shelves.map(sh => ({ sh, list: sb.filter(b => b.lecture && b.lecture.shelfId === sh.id) })).filter(x => x.list.length); }
+function lectureShelves() { const sb = shelfBooks(); return STUDY.shelves.map(sh => ({ sh, list: sb.filter(b => shelfIdOf(b) === sh.id) })).filter(x => x.list.length); }
 function openShelfPanel(shelfId) { return openYearIndex(shelfId); }
 function openYearIndex(shelfId) {
   const all = lectureShelves(); if (!all.length) return;
@@ -4412,16 +4426,16 @@ function openYearIndex(shelfId) {
   const opt = (key, label, n, col) => `<label class="tog lit"><input type="checkbox" value="${esc(key)}" ${STUDY.lit.has(key) ? 'checked' : ''}>${col ? `<i class="swatch" style="background:${col}"></i>` : ''}<span>${esc(label)}${n ? ` <em>(${n})</em>` : ''}</span></label>`;
   const render = () => {
     m.el.querySelectorAll('.ytabs button').forEach(b => { const on = b.dataset.s === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
-    const x = all.find(y => y.sh.id === cur), lec = x.list.slice().sort((a, b) => String(b.lecture.date).localeCompare(String(a.lecture.date)));
+    const x = all.find(y => y.sh.id === cur), vols = x.list.filter(b => !b.lecture), lec = x.list.filter(b => b.lecture).sort((a, b) => String(b.lecture.date).localeCompare(String(a.lecture.date)));
     const counts = new Map(); for (const b of lec) counts.set(b.lecture.topicId, (counts.get(b.lecture.topicId) || 0) + 1);
     const topics = [...STUDY.topics].filter(([id]) => counts.has(id));
-    body.innerHTML = `<h3>${esc(x.sh.title)}</h3><p class="quiet">${lec.length} ${lec.length === 1 ? 'lecture' : 'lectures'}, newest first. Choose one and it is brought down from the shelf.</p>
-      <ul class="ylist">${lec.map(b => `<li><button data-id="${esc(b.id)}"><i class="swatch" style="background:${b.cover.leather}"></i><span class="yd">${esc(lectureDate(b.lecture.date, { month: 'short', day: 'numeric', year: 'numeric' }))}</span><span class="yt"><cite>${esc(b.title)}</cite>${b.author ? `<em>${esc(b.author)}</em>` : ''}</span>${isLit(b) ? '<span class="yglow" title="This volume glows on the shelf">\u2726</span>' : ''}</button></li>`).join('')}</ul>
-      <details class="yglowset"${[...STUDY.lit].length ? ' open' : ''}><summary>Make volumes glow on the shelf</summary><p class="quiet">Nothing glows until you choose it here.</p>
+    body.innerHTML = `<h3>${esc(x.sh.title)}</h3><p class="quiet">${[lec.length ? `${lec.length} ${lec.length === 1 ? 'lecture' : 'lectures'}, newest first` : '', vols.length ? `${vols.length} ${vols.length === 1 ? 'volume' : 'volumes'}` : ''].filter(Boolean).join('; ')}. Choose one and it is brought down from the shelf.</p>
+      <ul class="ylist">${lec.map(b => `<li><button data-id="${esc(b.id)}"><i class="swatch" style="background:${b.cover.leather}"></i><span class="yd">${esc(lectureDate(b.lecture.date, { month: 'short', day: 'numeric', year: 'numeric' }))}</span><span class="yt"><cite>${esc(b.title)}</cite>${b.author ? `<em>${esc(b.author)}</em>` : ''}</span>${isLit(b) ? '<span class="yglow" title="This volume glows on the shelf">\u2726</span>' : ''}</button></li>`).join('')}${vols.map(b => `<li><button data-id="${esc(b.id)}"><i class="swatch" style="background:${b.cover.leather}"></i><span class="yd">${esc(b.year || '')}</span><span class="yt"><cite>${esc(b.title)}</cite>${b.author ? `<em>${esc(b.author)}</em>` : ''}</span></button></li>`).join('')}</ul>
+      ${lec.length ? `<details class="yglowset"${[...STUDY.lit].length ? ' open' : ''}><summary>Make volumes glow on the shelf</summary><p class="quiet">Nothing glows until you choose it here.</p>
       <div class="lits">${opt('shelf:' + cur, 'Every lecture on this shelf', lec.length)}${topics.map(([id, t]) => opt('topic:' + id, t.name || id, counts.get(id), hexOr(t.leather, '#3a3a2a'))).join('')}</div>
-      <div class="row"><button class="none">Light none</button></div></details>`;
+      <div class="row"><button class="none">Light none</button></div></details>` : ''}`;
     body.querySelectorAll('.ylist button').forEach(btn => btn.onclick = () => { const b = LIB.books.get(btn.dataset.id); m.close(); if (b) fetchBook(b); });
-    body.querySelector('.none').onclick = () => { STUDY.lit.clear(); setSetting('shelfLight', []); refreshShelfLight(); render(); };
+    const nn = body.querySelector('.none'); if (nn) nn.onclick = () => { STUDY.lit.clear(); setSetting('shelfLight', []); refreshShelfLight(); render(); };
   };
   m.el.addEventListener('change', e => { const t = e.target; if (t.type !== 'checkbox') return; t.checked ? STUDY.lit.add(t.value) : STUDY.lit.delete(t.value); setSetting('shelfLight', [...STUDY.lit]); refreshShelfLight(); const open = body.querySelector('.yglowset').open; render(); body.querySelector('.yglowset').open = open; });
   m.el.querySelector('.ytabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.s !== cur) { cur = b.dataset.s; render(); } });
@@ -4726,7 +4740,7 @@ function act(name, p) {
     case 'armillary': S.armillary.vel += 2.2; AUDIO.chime(); return;
     case 'stethoscope': AUDIO.heartbeat(); caption(AUDIO.ok() ? 'You put the earpieces in, and the room goes quiet. Somewhere a heart keeps time.' : 'You put the earpieces in, and the room goes quiet. (Turn on the sound in the almanac to hear the heart.)'); return;
     case 'shelfpanel': return openShelfPanel();
-    case 'yearindex': return openYearIndex(p.shelfId);
+    case 'yearindex': { const sh = STUDY.shelves.find(x => x.id === p.shelfId); if (sh && !shelfBooks().some(b => shelfIdOf(b) === sh.id)) return caption(`${sh.title}. This shelf is waiting for its first volumes.`); return openYearIndex(p.shelfId); }
     case 'globe': S.globe.vel += 3; AUDIO.whirr(); if (!F.globe) { F.globe = 1; saveMeta(); caption('The globe turns. None of these countries are on any map you know.'); } return;
     case 'tablebook': { const id = LIB.meta.settings.lastBook, b = (id && LIB.books.get(id)) || LIB.books.get('seed-nocturnes'); if (b) openReader(b, {}); return; }
     case 'spectacles': { const on = LIB.meta.settings.textScale > 1.05; setSetting('textScale', on ? 1 : 1.25); caption(on ? 'You set the spectacles down.' : 'You put on the spectacles. The print grows larger.'); return; }
@@ -5547,8 +5561,8 @@ function renderCatList() {
   if (mine.length) L.append(h('ul', null, mine.map(entry)));
   else L.append(h('p', { class: 'quiet' }, 'None yet. ', h('button', { class: 'inline', onclick: () => closeCatalogue(() => openBinder('new')) }, 'Begin a book'), ' and it will take its place on the shelves beside the window.'));
   for (const { sh, list } of lectureShelves()) L.append(h('h3', null, sh.title), h('p', { class: 'quiet' }, h('button', { class: 'inline', onclick: () => { closeCatalogue(); openYearIndex(sh.id); } }, 'Open the index for this shelf'), ', where you can also choose which volumes glow.'),
-    h('ul', null, list.slice().sort((a, b) => String(b.lecture.date).localeCompare(String(a.lecture.date))).map(entry)));
-  const olds = shelfBooks().filter(b => !b.lecture); if (olds.length) L.append(h('h3', null, STUDY.booksTitle), h('ul', null, olds.map(entry)));
+    h('ul', null, list.slice().sort((a, b) => String(b.lecture ? b.lecture.date : '').localeCompare(String(a.lecture ? a.lecture.date : ''))).map(entry)));
+  const olds = shelfBooks().filter(b => !b.lecture && !b.shelfId); if (olds.length) L.append(h('h3', null, STUDY.booksTitle), h('ul', null, olds.map(entry)));
   L.append(h('h3', null, 'Left by the keepers before you'), h('ul', null, old.map(entry)));
 }
 function fetchBook(b) {
@@ -5937,47 +5951,149 @@ function paintStarsCanvas(W, H) {
    ============================================================ */
 // The typewriter itself lives in writing-machine.html beside this file, inside a sealed frame of its own,
 // so nothing in it can disturb the library. The library keeps its pages, words and progress, and its manuscripts go into the library's books.
-const TWB = { node: null, pick: null, shelfM: null, deskM: T(0.0, DESK.top, -3.5), onDesk: false, anim: null, el: null, frame: null, ready: false, open: false, covering: false, dirty: false, waitT: 0 };
+const TWB = { node: null, pick: null, shelfM: null, deskM: T(0.0, DESK.top, -3.5), onDesk: false, anim: null, el: null, frame: null, ready: false, open: false, covering: false, dirty: false, waitT: 0, lastBookId: null, lastChId: null };
+VIEWS.twdesk = { pos: [0, 1.085, -3.03], target: [0, 0.86, -3.53], lim: [0.65, 0.45], label: 'the typewriter' };
+const TW_FONT = '"Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace';
+const TW_SANS = 'Futura, "Century Gothic", "Helvetica Neue", Helvetica, Arial, sans-serif';
+function twKeyAtlas(labels) { // round key tops: black glass with a white letter, 64 to a sheet
+  const cols = 16, rows = 4, S0 = 64, cv = canvas(cols * S0, rows * S0), x = cv.getContext('2d');
+  labels.forEach((t, i) => {
+    const cx = (i % cols) * S0 + S0 / 2, cy = Math.floor(i / cols) * S0 + S0 / 2;
+    const g = x.createRadialGradient(cx - 9, cy - 11, 2, cx, cy, 30); g.addColorStop(0, '#3a3836'); g.addColorStop(0.55, '#121111'); g.addColorStop(1, '#050505');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 30, 0, TAU); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.22)'; x.lineWidth = 1.2; x.beginPath(); x.arc(cx, cy, 26, 0, TAU); x.stroke();
+    x.fillStyle = '#f4efe2'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = t.length > 1 ? `700 ${t.length > 4 ? 11 : 13}px ${TW_SANS}` : `700 31px ${TW_SANS}`; x.fillText(t, cx, cy + 1);
+    x.fillStyle = 'rgba(255,255,255,0.30)'; x.beginPath(); x.ellipse(cx - 8, cy - 14, 11, 5, -0.5, 0, TAU); x.fill();   // the gleam on the glass
+  });
+  return { tex: texCanvas(cv, { repeat: false, mips: true }), cols, rows };
+}
+function twDecal() { // the gold name on the front
+  const cv = canvas(512, 48), x = cv.getContext('2d'), g = x.createLinearGradient(0, 6, 0, 42);
+  g.addColorStop(0, '#f6dc8a'); g.addColorStop(0.5, '#b08a3a'); g.addColorStop(1, '#e9c76c');
+  x.fillStyle = g; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 30px ${TW_SANS}`;
+  const word = 'MARCHBANK', sp = 44; [...word].forEach((c, i) => x.fillText(c, 256 + (i - (word.length - 1) / 2) * sp, 25));
+  return texCanvas(cv, { repeat: false, mips: true });
+}
+function twScale() { // the paper scale along the carriage
+  const cv = canvas(512, 24), x = cv.getContext('2d'); x.fillStyle = '#e9e1cc'; x.fillRect(0, 0, 512, 24);
+  x.fillStyle = '#2a2420'; x.font = `600 9px ${TW_SANS}`; x.textAlign = 'center';
+  for (let k = 0; k <= 70; k++) { const px = 12 + k * (488 / 70), long = k % 5 === 0; x.fillRect(px - 0.5, 0, 1, long ? 9 : 5); if (k % 10 === 0) x.fillText(String(k), px, 20); }
+  return texCanvas(cv, { repeat: false, mips: true });
+}
+// the sheet rolled into the machine: the newest lines of the book being typed sit just above the platen
+function drawTypedSheet() {
+  const cv = S.twPageCv || (S.twPageCv = canvas(512, 404)), x = cv.getContext('2d'), W = cv.width, H = cv.height;
+  x.fillStyle = '#efe6d2'; x.fillRect(0, 0, W, H); grainOverlay(x, W, H, 0.05, 13);
+  const b = (TWB.lastBookId && LIB.books.get(TWB.lastBookId)) || null;
+  const c = b ? (b.chapters.find(ch => ch.id === TWB.lastChId) || b.chapters[b.chapters.length - 1]) : null, txt = c ? stripMarks(c.text || '').trim() : '';
+  x.font = `700 15px ${TW_FONT}`; x.textBaseline = 'alphabetic';
+  const r = mulberry32(17), cw = x.measureText('M').width || 9, cols = Math.floor((W - 64) / cw), lh = 19, lines = [];
+  if (txt) for (const para of txt.split('\n')) { let s = para; if (!s) { lines.push(''); continue; } while (s.length > cols) { let k = s.lastIndexOf(' ', cols); if (k < 10) k = cols; lines.push(s.slice(0, k)); s = s.slice(k).replace(/^ /, ''); } lines.push(s); }
+  else lines.push(' '.repeat(Math.max(0, cols - 17)) + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+  const show = txt ? lines.slice(-Math.floor((H - 40) / lh)) : lines;
+  let y = txt ? H - 24 - (show.length - 1) * lh : 42;
+  for (const ln of show) { let xx = 32; for (const ch of ln) { if (ch !== ' ') { x.fillStyle = `rgba(24,22,28,${0.7 + r() * 0.26})`; x.fillText(ch, xx + (r() - 0.5) * 0.7, y + (r() - 0.5) * 0.7); } xx += cw; } y += lh; }
+  if (S.mats.twPage) texCanvas(cv, { tex: S.mats.twPage.u.uMap, repeat: false, mips: true });
+  return cv;
+}
 function buildTypewriterProp(M) {
   TWB.shelfM = M.slice();
   const nd = TWB.node = node('typewriter', M.slice()), m = S.mats;
-  m.twLac = m.twLac || SM([], { uColor: lin3('#100e0e'), uRough: 0.2, uEnvI: 1.2, uSpecK: 1.5 });
-  m.twKey = m.twKey || SM([], { uColor: lin3('#161618'), uRough: 0.28, uEnvI: 0.9, uSpecK: 1.3 });
-  m.twLeg = m.twLeg || SM([], { uColor: lin3('#e8e2d2'), uRough: 0.5, uEnvI: 0.2 });
-  m.twRib = m.twRib || SM([], { uColor: lin3('#7a1410'), uRough: 0.6, uEnvI: 0.2 });
-  const lac = new Batch(), key = new Batch(), leg = new Batch(), chr = new Batch(), rub = new Batch(), rib = new Batch(), pap = new Batch();
-  const alongX = M4.compose(0, 0, 0, 0, 0, -PI / 2);
-  lac.add(G.cbox(0.30, 0.028, 0.25, 0.008), T(0, 0.014, 0));                                      // the base
-  lac.add(G.cbox(0.28, 0.052, 0.12, 0.016), T(0, 0.054, -0.058));                                   // the body beneath the carriage
-  lac.add(G.cbox(0.27, 0.012, 0.13, 0.004), M4.mul(T(0, 0.036, 0.062), M4.compose(0, 0, 0, 0.2, 0, 0))); // the sloping keyboard deck
-  lac.add(G.cbox(0.24, 0.036, 0.07, 0.016), T(0, 0.074, -0.004));                                   // the hood over the typebars
-  for (let r = 0; r < 4; r++) {
-    const n = r === 0 ? 9 : r === 3 ? 11 : 10, z = 0.108 - r * 0.021, y = 0.046 + r * 0.0058, x0 = -(n - 1) * 0.0105 + (r % 2) * 0.004;
-    for (let i = 0; i < n; i++) {
-      const x = x0 + i * 0.021;
-      chr.add(G.cyl(0.0012, 0.0012, 0.016, 5), T(x, y - 0.016, z + 0.004));
-      key.add(G.cyl(0.0078, 0.0078, 0.0055, 14), T(x, y, z));
-      chr.add(G.torus(0.0079, 0.0011, 14, 5), T(x, y + 0.0055, z, 0, PI / 2));
-      leg.add(G.cyl(0.0035, 0.0035, 0.0004, 10), T(x, y + 0.0056, z));
-    }
+  const KEYS = ['1234567890-', 'QWERTYUIOP', 'ASDFGHJKL;', 'ZXCVBNM,./'], EXTRA = [['TAB', 1, -0.111], ['LOCK', 2, -0.104], ['SHIFT', 3, -0.097], ['SHIFT', 3, 0.110], ['\u2190', 0, 0.108]];
+  const atlas = twKeyAtlas([...KEYS.join(''), ...EXTRA.map(e => e[0])]);
+  m.twLac = m.twLac || SM([], { uColor: lin3('#0b0a0a'), uRough: 0.13, uEnvI: 1.5, uSpecK: 1.8 });
+  m.twChrome = m.twChrome || SM([], { uColor: lin3('#dfe3e8'), uRough: 0.09, uMetal: 1, uEnvI: 1.7 });
+  m.twSteel = m.twSteel || SM([], { uColor: lin3('#33363b'), uRough: 0.3, uMetal: 1, uEnvI: 1.0 });
+  m.twKeys = SM(['USE_MAP', 'ALPHA_TEST'], { uMap: atlas.tex, uRough: 0.13, uEnvI: 1.2, uSpecK: 1.4 });
+  m.twRed = m.twRed || SM([], { uColor: lin3('#8e1a12'), uRough: 0.55, uEnvI: 0.25 });
+  m.twBlack = m.twBlack || SM([], { uColor: lin3('#161416'), uRough: 0.5, uEnvI: 0.25 });
+  m.twDecal = m.twDecal || SM(['USE_MAP', 'ALPHA_TEST'], { uMap: twDecal(), uRough: 0.28, uMetal: 0.7, uEnvI: 1.1 });
+  m.twScale = m.twScale || SM(['USE_MAP'], { uMap: twScale(), uRough: 0.35, uEnvI: 0.6 });
+  if (!m.twPage) { drawTypedSheet(); m.twPage = SM(['USE_MAP'], { uMap: texCanvas(S.twPageCv, { repeat: false, mips: true }), uRough: 0.85, uWrap: 0.25, uEnvI: 0.04, uSpecK: 0.3 }); drawTypedSheet(); }
+  const lac = new Batch(), chr = new Batch(), stl = new Batch(), rub = new Batch(), red = new Batch(), blk = new Batch(), keys = new Batch(), dec = new Batch(), scl = new Batch(), pap = new Batch(), gil = new Batch();
+  const alongX = (x, y, z, dir = 1) => T(x, y, z, 0, 0, dir > 0 ? -PI / 2 : PI / 2);
+  // the body: a side profile carried across the machine, on a base with rubber feet
+  const W = 0.272, prof = [[0.128, 0.012], [0.128, 0.028], [0.121, 0.032], [0.034, 0.066], [0.030, 0.084], [-0.118, 0.084], [-0.128, 0.078], [-0.128, 0.012]];
+  lac.add(G.extrude(prof, [], W), T(-W / 2, 0, 0, -PI / 2));
+  lac.add(G.cbox(0.296, 0.008, 0.262, 0.003), T(0, 0.008, 0));
+  for (const [fx, fz] of [[-0.13, -0.115], [0.13, -0.115], [-0.13, 0.115], [0.13, 0.115]]) rub.add(G.cyl(0.007, 0.007, 0.004, 12), T(fx, 0, fz));
+  for (const s of [-1, 1]) chr.add(G.tube([[s * 0.1365, 0.032, 0.121], [s * 0.1365, 0.066, 0.034], [s * 0.1365, 0.084, 0.030], [s * 0.1365, 0.084, -0.118]], 0.0008, 5), M4.I());
+  dec.add(G.plane(0.13, 0.0122), T(0, 0.0195, 0.1286));
+  for (const y of [0.0262, 0.0128]) gil.add(G.box(0.25, 0.0007, 0.0005), T(0, y, 0.1287));
+  // the top cover, with its window over the typebars
+  const win = []; for (let i = 0; i <= 24; i++) { const t = PI * i / 24; win.push([0.068 * Math.cos(t), 0.036 - 0.052 * Math.sin(t)]); }
+  lac.add(G.extrude(rectPts(-0.136, -0.030, 0.136, 0.040), [win], 0.008), T(0, 0.096, 0, 0, -PI / 2));
+  stl.add(G.shape(win), T(0, 0.0848, 0, 0, -PI / 2));
+  chr.add(G.tube(win.map(([px, py]) => [px, 0.0962, -py]).concat([[0.068, 0.0962, -0.036]]), 0.0009, 5), M4.I());
+  // the typebars, fanned round their segment and resting toward the keys
+  const P = [0, 0.0866, -0.040];
+  stl.add(G.torus(0.045, 0.0028, 30, 6, PI), T(P[0], P[1], P[2], 0, PI / 2));
+  for (let i = 0; i < 40; i++) { const th = (-84 + i * 168 / 39) * DEG, sn = Math.sin(th), cs = Math.cos(th);
+    stl.add(G.box(0.0016, 0.0012, 0.040), T(P[0] + sn * 0.066, P[1] - 0.0018, P[2] + cs * 0.066, th, 0.05));
+    chr.add(G.box(0.003, 0.0035, 0.004), T(P[0] + sn * 0.087, P[1] - 0.003, P[2] + cs * 0.087, th)); }
+  // the keyboard: four stepped rows of glossy round keys on chrome stems, and the space bar
+  const slope = z => 0.032 + (0.121 - z) * (0.034 / 0.087), rowZ = [0.043, 0.062, 0.081, 0.100], rowX0 = [-0.0975, -0.0905, -0.0835, -0.0765];
+  let cell = 0;
+  const keyTop = (c, size) => { const g = G.plane(size, size); for (let k = 0; k < g.u.length; k += 2) { g.u[k] = ((c % atlas.cols) + g.u[k]) / atlas.cols; g.u[k + 1] = (atlas.rows - 1 - Math.floor(c / atlas.cols) + g.u[k + 1]) / atlas.rows; } return g; };
+  const key = (kx, kz, c) => { const base = slope(kz), top = base + 0.012;
+    chr.add(G.cyl(0.001, 0.001, top - 0.003 - base + 0.002, 6, false), T(kx, base - 0.002, kz));
+    lac.add(G.cyl(0.0068, 0.0068, 0.003, 18), T(kx, top - 0.003, kz));
+    chr.add(G.torus(0.0071, 0.00095, 18, 5), T(kx, top - 0.0004, kz, 0, PI / 2));
+    keys.add(keyTop(c, 0.0137), T(kx, top + 0.0002, kz, 0, -PI / 2)); };
+  KEYS.forEach((row, r) => { for (let k = 0; k < row.length; k++) key(rowX0[r] + k * 0.0185, rowZ[r], cell++); });
+  for (const [, r, kx] of EXTRA) key(kx, rowZ[r], cell++);
+  chr.add(G.cbox(0.118, 0.0045, 0.008, 0.0015), T(0.004, 0.0405, 0.117));
+  for (const s of [-1, 1]) chr.add(G.box(0.0015, 0.0015, 0.012), T(0.004 + s * 0.052, 0.038, 0.110));
+  // two ribbon spools, the ribbon running through its guides to the vibrator at the printing point
+  const ribbon = (ax, az, bx, bz, y0, y1, lo, hi, batch) => { const g = new Geo(), nx = -(bz - az), nz = bx - ax, l = Math.hypot(nx, nz) || 1;
+    for (const sg of [1, -1]) { const k0 = g.p.length / 3, ux = sg * nx / l, uz = sg * nz / l;
+      g.v(ax, y0 + lo, az, ux, 0, uz, 0, 0); g.v(bx, y1 + lo, bz, ux, 0, uz, 1, 0); g.v(bx, y1 + hi, bz, ux, 0, uz, 1, 1); g.v(ax, y0 + hi, az, ux, 0, uz, 0, 1);
+      if (sg > 0) g.quad(k0, k0 + 1, k0 + 2, k0 + 3); else g.quad(k0, k0 + 3, k0 + 2, k0 + 1); }
+    batch.add(g, M4.I()); };
+  for (const s of [-1, 1]) { const sx = s * 0.088, sz = -0.008;
+    chr.add(G.cyl(0.021, 0.021, 0.0008, 28), T(sx, 0.096, sz));
+    red.add(G.cyl(0.0165, 0.0165, 0.006, 28), T(sx, 0.0968, sz)); blk.add(G.cyl(0.0165, 0.0165, 0.006, 28), T(sx, 0.1028, sz));
+    chr.add(G.cyl(0.021, 0.021, 0.0008, 28), T(sx, 0.1088, sz));
+    for (let k = 0; k < 6; k++) { const a = k * TAU / 6; stl.add(G.cyl(0.0028, 0.0028, 0.0003, 10), T(sx + Math.cos(a) * 0.0125, 0.1097, sz + Math.sin(a) * 0.0125)); }
+    chr.add(G.cyl(0.004, 0.004, 0.0045, 12), T(sx, 0.1096, sz)); stl.add(G.cyl(0.0018, 0.0018, 0.0012, 8), T(sx, 0.1141, sz));
+    ribbon(s * 0.072, sz - 0.008, s * 0.0125, -0.0505, 0.0968, 0.109, 0, 0.006, red); ribbon(s * 0.072, sz - 0.008, s * 0.0125, -0.0505, 0.0968, 0.109, 0.006, 0.012, blk);
+    chr.add(G.box(0.0012, 0.016, 0.0012), T(s * 0.0125, 0.117, -0.0505)); }
+  ribbon(-0.0125, -0.0505, 0.0125, -0.0505, 0.109, 0.109, 0, 0.006, red); ribbon(-0.0125, -0.0505, 0.0125, -0.0505, 0.109, 0.109, 0.006, 0.012, blk);
+  chr.add(G.box(0.03, 0.0035, 0.0008), T(0, 0.1262, -0.0556));
+  // the carriage: rails, end plates, platen, fluted knobs, paper bail and rollers, scale, levers, paper table
+  for (const z of [-0.078, -0.112]) chr.add(G.cyl(0.0025, 0.0025, 0.33, 12), alongX(-0.165, 0.092, z));
+  for (const s of [-1, 1]) lac.add(G.cbox(0.012, 0.010, 0.046, 0.002), T(s * 0.12, 0.088, -0.095));
+  for (const x0 of [-0.09, 0.085]) chr.add(G.cbox(0.008, 0.007, 0.007, 0.0015), T(x0, 0.0955, -0.112));
+  for (const s of [-1, 1]) lac.add(G.cbox(0.006, 0.040, 0.060, 0.002), T(s * 0.140, 0.112, -0.090));
+  rub.add(G.cyl(0.0175, 0.0175, 0.27, 32), alongX(-0.135, 0.120, -0.072));
+  for (const s of [-1, 1]) {
+    const x0 = s * 0.143;
+    lac.add(G.lathe([[0, 0], [0.012, 0], [0.0135, 0.002], [0.0135, 0.014], [0.012, 0.0165], [0, 0.0165]], 24), alongX(x0, 0.120, -0.072, s));
+    for (let k = 0; k < 16; k++) { const a = k * TAU / 16; lac.add(G.box(0.012, 0.0022, 0.0022), T(x0 + s * 0.008, 0.120 + Math.sin(a) * 0.0136, -0.072 + Math.cos(a) * 0.0136)); }
+    chr.add(G.cyl(0.006, 0.006, 0.0009, 18), alongX(x0 + s * 0.0165, 0.120, -0.072, s));
+    chr.add(G.cyl(0.0022, 0.0022, 0.006, 10), alongX(x0 - s * 0.004, 0.120, -0.072, s));
   }
-  chr.add(G.cbox(0.13, 0.005, 0.011, 0.002), T(0, 0.04, 0.132));                                    // the space bar
-  rub.add(G.cyl(0.017, 0.017, 0.30, 20), M4.mul(T(-0.15, 0.1, -0.078), alongX));                    // the platen
-  for (const x of [0.15, -0.17]) lac.add(G.cyl(0.015, 0.015, 0.02, 16), M4.mul(T(x, 0.1, -0.078), alongX));
-  for (const z of [-0.035, -0.12]) chr.add(G.box(0.33, 0.005, 0.008), T(0, 0.084, z));             // the carriage rails
-  for (const s of [-1, 1]) { lac.add(G.cyl(0.021, 0.021, 0.01, 16), T(s * 0.08, 0.081, -0.004)); rib.add(G.cyl(0.017, 0.017, 0.011, 16), T(s * 0.08, 0.0815, -0.004)); }
-  chr.add(G.tube([[-0.15, 0.1, -0.06], [-0.18, 0.12, -0.04], [-0.2, 0.135, 0.0]], 0.0028, 6), M4.I()); // the return lever
-  pap.add(G.plane(0.18, 0.15), M4.mul(T(0, 0.175, -0.1), M4.compose(0, 0, 0, -0.32, 0, 0)));        // a sheet rolled in
-  nodeDraw(nd, lac, m.twLac); nodeDraw(nd, key, m.twKey); nodeDraw(nd, leg, m.twLeg); nodeDraw(nd, chr, S.mats.steel);
-  nodeDraw(nd, rub, S.mats.rubber); nodeDraw(nd, rib, m.twRib); nodeDraw(nd, pap, S.mats.page, { shadow: false });
-  TWB.pick = addPick({ id: 'typewriter', act: 'typewriter', node: nd, mn: [-0.17, 0, -0.14], mx: [0.17, 0.26, 0.15], label: 'a typewriter' });
-  return 0.34;
+  const by = 0.120 + 0.019 * Math.sin(50 * DEG), bz = -0.072 + 0.019 * Math.cos(50 * DEG);
+  chr.add(G.cyl(0.0012, 0.0012, 0.25, 8), alongX(-0.125, by, bz));
+  for (const s of [-1, 1]) { chr.add(G.tube([[s * 0.125, by, bz], [s * 0.132, by - 0.004, bz - 0.012], [s * 0.137, by - 0.008, bz - 0.026]], 0.0012, 6), M4.I()); rub.add(G.cyl(0.003, 0.003, 0.008, 12), alongX(s * 0.045 - 0.004, by, bz)); }
+  scl.add(G.plane(0.24, 0.0075), T(0, 0.1012, -0.0508, 0, -0.5));
+  chr.add(G.tube([[-0.143, 0.128, -0.080], [-0.155, 0.134, -0.066], [-0.166, 0.142, -0.046], [-0.172, 0.152, -0.024], [-0.172, 0.160, -0.006]], 0.0018, 8), M4.I());
+  lac.add(G.sphere(0.0047, 12, 8), T(-0.172, 0.161, -0.004));
+  chr.add(G.tube([[0.140, 0.130, -0.100], [0.146, 0.145, -0.108], [0.150, 0.156, -0.112]], 0.0015, 6), M4.I()); lac.add(G.sphere(0.003, 10, 6), T(0.150, 0.157, -0.113));
+  lac.add(G.box(0.22, 0.07, 0.0015), T(0, 0.1677, -0.0947, 0, -0.314));
+  for (const s of [-1, 1]) chr.add(G.box(0.0015, 0.05, 0.004), T(s * 0.096, 0.168, -0.093, 0, -0.314));
+  pap.add(G.plane(0.19, 0.15), T(0, 0.2088, -0.0977, 0, -0.314));
+  nodeDraw(nd, lac, m.twLac); nodeDraw(nd, chr, m.twChrome); nodeDraw(nd, stl, m.twSteel); nodeDraw(nd, rub, S.mats.rubber); nodeDraw(nd, red, m.twRed); nodeDraw(nd, blk, m.twBlack);
+  nodeDraw(nd, keys, m.twKeys, { shadow: false }); nodeDraw(nd, dec, m.twDecal, { shadow: false }); nodeDraw(nd, scl, m.twScale, { shadow: false }); nodeDraw(nd, gil, S.mats.gilt, { shadow: false }); nodeDraw(nd, pap, m.twPage, { shadow: false });
+  TWB.pick = addPick({ id: 'typewriter', act: 'typewriter', node: nd, mn: [-0.185, 0, -0.135], mx: [0.17, 0.25, 0.135], label: 'a typewriter: carry it to the desk' });
+  return 0.36;
 }
 function twSetDesk(on) {
   TWB.onDesk = on; setSetting('twOnDesk', on);
   if (S.manuscriptDraw) S.manuscriptDraw.visible = !on; if (S.manuscriptStack) S.manuscriptStack.visible = !on;
   const mp = S.picks.find(p => p.id === 'manuscript'); if (mp) mp.enabled = !on;
-  if (TWB.pick) TWB.pick.label = on ? 'the typewriter' : 'a typewriter';
+  if (TWB.pick) TWB.pick.label = on ? 'the typewriter: put it back on its shelf' : 'a typewriter: carry it to the desk';
 }
 function updateTypewriterProp(dt) {
   const A = TWB.anim; if (!A || !TWB.node) return;
@@ -5985,19 +6101,18 @@ function updateTypewriterProp(dt) {
   M4.compose(p[0], p[1], p[2], 0, 0, 0, 1, 1, 1, TWB.node.model); R.spotDirty = true;
   if (k >= 1) { TWB.anim = null; A.done && A.done(); }
 }
+// on its shelf, a click carries it to the desk and opens it; on the desk, a click carries it home again
 TWB.act = () => {
   if (TWB.anim) return;
-  if (!TWB.onDesk && TWB.node) {
-    twEnsureFrame(); goView('desk');
-    TWB.anim = { t: 0, dur: A11Y.reduced ? 0.4 : 1.7, from: M4.pos(TWB.node.model), to: M4.pos(TWB.deskM), done: () => { twSetDesk(true); AUDIO.bookSlide(); twOpen(); } };
-    caption('You lift the typewriter down from the shelf and carry it to the desk.'); return;
-  }
-  if (!FALLBACK && CAM.vname !== 'desk' && CAM.vname !== 'drawer') { goView('desk', { done: twOpen }); return; }
-  twOpen();
+  if (!TWB.node) { twOpen(); return; }
+  if (TWB.onDesk) { twShelve(); return; }
+  twEnsureFrame(); goView('desk');
+  TWB.anim = { t: 0, dur: A11Y.reduced ? 0.4 : 1.7, from: M4.pos(TWB.node.model), to: M4.pos(TWB.deskM), done: () => { twSetDesk(true); AUDIO.bookSlide(); twOpen(); } };
+  caption('You lift the typewriter down from the shelf and carry it to the desk.');
 };
 function twShelve() {
   if (!TWB.onDesk || TWB.anim || !TWB.node) return;
-  twSetDesk(false);
+  twSetDesk(false); if (CAM.vname === 'twdesk') goView('desk');
   TWB.anim = { t: 0, dur: A11Y.reduced ? 0.4 : 1.7, from: M4.pos(TWB.node.model), to: M4.pos(TWB.shelfM), done: () => { TWB.node.model.set(TWB.shelfM); AUDIO.bookSlide(); } };
   caption('You carry the typewriter back to its shelf.');
 }
@@ -6009,13 +6124,14 @@ function twEnsureFrame() {
     h('div', { class: 'twwait' }, h('p', null, 'The typewriter is being set out on the desk\u2026')));
   const q = /[?&]test\b/.test(location.search) ? '?embed&test' : '?embed';
   TWB.frame = h('iframe', { src: 'writing-machine.html' + q, title: 'The typewriter', allow: 'autoplay' });
-  TWB.el.append(TWB.frame); document.body.append(TWB.el);
+  TWB.el.append(TWB.frame, h('button', { class: 'twx', 'aria-label': 'Back to the room', title: 'Back to the room', onclick: () => twClose() }, '\u00d7'));
+  document.body.append(TWB.el);
   TWB.waitT = setTimeout(() => { if (!TWB.ready) twMissing(); }, 45000);
 }
 function twMissing() {
   const w = TWB.el.querySelector('.twwait'); w.innerHTML = '';
   w.append(h('p', null, 'The typewriter could not be found. It lives in a file named writing-machine.html, which belongs in the same folder as this library.'),
-    h('button', { onclick: () => twClose() }, 'Back to the library'));
+    h('button', { onclick: () => twClose() }, 'Back to the room'));
 }
 function twOpen() {
   twEnsureFrame(); if (TWB.open) return;
@@ -6030,7 +6146,9 @@ function twClose(shelve) {
   UI.stack = UI.stack.filter(x => x !== TWB.el); if (!UI.stack.length) document.body.classList.remove('modal');
   const f = UI.lastFocus.pop(); if (f && f.focus && document.contains(f)) f.focus({ preventScroll: true });
   if (TWB.dirty) { TWB.dirty = false; flushSaves(); libChanged('edit'); setTimeout(refreshManuscript, 300); }
-  if (shelve) setTimeout(twShelve, 700);
+  setTimeout(drawTypedSheet, 400);
+  if (shelve) { setTimeout(twShelve, 700); return; }
+  if (TWB.onDesk && !FALLBACK) { goView('twdesk'); const F = LIB.meta.found; if (!F.twTip) { F.twTip = 1; saveMeta(); setTimeout(() => caption('The typewriter stays on the desk. Click it to put it back on its shelf.'), 900); } }
 }
 /* ---------- the bridge: the typewriter asks, the library answers ---------- */
 function twMsOpen(d) {
@@ -6043,14 +6161,14 @@ function twMsOpen(d) {
     if (d.mode === 'chapter') { c = { id: uid('c'), title: 'Typed on ' + fmtDate(now), text: '', format: 'prose', created: now, modified: now }; b.chapters.push(c); saveBook(b); }
     else c = b.chapters[b.chapters.length - 1];
   }
-  TWB.dirty = true;
+  TWB.dirty = true; TWB.lastBookId = b.id; TWB.lastChId = c.id;
   return { bookId: b.id, chId: c.id, title: b.title || 'Untitled', chTitle: c.title || '', text: c.text || '' };
 }
 function twMsSave(d) {
   const b = LIB.books.get(d.bookId); if (!b) throw new Error('that book is no longer in the library');
   const c = b.chapters.find(x => x.id === d.chId); if (!c) throw new Error('that chapter is no longer in the book');
   c.text = String(d.text || ''); c.modified = Date.now(); b.lastEdit = { ci: b.chapters.indexOf(c), pos: c.text.length };
-  saveBook(b); TWB.dirty = true; return true;
+  saveBook(b); TWB.dirty = true; TWB.lastBookId = b.id; TWB.lastChId = c.id; return true;
 }
 addEventListener('message', async e => {
   if (!TWB.frame || e.source !== TWB.frame.contentWindow) return;
@@ -6081,7 +6199,7 @@ if (/[?&]test\b/.test(location.search)) {
     step(n = 1, dt = 0.016) { for (let i = 0; i < n; i++) frameStep(dt); },
     snap(n = 1) { const t0 = performance.now(); for (let i = 0; i < n; i++) frameStep(0.016); const ms = performance.now() - t0; return { url: gl.canvas.toDataURL('image/jpeg', 0.9), ms }; },
     env(n) { setEnvironment(n, true); },
-    get TWB() { return TWB; }, twOpen, twClose, twShelve,
+    get TWB() { return TWB; }, twOpen, twClose, twShelve, drawTypedSheet, shelfIdOf,
     get S() { return S; }, get CAM() { return CAM; }, get LIB() { return LIB; }, get R() { return R; }, get SHELF() { return SHELF; }, get RD() { return RD; }, get ED() { return ED; }, get SKY() { return SKY; }, get ENV() { return ENV; }, get STUDY() { return STUDY; }, get VIEWS() { return VIEWS; }, shelfBooks, openLecture, openCatalogue, openShelfPanel, openYearIndex, lectureShelves, get VID() { return VID; }, get RDx() { return RD; }, vidLift, vidPlace, showSpread, turn, closeDrawers, anyDrawerOpen, get PLATES() { return PLATES; }, mdParse, lectureChapters, notesBlocks, projW, runSearch, setDrawer,
     act, openReader, openPhilosophy, openFromSlot, scopeVisible, pointTelescope, describe, scopeTargets, starChartSVG, adoptAncient, layRibbon, showRevisions, deleteBook, saveBook, getRevs, addRevision, openEditor, closeReader, closeEditor, openCatalogue, openBinder, openAlmanac, exportLibrary, importLibrary, flushSaves, sGet, sKeys, rebuildShelves, pickAt, onPick, fmtDate,
   };

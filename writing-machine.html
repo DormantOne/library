@@ -200,6 +200,11 @@ select{font:inherit;background:transparent;border:0;border-bottom:1px solid #a58
 .msbox .fld{display:flex;flex-direction:column;gap:.2rem;margin-top:1rem}.msbox .fld span{font-style:italic;color:#6a5640}
 .msbox .fld input{font:inherit;font-size:1.15rem;background:transparent;border:0;border-bottom:1px solid #a58a62;color:#2b1d12;padding:.2rem 0}
 
+/* writing a manuscript: the card shrinks to a slim bar, so the page itself can be read */
+#card.ms{padding:.32rem 1.2rem .36rem}
+#card.ms > :not(.cmeta):not(#live){display:none!important}
+#card.ms .cmeta{margin:0}
+
 </style>
 </head>
 <body>
@@ -2208,6 +2213,7 @@ function statKey(c, ok, interval) {
   s.n++; if (!ok) s.miss++; else if (interval > 40 && interval < 2500) { s.ms += interval; s.mn++; }
 }
 function startLesson(L) {
+  leaveSheet();
   closeModal(true);
   const token = ++TUT.token; MECH.queue.length = 0; MECH.qT = 0;
   SESSION.mode = 'lesson'; DESC.state = 'idle'; DESC.item = null; TUT.brief = null;
@@ -2489,7 +2495,7 @@ function hudScore() {
   const card = $('#card'); if (TUT.flashT > 0) { TUT.flashT -= 1 / 60; card.classList.add('err'); } else card.classList.remove('err');
 }
 const CTRL = [
-  ...(EMBED ? [{ id: 'library', label: () => 'Back to the library' }] : []),
+  ...(EMBED ? [{ id: 'library', label: () => 'Back to the room' }] : []),
   { id: 'decks', label: () => 'Descriptions' },
   { id: 'lessons', label: () => 'Lessons' },
   { id: 'ms', label: () => 'A manuscript' },
@@ -2768,6 +2774,7 @@ function pageThen(fn, token, need) {
   setTimeout(() => { if (token === TUT.token) mechNewPage(() => { if (token === TUT.token) fn(); }); }, MECH.col > 0 ? 650 : 30);
 }
 function startDescribe(deckId) {
+  leaveSheet();
   closeModal();
   const token = ++TUT.token; MECH.queue.length = 0; MECH.qT = 0;
   SESSION.mode = 'describe'; if (deckId && DECK[deckId]) DESC.deck = deckId; setSetting('deck', DESC.deck);
@@ -2985,7 +2992,7 @@ addEventListener('message', e => {
   if (!EMBED || e.source !== parent) return;
   const d = e.data; if (!d || !d.tw) return;
   if (d.re) { const w = BR.wait.get(d.re); if (!w) return; BR.wait.delete(d.re); d.err ? w.rej(new Error(d.err)) : w.res(d.value); return; }
-  if (d.cmd === 'pause') twPause(true);
+  if (d.cmd === 'pause') { if (MS.bookId) msSave(); twPause(true); }   // hidden: the manuscript is kept at once
   else if (d.cmd === 'resume') { twPause(false); setTimeout(() => window.focus(), 30); }
   else if (d.cmd === 'focus') window.focus();
 });
@@ -3276,11 +3283,13 @@ async function msBegin(mode, id, title) {
   SESSION.mode = 'manuscript'; DESC.state = 'idle'; DESC.item = null; Object.assign(TUT, { state: 'idle', L: null, brief: null, result: null });
   Object.assign(MS, { bookId: info.bookId, chId: info.chId || null, title: info.title || 'Untitled', chTitle: info.chTitle || '', base: info.text ? info.text.replace(/\s+$/, '') + '\n' : '', text: '', pending: [] });
   MECH.RIGHT = 66; MECH.BELL = 60; setSetting('lastMode', 'manuscript'); setSetting('msBook', MS.bookId);
+  if (CAM.vname !== 'sheet') { goView('sheet'); controlsRender(); }   // writing is done close to the page
   hudMode(); tutorRefresh();
   const head = mode === 'new' ? MS.title : mode === 'chapter' ? MS.chTitle : '';
   const centred = s => ' '.repeat(Math.max(0, Math.floor((MECH.RIGHT - s.length) / 2))) + s;
-  const intro = (MECH.col > 0 ? '\n' : '') + (head ? centred(head.slice(0, MECH.RIGHT)) + '\n\n' : '');
-  if (intro) pageThen(() => mechType(intro, { rate: 0.045 }), token, 6);
+  const intro = () => (MECH.col > 0 ? '\n' : '') + (head ? centred(head.slice(0, MECH.RIGHT)) + '\n\n' : '');
+  if (mode !== 'continue' && PILE.cur && PILE.cur.s.length) mechNewPage(() => { if (token === TUT.token && intro()) mechType(intro(), { rate: 0.045 }); });   // a new book or chapter begins on a clean sheet
+  else if (intro()) pageThen(() => mechType(intro(), { rate: 0.045 }), token, 6);
   caption(`Typing into \u201c${MS.title}\u201d, ${storeWords()}.`, 6500);
 }
 function msPump() {
@@ -3337,16 +3346,20 @@ function hudManuscript() {
   $('.cline', card).textContent = tail.slice(-70) || '\u00a0';
 }
 
+// leaving the manuscript, the camera goes back to wherever the typist last chose to sit
+function leaveSheet() { if (CAM.vname === 'sheet') { const v = PROG.settings.view; goView(v && v !== 'sheet' && VIEWS[v] ? v : 'typist'); controlsRender(); } }
+
 /* ============================================================
    16 · Sitting at the desk: the camera, the hands on the keys, the loop
    ============================================================ */
 const VIEWS = {
   typist: { eye: [0, 1.20, 0.62], at: [0, 0.85, -0.02], fov: 0.70, label: 'at the keys' },
   page: { eye: [0, 1.045, 0.34], at: [0, 0.935, -0.07], fov: 0.50, label: 'close to the page' },
+  sheet: { eye: [0, 1.0455, 0.125], at: [0, 0.930, -0.050], fov: 0.42, label: 'the page, close' },   // where a manuscript is written: the fresh lines just above the platen
   bars: { eye: [0.36, 0.95, 0.16], at: [0, 0.89, -0.04], fov: 0.55, label: 'the typebars' },
   desk: { eye: [-0.50, 1.01, 0.50], at: [0.02, 0.86, -0.06], fov: 0.64, label: 'the whole desk' },
 };
-const VIEW_ORDER = ['typist', 'page', 'bars', 'desk'];
+const VIEW_ORDER = ['typist', 'page', 'sheet', 'bars', 'desk'];
 const CAM = { eye: VIEWS.typist.eye.slice(), at: VIEWS.typist.at.slice(), fov: 0.70, vname: 'typist', from: null, to: VIEWS.typist, t: 1, dur: 1.4,
   look: [0, 0], lookT: [0, 0], par: [0, 0], parT: [0, 0], cur: [0, 1.2, 0.6], vp: M4.I(), proj: M4.I(), view: M4.I() };
 function goView(name, instant) {
@@ -3515,6 +3528,7 @@ if (/[?&]test\b/.test(location.search)) {
     get TUT() { return TUT; }, get MECH() { return MECH; }, get PROG() { return PROG; }, get GHOST() { return GHOST; }, get CAM() { return CAM; }, get PAPER() { return PAPER; },
     stop() { window.__STOP = true; },
     sim(sec, dt = 1 / 60) { for (let t = 0; t < sec; t += dt) update(dt); },
+    frameOnce() { update(1 / 60); renderScene(CAM.cur); },
     render() { update(1 / 60); R.shDirty = true; renderScene(CAM.cur); },
     get DESC() { return DESC; }, startDescribe, desExpected, desCandidates, nextChar, TERMS, DECK, inDescribe,
     goView, startLesson, tutorChar, tutorReturn, tutorBack, showMe, setFinish, onControl, openLessons, openFocus, openDrawer, showResults, LESSONS, lessonText, expected,
