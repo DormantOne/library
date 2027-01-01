@@ -229,6 +229,44 @@ html.hud #scene,html.hud #controls,html.hud #plaque,html.hud #intro,html.hud #ca
 .recordbox .filters{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin:.35rem 0}.recordbox .filters button{font:inherit;font-style:italic;background:none;border:0;cursor:pointer;color:var(--ink2)}
 .recordbox .filters button[aria-pressed=true]{text-decoration:underline;color:var(--ox)}
 
+@media(min-width:850px){
+html:not(.hud) #card{left:1rem;transform:none;width:min(35rem,44vw);padding:.55rem 1rem}
+#card .cdesc{font-size:1.04rem;line-height:1.3}
+#card .opt{font-size:.94rem;margin:.08rem .2rem}
+}
+#controls{background:rgba(21,14,9,.91);border:1px solid #bd95565c;border-radius:5px;padding:.48rem 1rem}
+#controls button{color:#f4dfb3}
+.pick input{color-scheme:light}
+#controls button:disabled{opacity:.5;cursor:default}
+.decksbox .card{width:min(34rem,95vw);padding:1.25rem clamp(1rem,4vw,2rem)}
+.decksbox header,.pickhead,.decksbox summary,.decksbox .card ol.decks button[data-k]{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-direction:row}
+.decksbox h3,.pickhead h4{margin:0}
+.pickhead{margin:.8rem 0 .35rem}
+.pick label{display:flex;align-items:center;gap:.7rem;min-height:2rem;border-top:1px solid #79542d26;cursor:pointer}
+.pick input{accent-color:var(--ox);width:1rem;height:1rem;margin:0}
+.decksbox small{margin-left:auto;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.83rem}
+.decksbox .card .mix{background:#69251d;color:#fff3d6;width:100%;padding:.64rem;margin:.7rem 0 .35rem;border-radius:3px}
+.decksbox .card .mix:hover{background:#843325;color:white}
+.decksbox summary{cursor:pointer;padding:.55rem 0;border-bottom:1px solid #79542d44}
+.decksbox summary:before{content:'+';color:var(--ox)}
+.decksbox details[open] summary:before{content:'−'}
+ol.decks{columns:1}
+.decksbox .card ol.decks button.emph{width:2rem;justify-content:center;align-items:center}
+.decksbox .card ol.decks button.emph[aria-pressed=true]{color:#986314}
+.pick label:hover,.decksbox summary:hover,.decksbox li:hover{background:#fff7dc66}
+.history{border-top:2px solid #79542d66;margin-top:1rem}
+.history p{margin:.4rem 0}
+#card.desc .cword{white-space:normal;overflow-wrap:anywhere;line-height:1.24}
+#card.desc .cword span{white-space:pre}
+#card.desc .cword .hintret{font-size:max(.42em,15px)}
+#card.desc .opt{max-width:98%;overflow-wrap:anywhere}
+#card.desc .chands{width:clamp(6rem,11vw,9rem)}
+#card.desc .cpad{display:none}
+#card.desc .cfinger{padding-top:.52rem}
+#card.desc .cfinger.limit{color:var(--ox);font-style:italic}
+#card.ms .ltitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#card.ms .lprog{flex:none}
+@media(max-width:460px){#card.desc .chands{width:4.6rem}#card.desc .crow{gap:.35rem}}
 </style>
 </head>
 <body>
@@ -1566,14 +1604,26 @@ function buildBody(root) {
   deck.push([-0.171, 0.0]);
   B.add('enamel', G.extrude(deck.map(([x, z]) => [x, -z]), 0.005), T(0, DECK_Y, 0, 0, -PI / 2));
   B.add('chrome', G.cbox(0.40, 0.006, 0.012, 0.0015), T(0, 0.1205, -0.106));
+  TW.reels=[];
   // ribbon spools on the deck, and the ribbon running in to the vibrator
   for (const s of [-1, 1]) {
     const sx = s * 0.150, sz = -0.012, sy = DECK_Y + 0.020;
     B.add('nickel', G.cyl(0.0048, 0.0058, 0.020, 16), T(sx, DECK_Y, sz));
-    B.add('nickel', G.cyl(0.0192, 0.0192, 0.0012, 32), T(sx, sy, sz));
-    B.add('nickel', G.cyl(0.0192, 0.0192, 0.0012, 32), T(sx, sy + 0.0142, sz));
-    B.add('ribbonRoll', G.cyl(0.0158, 0.0158, 0.0127, 32, false), T(sx, sy + 0.0013, sz));
-    B.add('chrome', G.cyl(0.0042, 0.0042, 0.0175, 16), T(sx, sy, sz));
+    const rotor=new Node(root,T(sx,0,sz)), reel=batchSet();
+    TW.reels.push({rotor,sx,sz,side:s,angle:0});
+    reel.add('nickel', G.cyl(0.0192, 0.0192, 0.0012, 32), T(0, sy, 0));
+    reel.add('nickel', G.cyl(0.0192, 0.0192, 0.0012, 32), T(0, sy + 0.0142, 0));
+    reel.add('ribbonRoll', G.cyl(0.0158, 0.0158, 0.0127, 32, false), T(0, sy + 0.0013, 0));
+    reel.add('chrome', G.cyl(0.0042, 0.0042, 0.0175, 16), T(0, sy, 0));
+    // Recesses and a slotted retaining screw on each reel
+    for(let i=0;i<6;i++){
+      const a = i*PI/3, x=0.012*Math.cos(a), z=0.012*Math.sin(a);
+      reel.add('enamelIn',G.cyl(.0034,.0034,.00025,16),T(x,sy+.01535,z));
+      reel.add('chrome',G.torus(.00345,.00024,16,5),T(x,sy+.01556,z,0,-PI/2));
+    }
+    reel.add('steel',G.box(.006,.0003,.00085),T(0,sy+.01752,0,s*.65));
+    reel.add('chrome',G.box(.004,.0004,.0011),T(.016,sy+.0156,0));
+    flushSet(reel,rotor.world,rotor.draws);
     const gx = s * 0.0195, gz = TB.P[2] + 0.0045, dir = V3.norm([gx - sx, 0, gz - sz]);
     const a0 = [sx + dir[0] * 0.0158, 0, sz + dir[2] * 0.0158];
     const yb0 = sy + 0.0013, yt0 = yb0 + 0.0127, yb1 = TB.P[1] - 0.0165, yt1 = TB.P[1] - 0.0038;
@@ -1657,12 +1707,21 @@ function buildBasket(basket) {
   const padR = TB.R + TB.L * 0.80 * Math.cos(TB.REST), padY = C[1] + TB.L * 0.80 * Math.sin(TB.REST) - 0.0012 - 0.003;
   B.add('felt', G.tube(arc(padR, padY), 0.0024, 8));
   B.add('enamelIn', G.tube(arc(padR, padY - 0.006), 0.0024, 6));
+  // Slotted segment and individual guide teeth between the swinging bars
+  B.add('steel',G.tube(arc(TB.R+.006,C[1]-.006),.003,8));
+  const slots=KEYS.filter(k=>k.kind==='char').length;
+  for(let i=0;i<slots-1;i++){
+    const a=lerp(-84,84,(i+.5)/(slots-1))*DEG, r=TB.R+.006;
+    B.add('nickel',G.box(.0011,.010,.008),T(r*Math.sin(a),C[1]-.002,C[2]+r*Math.cos(a),a));
+  }
   flushSet(B, basket.world, basket.draws);
   const chars = KEYS.filter(k => k.kind === 'char').sort((a, b) => a.x - b.x || a.row - b.row), n = chars.length;
   chars.forEach((k, i) => {
     const ph = lerp(-84, 84, i / (n - 1)) * DEG, u = [Math.sin(ph), 0, Math.cos(ph)], a = [-Math.cos(ph), 0, Math.sin(ph)];
     const piv = V3.add(C, V3.sc(u, TB.R)), node = new Node(basket, M4.I()), Bb = new Batch();
     Bb.add(G.cbox(TB.L, 0.0028, 0.0013, 0.0004), T(TB.L / 2 - 0.001, 0, 0));
+    Bb.add(G.box(.014,.0034,.00165),T(.010,0,0));
+    for(const x of [TB.L-.0018,TB.L+.0007]) Bb.add(G.box(.00155,.00065,.0028),T(x,.00294,0));
     Bb.add(G.cbox(0.0056, 0.0036, 0.0034, 0.0006), T(TB.L - 0.0005, 0.0009, 0));
     Bb.add(G.cyl(0.0011, 0.0011, 0.0036, 8, false), M4.mul(T(0, 0, -0.0018), M4.compose(0, 0, 0, PI / 2, 0, 0)));
     node.draws.push(draw(mesh(Bb), S.mats.nickel, node.world));
@@ -1881,7 +1940,22 @@ function barAngle(t, half) {
   if (t < IMPACT) { const k = t / IMPACT; return TB.REST + (top - TB.REST) * (k * k * (1.7 - 0.7 * k)); }
   const k = (t - IMPACT) / (1 - IMPACT); return TB.REST + (top - TB.REST) * (1 - easeOut(k));
 }
+// Advance only on an inked impression. Each reel turns through the
+// distance fed divided by its current effective winding radius.
+const ribbonFeed={position:3200, direction:1, capacity:8000};
+function stepRibbon(){
+  const f=ribbonFeed;
+  f.position+=f.direction;
+  const fill=f.position/f.capacity;
+  for(const r of TW.reels){
+    const radius=Math.sqrt(.006**2+(.016**2-.006**2)*(r.side>0?fill:1-fill));
+    r.angle+=f.direction*.00145/radius;
+    M4.compose(r.sx,0,r.sz,0,r.angle,0,1,1,1,r.rotor.local);
+  }
+  if(f.position===0||f.position===f.capacity) f.direction*=-1;
+}
 function barImpact(b) {
+  stepRibbon();
   inkChar(b.ch, b.col, b.line, { red: b.red, light: b.light });
   AUDIO.strike(b.key.x, b.ch);
   MECH.esc.push({ t: 0.014, col: b.col + 1 });
@@ -2219,7 +2293,7 @@ LEX.push(...[["eye-outer", "Eye findings", "Eye: lids, surface and pupils", 1, [
 /* ============================================================
    14 · The tutor: what to type, what was typed, and the score
    ============================================================ */
-const DEF_SETTINGS = { hands: true, glow: true, blank: false, mode: 'real', sound: true, vol: 0.75, finish: 'black', view: 'typist', lines: 4, deck: 'core', round: 5, lastMode: 'describe', msBook: null };
+const DEF_SETTINGS = { hands: true, glow: true, blank: false, mode: 'real', sound: true, vol: 0.75, finish: 'black', view: 'page', lines: 4, deck: 'all', round: 5, lastMode: 'describe', msBook: null };
 const PROG = { v: 1, lessons: {}, keys: {}, terms: {}, settings: Object.assign({}, DEF_SETTINGS), focus: [], last: 0, total: { points: 0, lessons: 0 } };
 const STORE = { canSave: true, key: 'writing-machine', note: '' };
 const EMBED = /[?&]embed\b/.test(location.search) && window.parent !== window;   // sitting in the library
@@ -2227,6 +2301,7 @@ async function progLoad() {
   await kvInit(); if (KV.kind === 'memory') STORE.note = 'memory';
   try { const v = await kvGet(STORE.key); if (v) { const o = JSON.parse(v); if (o && o.v === 1) { Object.assign(PROG, o); PROG.settings = Object.assign({}, DEF_SETTINGS, o.settings || {}); } } }
   catch (e) { console.warn('could not read progress', e); }
+  if(!PROG.settings.omit && PROG.settings.deck==='core') PROG.settings.deck='all';
 }
 const progSave = debounce(async () => {
   if (!STORE.canSave) return;
@@ -2480,12 +2555,17 @@ function noteHTML(n) {
   if (n.kind === 'round') return `Round done: ${n.r.right} of ${n.r.n} right, ${n.r.wpm} words a minute, ${Math.round(n.r.acc * 100)}% accurate. Now a short drill.`;
   return '';
 }
+function answerMax() {
+  const choices=DESC.state==='fix' ? [DESC.item.x] : DESC.item.opts;
+  return Math.max(...choices.map(o=>o.typed.length))+10;
+}
 function hudDescribe() {
   const card = $('#card'); if (!card) return;
   const it = DESC.item, st = DESC.state, round = PROG.settings.round || 5;
   card.classList.toggle('waiting', st === 'machine' || st === 'idle');
   $('.lprog', card).textContent = it ? `${Math.min(DESC.n + 1, round)} of ${round}, then a short drill` : '';
   const desc = $('.cdesc', card), opts = $('.copts', card), word = $('.cword', card), fin = $('.cfinger', card), note = $('.cnote', card);
+  fin.classList.remove('limit');
   note.innerHTML = noteHTML(DESC.note) + lookLinks(DESC.note); note.classList.toggle('on', !!DESC.note);
   if (!it) {
     desc.innerHTML = `<span class="wait">${st === 'machine' ? 'The machine is setting the page.' : ''}</span>`; opts.innerHTML = ''; word.innerHTML = ''; fin.innerHTML = st === 'machine' ? 'Rest your fingers on the home keys.' : ''; return;
@@ -2509,10 +2589,14 @@ function hudDescribe() {
   word.innerHTML = html;
   // a long term is set smaller so it stays on the card
   const longest = Math.max(DESC.typed.length + 1, cands.length === 1 ? cands[0].typed.length : 0, 7);
-  const avail = card.clientWidth - (PROG.settings.hands ? 230 : 60);
-  word.style.fontSize = Math.round(clamp(avail / (longest * 0.67), 17, 53)) + 'px';
+  const avail = word.clientWidth - 6;
+  word.style.fontSize = Math.round(clamp(avail / (longest * 0.67), 26, 53)) + 'px';
   fin.innerHTML = st === 'machine' ? '' : exp ? fingerHint(exp) : typo ? 'Backspace to the last good letter.' : good ? 'More than one word still fits. Keep going.' : 'Which word fits? Type it.';
-  const live = $('#live'); const lt = it.x.prompt + ' ' + shownOpts.map(o => o.typed).join(', '); if (UI.lastWord !== lt) { UI.lastWord = lt; live.textContent = lt; }
+  if ((st==='choose'||st==='fix') && DESC.typed.length>=answerMax()) {
+    fin.classList.add('limit');
+    fin.textContent='You’re 10 characters past the longest answer. Use Backspace to try again.';
+  }
+  const live = $('#live'); const lt = fin.classList.contains('limit') ? fin.textContent : it.x.prompt + ' ' + shownOpts.map(o => o.typed).join(', '); if (UI.lastWord !== lt) { UI.lastWord = lt; live.textContent = lt; }
 }
 function setOdo(n) { const s = String(Math.max(0, n) % 1000000).padStart(6, '0'); UI.odo.forEach((w, i) => { w.style.transform = `translateY(${-Number(s[i]) * 10}%)`; }); }
 function hudScore() {
@@ -2529,13 +2613,17 @@ const CTRL = [
   ...(EMBED ? [{ id: 'library', label: () => 'Back to the room' }] : []),
   { id: 'decks', label: () => 'Descriptions' },
   { id: 'lessons', label: () => 'Lessons' },
-  { id: 'ms', label: () => 'A manuscript' },
+
   { id: 'focus', label: () => 'Focus letters' },
   { id: 'show', label: () => 'Show me', kbd: 'Tab' },
   { id: 'pages', label: () => 'Typed pages' + (PILE.list.length ? ` (${PILE.list.length})` : '') },
-  { id: 'view', label: () => 'View: ' + VIEWS[CAM.vname].label },
+  { id: 'ms', label: () => 'Type a manuscript' },
+  { id: 'near', label: () => 'Nearer' },
+  { id: 'far', label: () => 'Farther' },
+  { id: 'bars', label: () => CAM.vname === 'bars' ? 'Back to page' : 'Mechanism' },
   { id: 'almanac', label: () => 'The almanac' },
   { id: 'drawer', label: () => 'The drawer' },
+  { id: 'record', label: () => 'Your record' },
 ];
 function controlsRender() {
   const nav = $('#controls'); nav.innerHTML = '';
@@ -2544,13 +2632,16 @@ function controlsRender() {
     nav.append(h('button', { 'data-id': c.id, 'aria-pressed': on === null ? null : String(on), class: on === null ? '' : on ? 'tog on' : 'tog', onclick: e => { onControl(c.id); e.currentTarget.blur(); } },
       on === null ? null : h('i', { class: 'lamp', 'aria-hidden': 'true' }), c.label(), c.kbd ? h('kbd', null, c.kbd) : null));
   }
+  nav.querySelector('[data-id=near]').disabled=CAM.vname==='sheet';
+  nav.querySelector('[data-id=far]').disabled=CAM.vname==='desk';
   layoutVars();
 }
 function onControl(id) {
   const s = PROG.settings;
   if (id === 'almanac') { openAlmanac(); return; }
   if (id === 'library') { msSave(); brSend('close'); }
-  else if (id === 'ms') openManuscript();
+  else if (id === 'ms') return openManuscript();
+  else if (id === 'record') return openRecord();
   else if (id === 'pages') openPages();
   else if (id === 'decks') openDecks();
   else if (id === 'hands') { setSetting('hands', !s.hands); hudMode(); }
@@ -2560,21 +2651,60 @@ function onControl(id) {
   else if (id === 'glow') { setSetting('glow', !s.glow); setGlow(expected()); }
   else if (id === 'blank') { setSetting('blank', !s.blank); setBlankKeys(s.blank); caption(s.blank ? 'Blank keys, as in the old typing schools. Now you have to know them.' : 'The letters are back on the keys.'); }
   else if (id === 'hold') { setSetting('mode', s.mode === 'hold' ? 'real' : 'hold'); caption(s.mode === 'hold' ? 'Now a wrong key stops short of the paper; press the right one to go on.' : 'Now mistakes print, as on a real machine. Backspace and strike over them, or carry on.'); }
-  else if (id === 'view') { const i = VIEW_ORDER.indexOf(CAM.vname); goView(VIEW_ORDER[(i + 1) % VIEW_ORDER.length]); setSetting('view', CAM.vname); }
+  else if (id === 'bars') goView(CAM.vname === 'bars' ? 'page' : 'bars');
+  else if (id === 'near' || id === 'far') {
+    const i = VIEW_ORDER.indexOf(CAM.vname);
+    goView(i < 0 ? 'page' : VIEW_ORDER[clamp(i + (id === 'near' ? 1 : -1),0,VIEW_ORDER.length-1)]);
+  }
   else if (id === 'drawer') openDrawer();
   controlsRender();
 }
 function openDecks() {
-  const rowsFor = list => list.filter(k => k && deckTerms(k.id).length).map(k => {
-    const ts = deckTerms(k.id), known = ts.filter(x => (PROG.terms[x.id] || {}).box >= 3).length, seen = ts.filter(x => PROG.terms[x.id]).length;
-    return `<li>${emphBtn(k)}<button data-k="${esc(k.id)}" class="${DESC.deck === k.id && SESSION.mode === 'describe' ? 'cur' : ''}"><span class="lt">${esc(k.name)}</span><span class="lw">${ts.length} terms${seen ? `, ${known} known well` : ''}</span></button></li>`;
-  }).join('');
-  const groups = GROUP_ORDER.filter(g => DECK['g:' + g] && deckTerms('g:' + g).length).map(g => `<h4>${esc(g)}</h4><ol class="decks">${rowsFor([DECK['g:' + g], ...Object.values(DOMAIN).filter(d => d.group === g).map(d => DECK['d:' + d.id])])}</ol>`).join('');
-  const m = modalBox('ledger decksbox', `<h3>Descriptions</h3><p class="quiet">Each card describes a finding at the bedside. Type the word that fits it, choosing from several. Words you miss come back sooner; words you know come back less often. After every few, a short drill works on the keys that slowed you.</p>
-    <ol class="decks top">${rowsFor([DECK.core, DECK.all])}</ol>${groups}${requestHTML()}<div class="row"><button class="no">Close</button></div>`);
-  m.el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => startDescribe(b.dataset.k));
-  twDecksWire(m.el);
-  setTimeout(() => m.el.querySelector('button.cur')?.focus(), 40);
+  const available=TERMS.filter(x=>!VOCAB.only || x.fromFile || PROG.settings.all);
+  const groups=[];
+  for(const group of GROUP_ORDER){
+    const items=available.filter(x=>x.d.group===group);
+    if(!items.length) continue;
+    if(group==='By special request'){
+      for(const d of new Set(items.map(x=>x.d))) groups.push({name:d.name,items:items.filter(x=>x.d===d)});
+    } else groups.push({name:group,items});
+  }
+  const rows=groups.map((g,i)=>`<label><input type="checkbox" data-group="${i}" ${g.items.some(x=>!x.d.hidden)?'checked':''}><span>${esc(g.name)}</span><small>${g.items.length}</small></label>`).join('');
+  const stats=twSums();
+  const m=modalBox('ledger decksbox',`<header><h3>Descriptions</h3><button class="no">Close</button></header>
+    <div class="pickhead"><h4>Practice checklist</h4><button class="resetpick">Defaults</button></div>
+    <div class="pick">${rows}</div>
+    <button class="mix" data-k="all"></button>
+    <h4>Topic details</h4><p class="quiet">Choose one topic to practice it alone. Star a topic to see it more often.</p>
+    <div class="detail"></div>
+    <section class="history"><h4>Your record</h4><p>${stats.met} words seen · ${stats.well} known well</p><button class="rec">View full record</button></section>`);
+  const el=m.el, boxes=[...el.querySelectorAll('[data-group]')], mix=el.querySelector('.mix');
+  let ids;
+  function update(){
+    const chosen=groups.filter((g,i)=>boxes[i].checked);
+    const terms=chosen.flatMap(g=>g.items);
+    ids=new Set(terms.map(x=>x.d.id));
+    mix.disabled=!terms.length;
+    mix.textContent=terms.length?'Practice selection · '+terms.length+' words':'Select a category to practise';
+    el.querySelector('.detail').innerHTML=chosen.map(g=>{
+      const topics=[...new Set(g.items.map(x=>x.d))];
+      return `<details><summary>${esc(g.name)} <small>${topics.length} ${topics.length===1?'topic':'topics'}</small></summary><ol class="decks">${topics.map(d=>{
+        const k=DECK['d:'+d.id], ts=g.items.filter(x=>x.d===d), known=ts.filter(x=>PROG.terms[x.id]?.box>=3).length;
+        return `<li>${emphBtn(k)}<button data-k="${esc(k.id)}"><span>${esc(d.name)}</span><small>${known} of ${ts.length} known well</small></button></li>`;
+      }).join('')}</ol></details>`;
+    }).join('');
+    twDecksWire(el);
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      if(!ids.size)return;
+      PROG.settings.omit=[...new Set(available.map(x=>x.d.id))].filter(id=>!ids.has(id));
+      PROG.settings.extras=Object.fromEntries([...ids].filter(id=>DOMAIN[id].request).map(id=>[id,1]));
+      applyVisibility();progSave();startDescribe(b.dataset.k);
+    });
+  }
+  boxes.forEach(c=>c.onchange=update);
+  el.querySelector('.resetpick').onclick=()=>{boxes.forEach((c,i)=>c.checked=groups[i].items.some(x=>!x.d.request));update();};
+  el.querySelector('.rec').onclick=openRecord;
+  update();
 }
 function buildHud() {
   handsBuild($('#card .chands')); twAlmanacInit();
@@ -2766,17 +2896,17 @@ LEX.forEach(([id, group, name, spec, terms, opt]) => {
   const have = new Set(DICT);
   for (const x of TERMS) for (const w of x.typed.toLowerCase().split(/[^a-z]+/)) if (w.length >= 3 && w.length <= 11 && !have.has(w)) { have.add(w); DICT.push(w); }
 }
-const DECKS = [{ id: 'core', name: 'The bedside lexicon', test: d => !d.spec && !d.hidden }, { id: 'all', name: 'Everything, with the specialty terms', test: d => !d.hidden }];
+const DECKS = [{ id: 'core', name: 'The bedside lexicon', test: d => !d.spec && !d.hidden }, { id: 'all', name: 'Selected topics', test: d => !d.hidden }];
 for (const g of GROUP_ORDER) DECKS.push({ id: 'g:' + g, name: 'All of ' + g.toLowerCase().replace(/^./, c => c.toUpperCase()), group: g, test: d => d.group === g && !d.hidden });
 for (const d of Object.values(DOMAIN)) DECKS.push({ id: 'd:' + d.id, name: d.name, test: x => x === d && !d.hidden });
 const DECK = Object.fromEntries(DECKS.map(k => [k.id, k]));
-const deckTerms = id => { const k = DECK[id] || DECK.core; return TERMS.filter(x => k.test(x.d) && !(VOCAB.only && !x.fromFile && !PROG.settings.all)); };
+const deckTerms = id => { const k = DECK[id] || DECK.core; return TERMS.filter(x => !x.d.hidden && k.test(x.d) && !(VOCAB.only && !x.fromFile && !PROG.settings.all)); };
 
 const SESSION = { mode: 'describe' };
 const DESC = { deck: 'core', item: null, typed: '', state: 'idle', n: 0, right: 0, wrong: 0, count: 0, rounds: 0, recent: [], retry: [], note: null, roundMiss: {}, lastRound: null };
 const inDescribe = () => SESSION.mode === 'describe' && DESC.state !== 'drill';
 function pickTarget() {
-  const due = DESC.retry.findIndex(r => r.at <= DESC.count && DECK[DESC.deck].test(r.x.d));
+  const due = DESC.retry.findIndex(r => r.at <= DESC.count && !r.x.d.hidden && DECK[DESC.deck].test(r.x.d));
   if (due >= 0) return DESC.retry.splice(due, 1)[0].x;
   const pool = deckTerms(DESC.deck), recent = new Set(DESC.recent.slice(-12));
   const w = x => { if (recent.has(x.id)) return 0; const r = PROG.terms[x.id]; return (!r ? 2.2 : [3.2, 2.0, 1.1, 0.55, 0.3][Math.min(4, r.box)]) * emphW(x); };   // emphasized words and topics come round more often
@@ -2786,7 +2916,7 @@ function pickTarget() {
 function makeOptions(x) {
   const fits = y => y !== x && y.typed !== x.typed && !y.typed.startsWith(x.typed) && !x.typed.startsWith(y.typed);
   let pool = x.d.list.filter(y => fits(y) && !(VOCAB.only && !y.fromFile && !PROG.settings.all));
-  if (pool.length < 3) pool = pool.concat(TERMS.filter(y => y.d.group === x.d.group && y.d !== x.d && fits(y)));
+  if (pool.length < 3) pool = pool.concat(TERMS.filter(y => !y.d.hidden && (!VOCAB.only || y.fromFile || PROG.settings.all) && y.d.group === x.d.group && y.d !== x.d && fits(y)));
   const opts = [x];
   while (opts.length < 4 && pool.length) { const y = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; if (!opts.some(o => o.typed.startsWith(y.typed) || y.typed.startsWith(o.typed))) opts.push(y); }
   for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
@@ -2809,6 +2939,7 @@ function pageThen(fn, token, need) {
   setTimeout(() => { if (token === TUT.token) mechNewPage(() => { if (token === TUT.token) fn(); }); }, MECH.col > 0 ? 650 : 30);
 }
 function startDescribe(deckId) {
+  if(!deckTerms('all').length){openDecks();return;}
   deckId = deckOr(deckId);   // a deck this set has no words for gives way to one it has
   leaveSheet();
   closeModal();
@@ -2834,6 +2965,7 @@ function nextItem() {
   tutorRefresh();
 }
 function desChar(ch, info = {}) {
+  if ((DESC.state==='choose'||DESC.state==='fix') && DESC.typed.length>=answerMax()) return;
   if (DESC.state === 'machine' || DESC.state === 'idle') { mechHurry(); return; }
   if (DESC.state !== 'choose' && DESC.state !== 'fix') return;
   const k = ch === ' ' ? TW.space : CHAR_KEY.get(ch);
@@ -3049,7 +3181,7 @@ addEventListener('message', e => {
   if (d.cmd === 'pause') { if (MS.bookId) msSave(); twPause(true); }   // hidden: the manuscript is kept at once
   else if (d.cmd === 'key' || d.cmd === 'keyup') dispatchEvent(new KeyboardEvent(d.cmd === 'key' ? 'keydown' : 'keyup', { key: d.key, code: d.code, shiftKey: !!d.shiftKey, altKey: !!d.altKey, repeat: !!d.repeat, bubbles: true, cancelable: true }));
   else if (d.cmd === 'mode') { if (d.mode === 'type') { if (SESSION.mode !== 'manuscript') msFree(); } else if (SESSION.mode === 'manuscript' || !TUT.state || TUT.state === 'idle') startDescribe(PROG.settings.deck || 'core'); hudHeight(); }
-  else if (d.cmd === 'addms') openManuscript({ carry: true });
+  else if (d.cmd === 'addms') openManuscript({carry:true});
   else if (d.cmd === 'sheet') brSend('sheet', { s: PILE.cur ? PILE.cur.s : [], col: MECH.col, line: MECH.line });
   else if (d.cmd === 'settings') { Object.assign(PROG.settings, d.settings || {}); progSave(); hudMode(); }
   else if (d.cmd === 'vocab') { const r = addVocabulary(d.data); VOCAB.fromFile.push(d.data); kvSet('tw-vocab', JSON.stringify(VOCAB.fromFile)); brSend('caption', { text: `${r.terms} new ${r.terms === 1 ? 'word' : 'words'} joined the typewriter's lexicon.` }); }
@@ -3332,6 +3464,7 @@ async function openPages() {
 const MS = { bookId: null, chId: null, title: '', chTitle: '', base: '', text: '', pending: [], pumpT: 0 };
 const msWordCount = s => (String(s || '').match(/[A-Za-z0-9][A-Za-z0-9'\u2019-]*/g) || []).length;
 async function openManuscript(opt = {}) {
+  if (MS.bookId) await msSave();
   MS.carry = !!opt.carry;   // words already typed come along into the book
   let books = [], scripts = [];
   if (EMBED) { try { books = await brCall('books'); } catch (e) { books = []; } } else scripts = await kvJSON('tw-scripts', []);
@@ -3408,7 +3541,8 @@ function msBack() {
   if (MS.text.endsWith('\n') || MECH.col === 0) { caption('The carriage is at the start of the line and cannot step back past it.', 4000); return; }
   mechBack(); MS.text = MS.text.slice(0, -1); msSaveSoon(); tutorRefresh();
 }
-const msSaveSoon = debounce(() => msSave(), 900);
+const msSaveSoon = debounce(() => msSave(), 450);
+document.addEventListener('visibilitychange',()=>{if(document.hidden && MS.bookId && SESSION.mode==='manuscript') msSave();});
 async function msSave() {
   if (!MS.bookId) return;
   const full = MS.base + MS.text;
@@ -3429,7 +3563,7 @@ function hudManuscript() {
 }
 
 // leaving the manuscript, the camera goes back to wherever the typist last chose to sit
-function leaveSheet() { if (CAM.vname === 'sheet') { const v = PROG.settings.view; goView(v && v !== 'sheet' && VIEWS[v] ? v : 'typist'); controlsRender(); } }
+function leaveSheet() { if (SESSION.mode === 'manuscript' && MS.bookId) msSave(); if (SESSION.mode === 'manuscript' && CAM.vname === 'sheet') { const v = PROG.settings.view; goView(v && v !== 'sheet' && VIEWS[v] ? v : 'typist'); controlsRender(); } }
 
 // Type: the machine and a sheet of paper, nothing more; Add to a manuscript can take the words into a book later
 function msFree() {
@@ -3455,7 +3589,7 @@ function setTitle(t) { VOCAB.title = t; if (EMBED) return; document.title = t; c
 function applyVisibility() {   // a dedicated set shows only its own words; topics by special request wait to be asked for
   const ex = (PROG.settings && PROG.settings.extras) || {};
   const all = !!(PROG.settings && PROG.settings.all);   // include all: every word the typewriter knows
-  for (const d of Object.values(DOMAIN)) d.hidden = !all && ((VOCAB.only && !d.fromFile) || (d.request && !ex[d.id]));
+  for (const d of Object.values(DOMAIN)) d.hidden = (PROG.settings.omit||[]).includes(d.id) || (!all && ((VOCAB.only && !d.fromFile) || (d.request && !ex[d.id])));
   if (typeof DESC !== 'undefined' && DESC.deck && !deckTerms(DESC.deck).length) DESC.deck = deckOr(DESC.deck);
 }
 function deckOr(id) { return deckTerms(id || 'core').length ? (id || 'core') : deckTerms('all').length ? 'all' : (DECKS.find(k => deckTerms(k.id).length) || DECK.core).id; }
@@ -3480,20 +3614,10 @@ function emphBtn(k) {
   const id = k.id.slice(2), on = !!((PROG.settings.emph || {})[id]);
   return `<button type="button" class="emph" data-emph="${esc(id)}" aria-pressed="${on}" title="${on ? 'Emphasized: comes round more often' : 'Emphasize this topic'}">${on ? '\u2605' : '\u2606'}</button>`;
 }
-function requestHTML() {
-  const all = !!PROG.settings.all, req = all ? [] : Object.values(DOMAIN).filter(d => d.request && (!VOCAB.only || d.fromFile)), ex = PROG.settings.extras || {};
-  const inc = `<h4>Include all</h4><div class="reqs"><label class="tog"><input type="checkbox" data-all ${all ? 'checked' : ''}><span>Every word the typewriter knows, informatics and artificial intelligence too <em>(${TERMS.length} words)</em></span></label></div>`;
-  if (!req.length) return inc;
-  return inc + `<h4>By special request</h4><p class="quiet">These topics stay out of the decks until you ask for them.</p><div class="reqs">${req.map(d =>
-    `<label class="tog"><input type="checkbox" data-req="${esc(d.id)}" ${ex[d.id] ? 'checked' : ''}><span>${esc(d.name)} <em>(${d.list.length} words)</em></span></label>`).join('')}</div>`;
-}
 function twDecksWire(el) {
   el.querySelectorAll('[data-emph]').forEach(b => b.onclick = e => { e.stopPropagation(); const s = PROG.settings, id = b.dataset.emph, em = s.emph || (s.emph = {});
     if (em[id]) delete em[id]; else em[id] = 1; progSave(); const on = !!em[id];
     b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '\u2605' : '\u2606'; b.title = on ? 'Emphasized: comes round more often' : 'Emphasize this topic'; });
-  el.querySelectorAll('[data-req]').forEach(c => c.onchange = () => { const s = PROG.settings, ex = s.extras || (s.extras = {});
-    if (c.checked) ex[c.dataset.req] = 1; else delete ex[c.dataset.req]; progSave(); applyVisibility(); closeModal(); openDecks(); });
-  el.querySelectorAll('[data-all]').forEach(c => c.onchange = () => { PROG.settings.all = c.checked; progSave(); applyVisibility(); closeModal(); openDecks(); });
 }
 /* ---------- the almanac ---------- */
 function twSums() {
@@ -3510,18 +3634,19 @@ function twSums() {
 }
 function openAlmanac() {
   const S0 = twSums(), visible = TERMS.filter(x => !x.d.hidden && !(VOCAB.only && !x.fromFile && !PROG.settings.all)), topics = new Set(visible.map(x => x.d.id)).size;
-  const setLine = EMBED ? '' : TW_NAME ? `<p>You are in <b>${esc(VOCAB.title || TW_NAME)}</b>, read from ${esc(TW_FILE)} beside this page. Each set keeps its own record; <i>Include all</i>, in the decks, adds every other word too.</p>`
+  const setLine = EMBED ? '' : TW_NAME ? `<p>You are in <b>${esc(VOCAB.title || TW_NAME)}</b>, read from ${esc(TW_FILE)} beside this page. Each set keeps its own record.</p>`
     : `<p>Sets of words of their own open the same way, each from its own file and with its own record: <i>typewriter.html?eye</i> reads type_eye.json, and <i>?radiology</i>, <i>?ekg</i> and <i>?general</i>, everything in one file, read theirs.</p>`;
   const m = modalBox('ledger almanacbox', `<h3>The almanac${VOCAB.title ? ': ' + esc(VOCAB.title) : ''}</h3>
     <section><h4>The idea</h4><p>Describing is the heart of it. If you can describe exactly what is in front of you, a gait, a rash, a shadow on a film, a wave on a tracing, you can look everything else up. Each card gives a description; you type the word that fits, and while you learn the words your fingers learn the keys.</p></section>
     <section><h4>How it works</h4><p>Type the word that fits the card and press Return. The hands above the card show which finger to use; Tab shows the answer; Esc opens the decks. You can type with the mouse too: click the keys, the space bar and the return lever on the machine itself, and the knob at the right of the carriage to feed the paper.</p>
-    <p>After each answer, <i>See it</i> opens pictures or videos of the word in a new tab, and \u2606 emphasize brings it round more often. In the decks, \u2606 beside a topic does the same for the whole topic, <i>By special request</i> adds informatics and artificial intelligence, and <i>Include all</i> brings in every word the typewriter knows. Words you miss come back sooner and words you know come back less often; short drills work on your slowest letters.</p></section>
-    <section><h4>Your record</h4><p>${S0.met} ${S0.met === 1 ? 'word' : 'words'} met, ${S0.well} known well. ${S0.all ? `Of ${S0.all} answers: <span class="tw-known">${S0.tot.known} known</span>, <span class="tw-guessed">${S0.tot.guessed} guessed</span>, <span class="tw-shown">${S0.tot.shown} shown</span>, <span class="tw-missed">${S0.tot.missed} missed</span>.` : 'Your answers will be counted here.'} ${S0.trend}</p>
-      <div class="row left"><button type="button" class="rec">The full record</button><button type="button" class="deck">Choose the words</button></div></section>
+    <p>After each answer, <i>See it</i> opens pictures or videos of the word in a new tab, and \u2606 emphasize brings it round more often. In the decks, \u2606 beside a topic does the same for the whole topic. Choose categories in Descriptions and press Practice selection to save them. Words you miss come back sooner and words you know come back less often; short drills work on your slowest letters.</p></section>
     <section><h4>The words</h4><p class="quiet">${visible.length} words in ${topics} topics. Search them, see them, and star the ones to practise more.</p>
       <input type="search" class="wsearch" placeholder="Search the words and their meanings" aria-label="Search the words">
       <ol class="words" aria-live="polite"></ol></section>
     <section><h4>This set</h4>${setLine}</section>
+    <section><h4>Your record</h4><p>${S0.met} ${S0.met === 1 ? 'word' : 'words'} met, ${S0.well} known well. ${S0.all ? `Of ${S0.all} answers: <span class="tw-known">${S0.tot.known} known</span>, <span class="tw-guessed">${S0.tot.guessed} guessed</span>, <span class="tw-shown">${S0.tot.shown} shown</span>, <span class="tw-missed">${S0.tot.missed} missed</span>.` : 'Your answers will be counted here.'} ${S0.trend}</p>
+      <div class="row left"><button type="button" class="rec">The full record</button><button type="button" class="deck">Choose the words</button></div></section>
+
     <div class="row"><button class="no">Close</button></div>`), el = m.el, list = el.querySelector('.words');
   const show = q => {
     const s = q.trim().toLowerCase(), hits = (s ? visible.filter(x => x.disp.toLowerCase().includes(s) || x.def.toLowerCase().includes(s)) : visible).slice(0, 80);
@@ -3566,10 +3691,11 @@ const VIEWS = {
   typist: { eye: [0, 1.20, 0.62], at: [0, 0.85, -0.02], fov: 0.70, label: 'at the keys' },
   page: { eye: [0, 1.045, 0.34], at: [0, 0.935, -0.07], fov: 0.50, label: 'close to the page' },
   sheet: { eye: [0, 1.0455, 0.125], at: [0, 0.930, -0.050], fov: 0.42, label: 'the page, close' },   // where a manuscript is written: the fresh lines just above the platen
-  bars: { eye: [0.36, 0.95, 0.16], at: [0, 0.89, -0.04], fov: 0.55, label: 'the typebars' },
+  closer: {eye:[0,1.03,0.22],at:[0,0.932,-0.06],fov:0.46,label:'closer'},
+  bars: { eye: [0.066, 1.19, 0.19], at: [-0.018, 0.886, -0.013], fov: 0.60, label: 'the typebars' },
   desk: { eye: [-0.50, 1.01, 0.50], at: [0.02, 0.86, -0.06], fov: 0.64, label: 'the whole desk' },
 };
-const VIEW_ORDER = ['typist', 'page', 'sheet', 'bars', 'desk'];
+const VIEW_ORDER = ['desk','typist','page','closer','sheet'];
 const CAM = { eye: VIEWS.typist.eye.slice(), at: VIEWS.typist.at.slice(), fov: 0.70, vname: 'typist', from: null, to: VIEWS.typist, t: 1, dur: 1.4,
   look: [0, 0], lookT: [0, 0], par: [0, 0], parT: [0, 0], cur: [0, 1.2, 0.6], vp: M4.I(), proj: M4.I(), view: M4.I() };
 function goView(name, instant) {
@@ -3601,7 +3727,7 @@ function onKeyDown(e) {
   const k = e.key;
   if (k === 'Shift') { const side = e.code === 'ShiftRight' ? 'shiftR' : 'shiftL'; if (!MECH[side]) { MECH[side] = true; AUDIO.shift(); } e.preventDefault(); return; }
   if (k === 'CapsLock') { MECH.lock = e.getModifierState ? e.getModifierState('CapsLock') : !MECH.lock; AUDIO.shift(); return; }
-  if (k === 'Escape') { e.preventDefault(); SESSION.mode === 'manuscript' ? openManuscript() : SESSION.mode === 'describe' ? openDecks() : openLessons(); return; }
+  if (k === 'Escape') { e.preventDefault(); SESSION.mode === 'manuscript' ? openManuscript() : SESSION.mode !== 'lesson' ? openDecks() : openLessons(); return; }
   if (k === 'Tab') { e.preventDefault(); showMe(); return; }
   if (e.repeat) { if (k.length === 1 || k === 'Enter' || k === 'Backspace') e.preventDefault(); return; }
   if (k === 'Enter') { e.preventDefault(); inputReturn(); return; }
@@ -3722,7 +3848,7 @@ async function boot() {
     setFinish(PROG.settings.finish); if (PROG.settings.blank) setBlankKeys(true);
     setupShadowCamera(); mechReset();
     DESC.deck = DECK[PROG.settings.deck] ? PROG.settings.deck : 'core';
-    goView(VIEWS[PROG.settings.view] ? PROG.settings.view : 'typist', true);
+    goView('page', true);
     buildHud(); setupInput(cv);
     addEventListener('resize', debounce(() => { resize(false); layoutVars(); }, 150));
     MECH.listeners.push(ev => { if (ev.type === 'bell' && TUT.state === 'typing') tip('bell', 'The bell rings: only a few letters left on this line.'); });
