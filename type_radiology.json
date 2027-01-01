@@ -1,0 +1,133 @@
+{
+ "_howToEdit": [
+  "Open this set as typewriter.html?radiology: the typewriter reads type_radiology.json beside it, and keeps this set's record apart from every other set's. A new set works the same way: copy this file as type_NAME.json and open typewriter.html?NAME.",
+  "builtIn false means the typewriter uses only the words in this file; leave it out, or set it to true, to add these words to the built-in lexicon. Include all, in the decks, brings in every other word too.",
+  "vocabulary is a list of topics. Each has an id, a group (the heading it is listed under), a name, and its terms, each written as [term, definition] or [term, definition, flags]. A fourth item, when given, is the exact form to type.",
+  "The flags: epo keeps an eponym's capital letter; old marks an older term; fr a French one; lit a literary one. spec true keeps a topic out of the everyday deck.",
+  "hint is added when a word is looked up in pictures or videos (\"ECG\", \"fundus\"), so the search finds the right thing. request true keeps a topic out of the decks until it is asked for, under By special request.",
+  "Words in a definition that would give the answer away are hidden on the card automatically."
+ ],
+ "title": "Radiology findings",
+ "builtIn": false,
+ "vocabulary": [
+  {
+   "id": "rad-chest",
+   "group": "Radiology findings",
+   "name": "Radiology: the chest",
+   "spec": true,
+   "hint": "radiology",
+   "terms": [
+    [
+     "Air bronchogram",
+     "Branching lucent airways made visible against surrounding airspace opacity, as in pneumonia."
+    ],
+    [
+     "Silhouette sign",
+     "Loss of a normal border, such as the heart or the diaphragm, where an opacity of the same density touches it."
+    ],
+    [
+     "Kerley B lines",
+     "Short horizontal lines at the lung edges from thickened interlobular septa, as in interstitial edema.",
+     "epo"
+    ],
+    [
+     "Ground-glass opacity",
+     "A hazy increase in lung density through which vessels and airways can still be seen."
+    ],
+    [
+     "Tree-in-bud",
+     "Small nodules with branching lines, like a budding twig, from infection or inflammation of the small airways."
+    ],
+    [
+     "Honeycombing",
+     "Clustered cysts with thick walls at the lung bases and edges, a sign of end-stage fibrosis."
+    ],
+    [
+     "Deep sulcus sign",
+     "An abnormally deep, dark costophrenic angle on a supine film, a sign of pneumothorax."
+    ],
+    [
+     "Meniscus sign",
+     "The curved upper edge of fluid rising along the chest wall, the outline of a pleural effusion."
+    ],
+    [
+     "Cephalization",
+     "Upper-lobe vessels larger than lower-lobe vessels, a sign of raised pulmonary venous pressure."
+    ],
+    [
+     "Bat-wing opacity",
+     "Airspace shadowing spreading out from both hila, typical of pulmonary edema."
+    ],
+    [
+     "Hampton hump",
+     "A wedge-shaped opacity against the pleura from a pulmonary infarct.",
+     "epo"
+    ],
+    [
+     "Westermark sign",
+     "A region of lung made dark by lost blood flow beyond a pulmonary embolus.",
+     "epo"
+    ],
+    [
+     "Cavitation",
+     "A gas-filled space forming within a mass or consolidation, with a wall around it."
+    ]
+   ]
+  },
+  {
+   "id": "rad-abdomen-bone",
+   "group": "Radiology findings",
+   "name": "Radiology: abdomen and bone",
+   "spec": true,
+   "hint": "radiology",
+   "terms": [
+    [
+     "Pneumoperitoneum",
+     "Free air in the abdomen, seen under the diaphragm on an upright film, usually from a perforated viscus."
+    ],
+    [
+     "Rigler sign",
+     "Both sides of the bowel wall outlined, because gas lies outside the bowel as well as inside it.",
+     "epo"
+    ],
+    [
+     "Air-fluid levels",
+     "Flat lines between gas and fluid in loops of bowel on an upright film, as in obstruction."
+    ],
+    [
+     "Coffee bean sign",
+     "A huge gas-filled loop folded on itself like a coffee bean, a sign of sigmoid volvulus."
+    ],
+    [
+     "Thumbprinting",
+     "Thickened, rounded folds indenting the column of bowel gas, as in ischemic or infectious colitis."
+    ],
+    [
+     "Target sign",
+     "Rings of bowel within bowel on ultrasound or CT, a sign of intussusception."
+    ],
+    [
+     "Periosteal reaction",
+     "New bone laid down under the periosteum, in layers, spicules or a lifted edge, in answer to infection, tumor or injury."
+    ],
+    [
+     "Codman triangle",
+     "A triangle of new bone where a growing tumor lifts the periosteum away from the cortex.",
+     "epo"
+    ],
+    [
+     "Lytic lesion",
+     "An area where bone has been destroyed, seen as a dark hole."
+    ],
+    [
+     "Sclerotic lesion",
+     "An area of abnormally dense, white bone."
+    ],
+    [
+     "Pencil-in-cup deformity",
+     "A tapered bone end sitting in a widened, cupped joint surface, typical of psoriatic arthritis."
+    ]
+   ]
+  }
+ ]
+}

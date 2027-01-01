@@ -1,0 +1,221 @@
+{
+ "_howToEdit": [
+  "Open this set as typewriter.html?eye: the typewriter reads type_eye.json beside it, and keeps this set's record apart from every other set's. A new set works the same way: copy this file as type_NAME.json and open typewriter.html?NAME.",
+  "builtIn false means the typewriter uses only the words in this file; leave it out, or set it to true, to add these words to the built-in lexicon. Include all, in the decks, brings in every other word too.",
+  "vocabulary is a list of topics. Each has an id, a group (the heading it is listed under), a name, and its terms, each written as [term, definition] or [term, definition, flags]. A fourth item, when given, is the exact form to type.",
+  "The flags: epo keeps an eponym's capital letter; old marks an older term; fr a French one; lit a literary one. spec true keeps a topic out of the everyday deck.",
+  "hint is added when a word is looked up in pictures or videos (\"ECG\", \"fundus\"), so the search finds the right thing. request true keeps a topic out of the decks until it is asked for, under By special request.",
+  "Words in a definition that would give the answer away are hidden on the card automatically."
+ ],
+ "title": "Eye findings",
+ "builtIn": false,
+ "vocabulary": [
+  {
+   "id": "eyes",
+   "group": "Neurologic",
+   "name": "Eyes & pupils",
+   "spec": false,
+   "terms": [
+    [
+     "Anisocoria",
+     "Unequal pupil sizes; note which is larger and whether the difference changes with light.",
+     "",
+     "anisocoria"
+    ],
+    [
+     "Miosis",
+     "Constricted pupil.",
+     "",
+     "miosis"
+    ],
+    [
+     "Mydriasis",
+     "Dilated pupil.",
+     "",
+     "mydriasis"
+    ],
+    [
+     "PERRLA",
+     "Pupils equal, round, reactive to light and accommodation."
+    ],
+    [
+     "Relative afferent pupillary defect",
+     "Both pupils appear to dilate when the light swings to the affected eye.",
+     "",
+     "relative afferent pupillary defect"
+    ],
+    [
+     "Nystagmus",
+     "Rhythmic involuntary eye oscillation, named for the direction of its fast phase.",
+     "",
+     "nystagmus"
+    ],
+    [
+     "Ptosis",
+     "Drooping of the upper eyelid.",
+     "",
+     "ptosis"
+    ],
+    [
+     "Lid lag",
+     "The upper lid trails the eye on downward gaze, exposing sclera above the iris.",
+     "",
+     "lid lag"
+    ],
+    [
+     "Proptosis",
+     "Forward protrusion of the eye.",
+     "",
+     "proptosis"
+    ],
+    [
+     "Conjunctival injection",
+     "Redness from dilated conjunctival vessels.",
+     "",
+     "conjunctival injection"
+    ],
+    [
+     "Ciliary flush",
+     "Ring of redness around the edge of the cornea.",
+     "",
+     "ciliary flush"
+    ],
+    [
+     "Chemosis",
+     "Swelling of the conjunctiva.",
+     "",
+     "chemosis"
+    ],
+    [
+     "Scleral icterus",
+     "Yellowing of the whites of the eyes.",
+     "",
+     "scleral icterus"
+    ],
+    [
+     "Subconjunctival hemorrhage",
+     "Flat, bright-red patch of blood under the conjunctiva.",
+     "",
+     "subconjunctival hemorrhage"
+    ],
+    [
+     "Hyphema",
+     "Layer of blood settled in the front chamber of the eye.",
+     "",
+     "hyphema"
+    ],
+    [
+     "Hypopyon",
+     "Layer of white cells settled in the front chamber of the eye.",
+     "",
+     "hypopyon"
+    ],
+    [
+     "Strabismus",
+     "Misaligned eyes; esotropia turns inward and exotropia outward.",
+     "",
+     "strabismus"
+    ],
+    [
+     "Periorbital edema",
+     "Swelling of the tissue around the eye.",
+     "",
+     "periorbital edema"
+    ],
+    [
+     "Papilledema",
+     "Swelling of the optic discs from raised intracranial pressure.",
+     "",
+     "papilledema"
+    ],
+    [
+     "Kayser–Fleischer ring",
+     "Brown-green ring at the edge of the cornea from copper deposits.",
+     "epo",
+     "Kayser-Fleischer ring"
+    ]
+   ]
+  },
+  {
+   "id": "eye-outer",
+   "group": "Eye findings",
+   "name": "Eye: lids, surface and pupils",
+   "spec": true,
+   "hint": "eye",
+   "terms": [
+    [
+     "Leukocoria",
+     "A white pupil in place of the red reflex, as in cataract or retinoblastoma."
+    ],
+    [
+     "Dendritic ulcer",
+     "A branching ulcer of the cornea that takes up fluorescein stain, typical of herpes simplex."
+    ],
+    [
+     "Episcleritis",
+     "Patchy, mildly tender redness on the white of the eye that blanches with drops and spares vision."
+    ]
+   ]
+  },
+  {
+   "id": "eye-fundus",
+   "group": "Eye findings",
+   "name": "Eye: the fundus",
+   "spec": true,
+   "hint": "fundus",
+   "terms": [
+    [
+     "Cotton wool spots",
+     "Fluffy white patches in the retina from ischemia of the nerve fiber layer, as in hypertension or diabetes."
+    ],
+    [
+     "Flame hemorrhages",
+     "Streaky bleeds in the superficial retina, fanning along the nerve fibers, as in hypertension."
+    ],
+    [
+     "Dot-and-blot hemorrhages",
+     "Small round bleeds in the deeper retina, typical of diabetic retinopathy."
+    ],
+    [
+     "Hard exudates",
+     "Yellow, waxy, sharp-edged deposits of lipid in the retina."
+    ],
+    [
+     "Drusen",
+     "Small yellow deposits beneath the retina, a sign of age-related macular degeneration."
+    ],
+    [
+     "AV nicking",
+     "A retinal vein pinched where a thickened artery crosses it, a sign of long-standing hypertension."
+    ],
+    [
+     "Copper wiring",
+     "A burnished, coppery gleam along sclerosed retinal arteries.",
+     "old"
+    ],
+    [
+     "Cherry-red spot",
+     "A red fovea standing out against a pale, swollen retina, as in central retinal artery occlusion."
+    ],
+    [
+     "Roth spots",
+     "Retinal hemorrhages with pale centers, as in infective endocarditis.",
+     "epo"
+    ],
+    [
+     "Hollenhorst plaque",
+     "A bright, glinting cholesterol embolus lodged at a branch of a retinal artery.",
+     "epo"
+    ],
+    [
+     "Optic disc cupping",
+     "A widened, deepened central cup of the optic disc, a sign of glaucoma."
+    ],
+    [
+     "Neovascularization",
+     "Fine, fragile new vessels growing on the retina or disc, a sign of proliferative retinopathy."
+    ]
+   ]
+  }
+ ]
+}

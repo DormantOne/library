@@ -1,0 +1,5987 @@
+{
+ "_howToEdit": [
+  "Open this set as typewriter.html?general: the typewriter reads type_general.json beside it, and keeps this set's record apart from every other set's. A new set works the same way: copy this file as type_NAME.json and open typewriter.html?NAME.",
+  "builtIn false means the typewriter uses only the words in this file; leave it out, or set it to true, to add these words to the built-in lexicon. Include all, in the decks, brings in every other word too.",
+  "vocabulary is a list of topics. Each has an id, a group (the heading it is listed under), a name, and its terms, each written as [term, definition] or [term, definition, flags]. A fourth item, when given, is the exact form to type.",
+  "The flags: epo keeps an eponym's capital letter; old marks an older term; fr a French one; lit a literary one. spec true keeps a topic out of the everyday deck.",
+  "hint is added when a word is looked up in pictures or videos (\"ECG\", \"fundus\"), so the search finds the right thing. request true keeps a topic out of the decks until it is asked for, under By special request.",
+  "Words in a definition that would give the answer away are hidden on the card automatically."
+ ],
+ "title": "Everything",
+ "builtIn": false,
+ "vocabulary": [
+  {
+   "id": "skin-lesions",
+   "group": "Skin, nails & wounds",
+   "name": "Skin: primary lesions",
+   "spec": false,
+   "terms": [
+    [
+     "Macule",
+     "Flat, nonpalpable area of color change under 1 cm.",
+     "",
+     "macule"
+    ],
+    [
+     "Patch",
+     "Flat, nonpalpable area of color change 1 cm or larger.",
+     "",
+     "patch"
+    ],
+    [
+     "Papule",
+     "Raised, solid, palpable lesion under 1 cm.",
+     "",
+     "papule"
+    ],
+    [
+     "Plaque",
+     "Raised, plateau-like lesion 1 cm or larger, broader than it is thick; often formed by merging papules.",
+     "",
+     "plaque"
+    ],
+    [
+     "Nodule",
+     "Solid, palpable lesion 1 cm or larger that extends deeper into the dermis or subcutis.",
+     "",
+     "nodule"
+    ],
+    [
+     "Tumor",
+     "Large solid mass, often over 2 cm. The word describes size, not malignancy.",
+     "",
+     "tumor"
+    ],
+    [
+     "Vesicle",
+     "Raised blister under 1 cm filled with clear fluid.",
+     "",
+     "vesicle"
+    ],
+    [
+     "Bulla",
+     "Fluid-filled blister 1 cm or larger.",
+     "",
+     "bulla"
+    ],
+    [
+     "Pustule",
+     "Raised lesion filled with visible pus: white, yellow or green.",
+     "",
+     "pustule"
+    ],
+    [
+     "Wheal",
+     "Transient, edematous, raised pink or pale lesion that usually resolves within 24 hours.",
+     "",
+     "wheal"
+    ],
+    [
+     "Cyst",
+     "Enclosed, epithelium-lined sac containing fluid or semisolid material.",
+     "",
+     "cyst"
+    ],
+    [
+     "Abscess",
+     "Localized collection of pus in the dermis or subcutis; usually tender and warm, often fluctuant.",
+     "",
+     "abscess"
+    ],
+    [
+     "Comedo",
+     "Plugged follicle: open (blackhead, with a dark keratin plug) or closed (whitehead, a small flesh-colored papule).",
+     "",
+     "comedo"
+    ],
+    [
+     "Burrow",
+     "Thin, wavy, threadlike tract in the outer skin, a few millimeters long.",
+     "",
+     "burrow"
+    ],
+    [
+     "Milium",
+     "Tiny, firm, white keratin cyst, 1–2 mm, just under the surface.",
+     "",
+     "milium"
+    ],
+    [
+     "Petechiae",
+     "Pinpoint red-purple macules, about 1–3 mm, that don't blanch; small bleeds into the skin.",
+     "",
+     "petechiae"
+    ],
+    [
+     "Purpura",
+     "Nonblanching red-purple lesions larger than petechiae; may be flat or palpable.",
+     "",
+     "purpura"
+    ],
+    [
+     "Ecchymosis",
+     "Larger flat area of bleeding into the skin (a bruise) that changes color as it resolves.",
+     "",
+     "ecchymosis"
+    ],
+    [
+     "Telangiectasia",
+     "Small, persistently dilated superficial blood vessels visible on the skin.",
+     "",
+     "telangiectasia"
+    ]
+   ]
+  },
+  {
+   "id": "skin-surface",
+   "group": "Skin, nails & wounds",
+   "name": "Skin: surface & secondary changes",
+   "spec": false,
+   "terms": [
+    [
+     "Scale",
+     "Visible flakes of shed outer skin; describe as fine, thick, silvery, greasy or adherent.",
+     "",
+     "scale"
+    ],
+    [
+     "Collarette of scale",
+     "Thin rim of scale around the edge of a lesion.",
+     "",
+     "collarette of scale"
+    ],
+    [
+     "Crust",
+     "Dried serum, blood or pus on the surface; note the color, such as honey-colored or hemorrhagic.",
+     "",
+     "crust"
+    ],
+    [
+     "Erosion",
+     "Partial loss of the epidermis; moist and shallow, and heals without scarring.",
+     "",
+     "erosion"
+    ],
+    [
+     "Ulcer",
+     "Loss of the epidermis and at least part of the dermis; may heal with a scar.",
+     "",
+     "ulcer"
+    ],
+    [
+     "Fissure",
+     "Linear crack in the skin extending into the dermis, often painful.",
+     "",
+     "fissure"
+    ],
+    [
+     "Excoriation",
+     "Linear or punctate erosions or crusts caused by scratching.",
+     "",
+     "excoriation"
+    ],
+    [
+     "Lichenification",
+     "Thickened skin with exaggerated skin markings from chronic rubbing or scratching.",
+     "",
+     "lichenification"
+    ],
+    [
+     "Atrophy",
+     "Thinning of the skin: epidermal atrophy looks shiny and finely wrinkled; dermal atrophy forms a depression.",
+     "",
+     "atrophy"
+    ],
+    [
+     "Sclerosis",
+     "Hardening of the skin from dermal fibrosis; feels firm and bound down.",
+     "",
+     "sclerosis"
+    ],
+    [
+     "Scar",
+     "Fibrous tissue replacing normal skin after injury; note color, texture and whether it is raised.",
+     "",
+     "scar"
+    ],
+    [
+     "Hypertrophic scar",
+     "Raised, firm scar that stays within the original wound borders.",
+     "",
+     "hypertrophic scar"
+    ],
+    [
+     "Keloid",
+     "Raised scar that extends beyond the original wound borders.",
+     "",
+     "keloid"
+    ],
+    [
+     "Maceration",
+     "Soft, white, wrinkled skin from prolonged moisture.",
+     "",
+     "maceration"
+    ],
+    [
+     "Desquamation",
+     "Shedding of the outer skin in flakes or sheets.",
+     "",
+     "desquamation"
+    ],
+    [
+     "Verrucous",
+     "Rough, warty, irregular surface.",
+     "",
+     "verrucous"
+    ],
+    [
+     "Hyperkeratotic",
+     "Thickened, hard outer layer, often yellowish or gray.",
+     "",
+     "hyperkeratotic"
+    ],
+    [
+     "Umbilicated",
+     "Central dimple on the top of a papule or vesicle.",
+     "",
+     "umbilicated"
+    ],
+    [
+     "Pearly",
+     "Translucent, glossy sheen on a papule or nodule.",
+     "",
+     "pearly"
+    ],
+    [
+     "Friable",
+     "Bleeds easily with minimal trauma.",
+     "",
+     "friable"
+    ],
+    [
+     "Weeping",
+     "Oozing clear or yellow serous fluid from the surface.",
+     "",
+     "weeping"
+    ],
+    [
+     "Poikiloderma",
+     "Combination of thinning, telangiectasia and mottled hyper- and hypopigmentation.",
+     "",
+     "poikiloderma"
+    ],
+    [
+     "Peau d'orange",
+     "Dimpled, orange-peel texture from dermal edema around hair follicles.",
+     "fr",
+     "peau d'orange"
+    ]
+   ]
+  },
+  {
+   "id": "skin-color",
+   "group": "Skin, nails & wounds",
+   "name": "Skin: color",
+   "spec": false,
+   "terms": [
+    [
+     "Erythematous",
+     "Red or pink from dilated vessels; usually blanches with pressure.",
+     "",
+     "erythematous"
+    ],
+    [
+     "Violaceous",
+     "Purple-red to violet.",
+     "",
+     "violaceous"
+    ],
+    [
+     "Hyperpigmented",
+     "Darker than the person's surrounding skin.",
+     "",
+     "hyperpigmented"
+    ],
+    [
+     "Hypopigmented",
+     "Lighter than the surrounding skin, with some pigment remaining.",
+     "",
+     "hypopigmented"
+    ],
+    [
+     "Depigmented",
+     "Complete loss of pigment; chalk- or milk-white.",
+     "",
+     "depigmented"
+    ],
+    [
+     "Salmon-colored",
+     "Pink-orange tone.",
+     "",
+     "salmon-colored"
+    ],
+    [
+     "Flesh-colored",
+     "Same color as the surrounding skin.",
+     "",
+     "flesh-colored"
+    ],
+    [
+     "Dusky",
+     "Darkened, gray-blue or purplish tone that can signal poor perfusion.",
+     "",
+     "dusky"
+    ],
+    [
+     "Cyanotic",
+     "Bluish or gray discoloration from deoxygenated blood; check lips, tongue and nail beds.",
+     "",
+     "cyanotic"
+    ],
+    [
+     "Jaundiced",
+     "Yellow discoloration from bilirubin, usually visible in the sclerae first.",
+     "",
+     "jaundiced"
+    ],
+    [
+     "Pallor",
+     "Paleness compared with the person's baseline; check conjunctivae, palms and nail beds.",
+     "",
+     "pallor"
+    ],
+    [
+     "Mottled",
+     "Patchy, irregular blotches of color, often lacy or marbled.",
+     "",
+     "mottled"
+    ],
+    [
+     "Variegated",
+     "Several colors within one lesion.",
+     "",
+     "variegated"
+    ],
+    [
+     "Hemosiderin staining",
+     "Rust-brown discoloration from iron deposits, typically on the lower legs.",
+     "",
+     "hemosiderin staining"
+    ],
+    [
+     "Blanching",
+     "Color fades with pressure and returns on release, suggesting blood within dilated vessels.",
+     "",
+     "blanching"
+    ],
+    [
+     "Nonblanching",
+     "Color persists under pressure, suggesting blood outside the vessels.",
+     "",
+     "nonblanching"
+    ]
+   ]
+  },
+  {
+   "id": "skin-shape",
+   "group": "Skin, nails & wounds",
+   "name": "Skin: shape, border & arrangement",
+   "spec": false,
+   "terms": [
+    [
+     "Annular",
+     "Ring-shaped, with a clearer or different center.",
+     "",
+     "annular"
+    ],
+    [
+     "Arcuate",
+     "Arc-shaped; part of a ring.",
+     "",
+     "arcuate"
+    ],
+    [
+     "Polycyclic",
+     "Merged rings forming a scalloped outline.",
+     "",
+     "polycyclic"
+    ],
+    [
+     "Serpiginous",
+     "Wavy, snakelike line or border.",
+     "",
+     "serpiginous"
+    ],
+    [
+     "Linear",
+     "In a straight line or streak.",
+     "",
+     "linear"
+    ],
+    [
+     "Reticulated",
+     "Net-like or lacy pattern.",
+     "",
+     "reticulated"
+    ],
+    [
+     "Targetoid",
+     "Concentric zones of different color, like a target.",
+     "",
+     "targetoid"
+    ],
+    [
+     "Nummular",
+     "Coin-shaped: round and solid.",
+     "",
+     "nummular"
+    ],
+    [
+     "Guttate",
+     "Small, drop-like lesions, usually many.",
+     "",
+     "guttate"
+    ],
+    [
+     "Herpetiform",
+     "Grouped clusters of small vesicles or papules.",
+     "",
+     "herpetiform"
+    ],
+    [
+     "Grouped",
+     "Lesions clustered together in one area.",
+     "",
+     "grouped"
+    ],
+    [
+     "Discrete",
+     "Separate lesions with normal skin between them.",
+     "",
+     "discrete"
+    ],
+    [
+     "Confluent",
+     "Lesions merging into larger areas.",
+     "",
+     "confluent"
+    ],
+    [
+     "Satellite lesions",
+     "Small lesions scattered just beyond the edge of a larger one.",
+     "",
+     "satellite lesions"
+    ],
+    [
+     "Well-demarcated",
+     "Sharp, clearly defined border.",
+     "",
+     "well-demarcated"
+    ],
+    [
+     "Ill-defined",
+     "Border fades gradually into normal skin.",
+     "",
+     "ill-defined"
+    ],
+    [
+     "Raised border",
+     "Edge more elevated than the center.",
+     "",
+     "raised border"
+    ],
+    [
+     "Rolled border",
+     "Smooth, rounded, elevated edge.",
+     "",
+     "rolled border"
+    ],
+    [
+     "Irregular border",
+     "Notched, uneven or asymmetric edge.",
+     "",
+     "irregular border"
+    ],
+    [
+     "Dome-shaped",
+     "Rounded elevation like a half sphere.",
+     "",
+     "dome-shaped"
+    ],
+    [
+     "Flat-topped",
+     "Plateau-like top.",
+     "",
+     "flat-topped"
+    ],
+    [
+     "Pedunculated",
+     "Attached to the skin by a narrow stalk.",
+     "",
+     "pedunculated"
+    ],
+    [
+     "Sessile",
+     "Attached by a broad base, without a stalk.",
+     "",
+     "sessile"
+    ],
+    [
+     "Exophytic",
+     "Growing outward, above the skin surface.",
+     "",
+     "exophytic"
+    ],
+    [
+     "Morbilliform",
+     "Widespread small red macules and papules that may coalesce, resembling measles.",
+     "",
+     "morbilliform"
+    ],
+    [
+     "Scarlatiniform",
+     "Diffuse, fine, sandpaper-textured erythema.",
+     "",
+     "scarlatiniform"
+    ],
+    [
+     "Follicular",
+     "Centered on hair follicles.",
+     "",
+     "follicular"
+    ],
+    [
+     "Koebner phenomenon",
+     "New lesions appearing along a line of skin trauma.",
+     "epo"
+    ],
+    [
+     "Sporotrichoid",
+     "Nodules arranged in a line along lymphatic channels.",
+     "spec",
+     "sporotrichoid"
+    ],
+    [
+     "Lichenoid",
+     "Flat-topped, shiny, often violaceous papules.",
+     "",
+     "lichenoid"
+    ],
+    [
+     "Eczematous",
+     "Ill-defined, scaly, itchy patches that may weep or crust.",
+     "",
+     "eczematous"
+    ],
+    [
+     "Psoriasiform",
+     "Well-demarcated plaques with thick, silvery scale.",
+     "",
+     "psoriasiform"
+    ]
+   ]
+  },
+  {
+   "id": "skin-distribution",
+   "group": "Skin, nails & wounds",
+   "name": "Skin: distribution",
+   "spec": false,
+   "terms": [
+    [
+     "Localized",
+     "Confined to one area.",
+     "",
+     "localized"
+    ],
+    [
+     "Generalized",
+     "Widespread over much of the body.",
+     "",
+     "generalized"
+    ],
+    [
+     "Symmetric",
+     "Similar involvement on both sides.",
+     "",
+     "symmetric"
+    ],
+    [
+     "Unilateral",
+     "One side only.",
+     "",
+     "unilateral"
+    ],
+    [
+     "Dermatomal",
+     "In a band following one spinal nerve's skin territory, usually on one side.",
+     "",
+     "dermatomal"
+    ],
+    [
+     "Blaschkoid",
+     "Following the lines of Blaschko, in S-shaped and V-shaped swirls.",
+     "epo spec"
+    ],
+    [
+     "Acral",
+     "Hands and feet, and sometimes ears and nose.",
+     "",
+     "acral"
+    ],
+    [
+     "Extensor",
+     "Outer surfaces such as elbows and knees.",
+     "",
+     "extensor"
+    ],
+    [
+     "Flexural",
+     "Skin creases such as the antecubital and popliteal fossae.",
+     "",
+     "flexural"
+    ],
+    [
+     "Intertriginous",
+     "Where skin touches skin: axillae, groin, under the breasts, between the toes.",
+     "",
+     "intertriginous"
+    ],
+    [
+     "Photodistributed",
+     "Sun-exposed sites, sparing shaded areas such as under the chin and behind the ears.",
+     "",
+     "photodistributed"
+    ],
+    [
+     "Seborrheic distribution",
+     "Scalp, eyebrows, nasolabial folds, ears and central chest.",
+     "",
+     "seborrheic distribution"
+    ],
+    [
+     "Centripetal",
+     "Concentrated on the trunk more than the limbs.",
+     "",
+     "centripetal"
+    ],
+    [
+     "Centrifugal",
+     "Concentrated on the limbs more than the trunk.",
+     "",
+     "centrifugal"
+    ],
+    [
+     "Gaiter area",
+     "Lower leg between the ankle and mid-calf.",
+     "",
+     "gaiter area"
+    ],
+    [
+     "Mucosal",
+     "Involving the mouth, eyes or genital mucosa.",
+     "",
+     "mucosal"
+    ],
+    [
+     "Palmoplantar",
+     "Involving the palms and soles.",
+     "",
+     "palmoplantar"
+    ]
+   ]
+  },
+  {
+   "id": "skin-touch",
+   "group": "Skin, nails & wounds",
+   "name": "Skin: touch & bedside tests",
+   "spec": false,
+   "terms": [
+    [
+     "Indurated",
+     "Palpably thickened and firm.",
+     "",
+     "indurated"
+    ],
+    [
+     "Warm",
+     "Hotter than the surrounding or opposite-side skin.",
+     "",
+     "warm"
+    ],
+    [
+     "Fluctuant",
+     "Fluid-filled feel; pressing one side transmits a wave to the other.",
+     "",
+     "fluctuant"
+    ],
+    [
+     "Boggy",
+     "Soft, spongy, waterlogged feel.",
+     "",
+     "boggy"
+    ],
+    [
+     "Crepitus",
+     "Crackling under the fingers from gas in the tissue.",
+     "",
+     "crepitus"
+    ],
+    [
+     "Tender",
+     "Painful to touch or pressure.",
+     "",
+     "tender"
+    ],
+    [
+     "Diascopy",
+     "Pressing a glass slide on a lesion to see whether its color blanches.",
+     "",
+     "diascopy"
+    ],
+    [
+     "Nikolsky sign",
+     "Upper epidermis shears away with sideways pressure on normal-appearing skin.",
+     "epo"
+    ],
+    [
+     "Asboe-Hansen sign",
+     "Pressure on an intact blister makes it spread sideways.",
+     "epo spec"
+    ],
+    [
+     "Darier sign",
+     "Rubbing a lesion makes it swell, redden and itch within minutes.",
+     "epo spec"
+    ],
+    [
+     "Dermatographism",
+     "A raised wheal appears where the skin was firmly stroked.",
+     "",
+     "dermatographism"
+    ],
+    [
+     "Auspitz sign",
+     "Pinpoint bleeding when scale is scraped away.",
+     "epo spec"
+    ],
+    [
+     "Poor turgor",
+     "Pinched skin is slow to fall back into place (tenting).",
+     "",
+     "poor turgor"
+    ]
+   ]
+  },
+  {
+   "id": "nails",
+   "group": "Skin, nails & wounds",
+   "name": "Nails & hair",
+   "spec": false,
+   "terms": [
+    [
+     "Clubbing",
+     "Bulbous fingertips with loss of the normal angle between the nail plate and the proximal nail fold.",
+     "",
+     "clubbing"
+    ],
+    [
+     "Koilonychia",
+     "Spoon-shaped, concave nail plate.",
+     "",
+     "koilonychia"
+    ],
+    [
+     "Onycholysis",
+     "Nail plate separating from the nail bed, usually starting at the free edge.",
+     "",
+     "onycholysis"
+    ],
+    [
+     "Nail pitting",
+     "Small punctate depressions in the nail plate.",
+     "",
+     "nail pitting"
+    ],
+    [
+     "Beau's lines",
+     "Transverse grooves across the nail plate from a pause in nail growth.",
+     "epo"
+    ],
+    [
+     "Splinter hemorrhages",
+     "Thin red-brown lines running lengthwise under the nail plate.",
+     "",
+     "splinter hemorrhages"
+    ],
+    [
+     "Leukonychia",
+     "White spots or bands in the nail.",
+     "",
+     "leukonychia"
+    ],
+    [
+     "Subungual hyperkeratosis",
+     "Buildup of thick keratin under the nail plate.",
+     "",
+     "subungual hyperkeratosis"
+    ],
+    [
+     "Paronychia",
+     "Red, swollen, tender nail fold.",
+     "",
+     "paronychia"
+    ],
+    [
+     "Terry's nails",
+     "Mostly white nail with a narrow pink-brown band at the tip.",
+     "epo"
+    ],
+    [
+     "Half-and-half nails",
+     "White proximal half and red-brown distal half of the nail.",
+     "spec",
+     "half-and-half nails"
+    ],
+    [
+     "Alopecia",
+     "Hair loss; describe as patchy or diffuse, scarring or nonscarring.",
+     "",
+     "alopecia"
+    ],
+    [
+     "Exclamation-mark hairs",
+     "Short broken hairs that narrow toward the scalp.",
+     "spec",
+     "exclamation-mark hairs"
+    ],
+    [
+     "Hirsutism",
+     "Coarse terminal hair in a male-pattern distribution in a female.",
+     "",
+     "hirsutism"
+    ]
+   ]
+  },
+  {
+   "id": "wounds",
+   "group": "Skin, nails & wounds",
+   "name": "Wounds",
+   "spec": false,
+   "terms": [
+    [
+     "Granulation tissue",
+     "Red, moist, bumpy healing tissue in the wound bed; healthy granulation looks beefy red.",
+     "",
+     "granulation tissue"
+    ],
+    [
+     "Hypergranulation",
+     "Granulation tissue raised above the level of the surrounding skin.",
+     "",
+     "hypergranulation"
+    ],
+    [
+     "Pale granulation",
+     "Pink or pale granulation, which can reflect poor perfusion.",
+     "",
+     "pale granulation"
+    ],
+    [
+     "Slough",
+     "Soft, moist, nonviable tissue that is yellow, tan or gray; may be stringy or adherent.",
+     "",
+     "slough"
+    ],
+    [
+     "Eschar",
+     "Black or brown necrotic tissue, hard or leathery.",
+     "",
+     "eschar"
+    ],
+    [
+     "Stable eschar",
+     "Dry, adherent, intact eschar without redness, bogginess or drainage.",
+     "",
+     "stable eschar"
+    ],
+    [
+     "Epithelialization",
+     "New pink or pearly skin growing in from the edges or as islands.",
+     "",
+     "epithelialization"
+    ],
+    [
+     "Undermining",
+     "Tissue loss under intact skin along the wound edge, forming a shelf; record the clock span and depth.",
+     "",
+     "undermining"
+    ],
+    [
+     "Tunneling",
+     "Narrow channel running from the wound into deeper tissue; record its clock position and depth.",
+     "",
+     "tunneling"
+    ],
+    [
+     "Epibole",
+     "Wound edges rolled under, which stalls the migration of new epithelium.",
+     "",
+     "epibole"
+    ],
+    [
+     "Attached edges",
+     "Wound edge flush and continuous with the wound base.",
+     "",
+     "attached edges"
+    ],
+    [
+     "Unattached edges",
+     "Edge separated from the base, forming a wall or step.",
+     "",
+     "unattached edges"
+    ],
+    [
+     "Punched-out",
+     "Sharply demarcated with steep walls, as if cut with a punch.",
+     "",
+     "punched-out"
+    ],
+    [
+     "Periwound",
+     "Skin within about 4 cm of the wound edge.",
+     "",
+     "periwound"
+    ],
+    [
+     "Periwound maceration",
+     "White, soft, wrinkled skin around the wound from excess moisture.",
+     "",
+     "periwound maceration"
+    ],
+    [
+     "Periwound erythema",
+     "Redness around the wound; measure how far it extends.",
+     "",
+     "periwound erythema"
+    ],
+    [
+     "Callus rim",
+     "Thick hyperkeratotic ring around a wound, common on plantar surfaces.",
+     "",
+     "callus rim"
+    ],
+    [
+     "Serous exudate",
+     "Thin, clear, watery, pale yellow drainage.",
+     "",
+     "serous exudate"
+    ],
+    [
+     "Serosanguineous exudate",
+     "Thin, watery, pink to light-red drainage.",
+     "",
+     "serosanguineous exudate"
+    ],
+    [
+     "Sanguineous exudate",
+     "Bloody, bright-red drainage.",
+     "",
+     "sanguineous exudate"
+    ],
+    [
+     "Purulent exudate",
+     "Thick, opaque drainage that is yellow, green or tan, often with odor.",
+     "",
+     "purulent exudate"
+    ],
+    [
+     "Exudate amount",
+     "None, scant, small, moderate or large, judged by how much of the dressing is saturated.",
+     "",
+     "exudate amount"
+    ],
+    [
+     "Malodorous",
+     "Odor that persists after the wound has been cleansed.",
+     "",
+     "malodorous"
+    ],
+    [
+     "Desiccated",
+     "Dry wound bed.",
+     "",
+     "desiccated"
+    ],
+    [
+     "Suspected biofilm",
+     "Shiny, slimy film on the wound bed that re-forms quickly after cleansing.",
+     "",
+     "suspected biofilm"
+    ],
+    [
+     "Partial-thickness",
+     "Loss of the epidermis and part of the dermis.",
+     "",
+     "partial-thickness"
+    ],
+    [
+     "Full-thickness",
+     "Loss through the dermis into subcutaneous tissue or deeper.",
+     "",
+     "full-thickness"
+    ],
+    [
+     "Dehiscence",
+     "Partial or complete separation of the edges of a closed incision.",
+     "",
+     "dehiscence"
+    ],
+    [
+     "Evisceration",
+     "Protrusion of internal organs through a dehisced wound.",
+     "",
+     "evisceration"
+    ],
+    [
+     "Pressure injury, stage 1",
+     "Intact skin with a localized area of nonblanchable erythema.",
+     "",
+     "pressure injury, stage 1"
+    ],
+    [
+     "Pressure injury, stage 2",
+     "Partial-thickness loss with exposed dermis, or an intact or ruptured serum-filled blister; no slough or eschar.",
+     "",
+     "pressure injury, stage 2"
+    ],
+    [
+     "Pressure injury, stage 3",
+     "Full-thickness skin loss with visible fat; slough or eschar may be present, but no fascia, muscle, tendon or bone is exposed.",
+     "",
+     "pressure injury, stage 3"
+    ],
+    [
+     "Pressure injury, stage 4",
+     "Full-thickness skin and tissue loss with exposed or directly palpable fascia, muscle, tendon, ligament, cartilage or bone.",
+     "",
+     "pressure injury, stage 4"
+    ],
+    [
+     "Unstageable pressure injury",
+     "Full-thickness loss in which slough or eschar hides the depth.",
+     "",
+     "unstageable pressure injury"
+    ],
+    [
+     "Deep tissue pressure injury",
+     "Persistent nonblanchable deep red, maroon or purple area, or a dark blood-filled blister.",
+     "",
+     "deep tissue pressure injury"
+    ],
+    [
+     "Abrasion",
+     "Superficial wound where the surface has been scraped away.",
+     "",
+     "abrasion"
+    ],
+    [
+     "Laceration",
+     "Tear in the skin, classically from blunt force, with irregular edges; often used loosely for any cut.",
+     "",
+     "laceration"
+    ],
+    [
+     "Incision",
+     "Clean cut with straight, sharp edges.",
+     "",
+     "incision"
+    ],
+    [
+     "Puncture",
+     "Narrow, deep wound from a pointed object.",
+     "",
+     "puncture"
+    ],
+    [
+     "Avulsion",
+     "Tissue torn away, completely or as a flap.",
+     "",
+     "avulsion"
+    ],
+    [
+     "Contusion",
+     "Bruise from blunt force without broken skin.",
+     "",
+     "contusion"
+    ],
+    [
+     "Hematoma",
+     "Localized collection of blood under the skin or in tissue, often a firm swelling.",
+     "",
+     "hematoma"
+    ],
+    [
+     "Primary intention",
+     "Healing with the edges brought together, as in a sutured wound.",
+     "",
+     "primary intention"
+    ],
+    [
+     "Secondary intention",
+     "Healing by filling in from the base with granulation tissue.",
+     "",
+     "secondary intention"
+    ],
+    [
+     "Advancing erythema",
+     "Redness spreading outward over time; mark the border and note the time.",
+     "",
+     "advancing erythema"
+    ]
+   ]
+  },
+  {
+   "id": "gait",
+   "group": "Neurologic",
+   "name": "Gait",
+   "spec": false,
+   "terms": [
+    [
+     "Antalgic gait",
+     "Shortened stance phase on the painful side to limit time bearing weight on it.",
+     "",
+     "antalgic gait"
+    ],
+    [
+     "Trendelenburg gait",
+     "During stance on the limb with weak hip abductors, the pelvis drops on the opposite, swinging side.",
+     "epo"
+    ],
+    [
+     "Compensated Trendelenburg gait",
+     "The trunk lurches over the weak stance limb to keep the pelvis level.",
+     "epo"
+    ],
+    [
+     "Waddling gait",
+     "Side-to-side trunk sway with each step from weakness of both hip girdles.",
+     "",
+     "waddling gait"
+    ],
+    [
+     "Steppage gait",
+     "Exaggerated hip and knee flexion to lift a dropped foot clear of the floor.",
+     "",
+     "steppage gait"
+    ],
+    [
+     "Foot slap",
+     "The forefoot slaps down just after heel strike because of weak ankle dorsiflexors.",
+     "",
+     "foot slap"
+    ],
+    [
+     "Hemiparetic gait",
+     "The affected leg is held stiff and swung outward, often with the arm flexed and held close to the body.",
+     "",
+     "hemiparetic gait"
+    ],
+    [
+     "Circumduction",
+     "The swing leg traces an outward arc to clear the foot.",
+     "",
+     "circumduction"
+    ],
+    [
+     "Scissoring",
+     "Knees cross or nearly cross with each step, often with toe walking.",
+     "",
+     "scissoring"
+    ],
+    [
+     "Spastic gait",
+     "Stiff, effortful walking with reduced knee flexion and toes that catch or drag.",
+     "",
+     "spastic gait"
+    ],
+    [
+     "Cerebellar ataxic gait",
+     "Wide-based, staggering steps of irregular length and direction.",
+     "",
+     "cerebellar ataxic gait"
+    ],
+    [
+     "Sensory ataxic gait",
+     "Wide-based, high-stepping, stamping gait that worsens with eyes closed or in the dark.",
+     "",
+     "sensory ataxic gait"
+    ],
+    [
+     "Parkinsonian gait",
+     "Stooped posture, short shuffling steps, reduced arm swing and en bloc turning.",
+     "",
+     "parkinsonian gait"
+    ],
+    [
+     "Shuffling",
+     "Feet barely leave the floor, with short steps.",
+     "",
+     "shuffling"
+    ],
+    [
+     "Festination",
+     "Involuntary hurrying of short steps, as if chasing a forward-leaning center of gravity.",
+     "",
+     "festination"
+    ],
+    [
+     "Freezing of gait",
+     "Brief episodes in which the feet seem glued to the floor, often when starting, turning or passing through doorways.",
+     "",
+     "freezing of gait"
+    ],
+    [
+     "Magnetic gait",
+     "Feet seem stuck to the floor, with trouble starting and short, shuffling steps.",
+     "",
+     "magnetic gait"
+    ],
+    [
+     "Choreic gait",
+     "Irregular, lurching walk interrupted by dance-like involuntary movements.",
+     "",
+     "choreic gait"
+    ],
+    [
+     "Dystonic gait",
+     "Abnormal posturing during walking, such as foot inversion or trunk twisting.",
+     "",
+     "dystonic gait"
+    ],
+    [
+     "Cautious gait",
+     "Slow, wide-based, short steps, as if walking on ice.",
+     "",
+     "cautious gait"
+    ],
+    [
+     "Vaulting",
+     "Rising onto the toes of the stance foot to help the other leg clear the floor.",
+     "",
+     "vaulting"
+    ],
+    [
+     "Toe walking",
+     "Walking on the forefoot without heel strike.",
+     "",
+     "toe walking"
+    ],
+    [
+     "Stiff-knee gait",
+     "Little knee bend during swing, often with circumduction or vaulting to compensate.",
+     "",
+     "stiff-knee gait"
+    ],
+    [
+     "Crouch gait",
+     "Excess hip and knee flexion throughout stance.",
+     "spec",
+     "crouch gait"
+    ],
+    [
+     "Gluteus maximus lurch",
+     "The trunk is thrown backward at heel strike to keep the hip extended.",
+     "spec",
+     "gluteus maximus lurch"
+    ],
+    [
+     "Genu recurvatum in stance",
+     "The knee snaps back into hyperextension during stance.",
+     "spec",
+     "genu recurvatum in stance"
+    ],
+    [
+     "Short-leg gait",
+     "The pelvis and shoulder dip on the shorter side during its stance.",
+     "",
+     "short-leg gait"
+    ],
+    [
+     "Functional gait disorder",
+     "Inconsistent pattern that doesn't fit recognized types, often variable and better with distraction.",
+     "",
+     "functional gait disorder"
+    ],
+    [
+     "Stance phase",
+     "Part of the gait cycle when the foot is on the ground, about 60%.",
+     "",
+     "stance phase"
+    ],
+    [
+     "Swing phase",
+     "Part of the gait cycle when the foot is in the air, about 40%.",
+     "",
+     "swing phase"
+    ],
+    [
+     "Double support",
+     "Time when both feet are on the ground; it lengthens in unsteady gait.",
+     "",
+     "double support"
+    ],
+    [
+     "Cadence",
+     "Steps per minute.",
+     "",
+     "cadence"
+    ],
+    [
+     "Step length",
+     "Distance from one heel strike to the next heel strike of the opposite foot.",
+     "",
+     "step length"
+    ],
+    [
+     "Stride length",
+     "Distance between successive heel strikes of the same foot.",
+     "",
+     "stride length"
+    ],
+    [
+     "Base of support",
+     "Side-to-side distance between the feet while walking.",
+     "",
+     "base of support"
+    ],
+    [
+     "Heel strike",
+     "Initial contact of the heel with the ground.",
+     "",
+     "heel strike"
+    ],
+    [
+     "Toe-off",
+     "The moment the foot leaves the ground at the end of stance.",
+     "",
+     "toe-off"
+    ],
+    [
+     "Arm swing",
+     "Reciprocal arm movement while walking; note whether reduced, absent or asymmetric.",
+     "",
+     "arm swing"
+    ],
+    [
+     "En bloc turning",
+     "Turning the body as a single unit, with many small steps.",
+     "fr",
+     "en bloc turning"
+    ],
+    [
+     "Veering",
+     "Drifting to one side while walking.",
+     "",
+     "veering"
+    ],
+    [
+     "Tandem gait",
+     "Heel-to-toe walking along a line; a test of balance.",
+     "",
+     "tandem gait"
+    ],
+    [
+     "Romberg sign",
+     "Loss of balance with feet together and eyes closed that is not present with eyes open.",
+     "epo"
+    ],
+    [
+     "Retropulsion",
+     "Stepping or falling backward when pulled back at the shoulders (the pull test).",
+     "",
+     "retropulsion"
+    ]
+   ]
+  },
+  {
+   "id": "movements",
+   "group": "Neurologic",
+   "name": "Involuntary movements",
+   "spec": false,
+   "terms": [
+    [
+     "Tremor",
+     "Rhythmic, oscillating movement of a body part.",
+     "",
+     "tremor"
+    ],
+    [
+     "Resting tremor",
+     "Tremor with the limb supported and relaxed that lessens with movement.",
+     "",
+     "resting tremor"
+    ],
+    [
+     "Postural tremor",
+     "Tremor while holding a position against gravity, such as arms outstretched.",
+     "",
+     "postural tremor"
+    ],
+    [
+     "Kinetic tremor",
+     "Tremor during voluntary movement.",
+     "",
+     "kinetic tremor"
+    ],
+    [
+     "Intention tremor",
+     "Tremor that grows as the limb approaches a target.",
+     "",
+     "intention tremor"
+    ],
+    [
+     "Pill-rolling",
+     "Resting tremor with the thumb rubbing across the fingertips.",
+     "",
+     "pill-rolling"
+    ],
+    [
+     "Fine tremor",
+     "Low-amplitude tremor, usually faster.",
+     "",
+     "fine tremor"
+    ],
+    [
+     "Coarse tremor",
+     "High-amplitude tremor, usually slower.",
+     "",
+     "coarse tremor"
+    ],
+    [
+     "Asterixis",
+     "Brief lapses in posture that make outstretched, wrist-extended hands flap.",
+     "",
+     "asterixis"
+    ],
+    [
+     "Myoclonus",
+     "Sudden, brief, shock-like jerks.",
+     "",
+     "myoclonus"
+    ],
+    [
+     "Chorea",
+     "Irregular, flowing, unpredictable movements that flit from one body part to another.",
+     "",
+     "chorea"
+    ],
+    [
+     "Athetosis",
+     "Slow, writhing, continuous movements, usually of the hands and feet.",
+     "",
+     "athetosis"
+    ],
+    [
+     "Ballismus",
+     "Large, flinging movements of a whole limb, driven from the shoulder or hip.",
+     "",
+     "ballismus"
+    ],
+    [
+     "Dystonia",
+     "Sustained or intermittent muscle contractions causing twisting, repetitive movements or abnormal postures.",
+     "",
+     "dystonia"
+    ],
+    [
+     "Tic",
+     "Sudden, rapid, repetitive movement or sound, often preceded by an urge and briefly suppressible.",
+     "fr",
+     "tic"
+    ],
+    [
+     "Stereotypy",
+     "Repetitive, patterned, purposeless movement, such as rocking.",
+     "",
+     "stereotypy"
+    ],
+    [
+     "Fasciculation",
+     "Fine, flickering twitch of a small group of muscle fibers, visible under the skin.",
+     "",
+     "fasciculation"
+    ],
+    [
+     "Myokymia",
+     "Fine, wormlike rippling of a muscle under the skin.",
+     "",
+     "myokymia"
+    ],
+    [
+     "Akathisia",
+     "Inner restlessness with an urge to move, seen as shifting, rocking or pacing.",
+     "",
+     "akathisia"
+    ],
+    [
+     "Bradykinesia",
+     "Slowness of movement, with speed or amplitude shrinking as the movement is repeated.",
+     "",
+     "bradykinesia"
+    ],
+    [
+     "Hypomimia",
+     "Reduced facial expression and blinking (masked face).",
+     "",
+     "hypomimia"
+    ],
+    [
+     "Orofacial dyskinesia",
+     "Repetitive involuntary movements of the mouth, lips and tongue, such as lip smacking or chewing.",
+     "",
+     "orofacial dyskinesia"
+    ],
+    [
+     "Cervical dystonia",
+     "Involuntary turning, tilting or pulling of the head.",
+     "",
+     "cervical dystonia"
+    ],
+    [
+     "Blepharospasm",
+     "Involuntary, forceful closing of the eyelids.",
+     "",
+     "blepharospasm"
+    ],
+    [
+     "Writer's cramp",
+     "Dystonia of the hand that appears only during writing.",
+     "",
+     "writer's cramp"
+    ]
+   ]
+  },
+  {
+   "id": "neuro",
+   "group": "Neurologic",
+   "name": "Tone, strength & reflexes",
+   "spec": false,
+   "terms": [
+    [
+     "Spasticity",
+     "Velocity-dependent increase in tone: a faster stretch meets more resistance.",
+     "",
+     "spasticity"
+    ],
+    [
+     "Clasp-knife response",
+     "Resistance that builds and then suddenly gives way during passive stretch.",
+     "",
+     "clasp-knife response"
+    ],
+    [
+     "Rigidity",
+     "Increased tone through the whole range, regardless of speed.",
+     "",
+     "rigidity"
+    ],
+    [
+     "Lead-pipe rigidity",
+     "Smooth, uniform resistance throughout the range of motion.",
+     "",
+     "lead-pipe rigidity"
+    ],
+    [
+     "Cogwheel rigidity",
+     "Ratchet-like, catch-and-release resistance during passive movement.",
+     "",
+     "cogwheel rigidity"
+    ],
+    [
+     "Paratonia",
+     "Involuntary resistance that rises with the examiner's force or speed (gegenhalten).",
+     "spec",
+     "paratonia"
+    ],
+    [
+     "Hypotonia",
+     "Reduced resistance to passive movement; limbs feel floppy.",
+     "",
+     "hypotonia"
+    ],
+    [
+     "Clonus",
+     "Rhythmic, involuntary beats triggered by a sudden, sustained stretch; count the beats.",
+     "",
+     "clonus"
+    ],
+    [
+     "Hyperreflexia",
+     "Brisk, exaggerated reflexes, sometimes spreading to nearby muscles.",
+     "",
+     "hyperreflexia"
+    ],
+    [
+     "Hyporeflexia",
+     "Diminished reflexes.",
+     "",
+     "hyporeflexia"
+    ],
+    [
+     "Areflexia",
+     "Absent reflexes, even with reinforcement.",
+     "",
+     "areflexia"
+    ],
+    [
+     "Reflex grade",
+     "0 absent, 1+ diminished, 2+ normal, 3+ brisk, 4+ very brisk with clonus.",
+     "",
+     "reflex grade"
+    ],
+    [
+     "MRC strength grade",
+     "0 none, 1 flicker, 2 moves with gravity eliminated, 3 moves against gravity, 4 against some resistance, 5 normal."
+    ],
+    [
+     "Babinski sign",
+     "The big toe extends upward, often with fanning of the other toes, when the sole is stroked.",
+     "epo"
+    ],
+    [
+     "Hoffmann sign",
+     "The thumb and index finger flex when the middle fingernail is flicked.",
+     "epo"
+    ],
+    [
+     "Pronator drift",
+     "An outstretched, palm-up arm pronates and drifts downward with the eyes closed.",
+     "",
+     "pronator drift"
+    ],
+    [
+     "Dysmetria",
+     "Overshooting or undershooting a target, as in finger-to-nose testing.",
+     "",
+     "dysmetria"
+    ],
+    [
+     "Dysdiadochokinesia",
+     "Clumsy, irregular rapid alternating movements.",
+     "",
+     "dysdiadochokinesia"
+    ],
+    [
+     "Muscle atrophy",
+     "Visible loss of muscle bulk.",
+     "",
+     "muscle atrophy"
+    ],
+    [
+     "Hypoesthesia",
+     "Reduced sensation to a stimulus.",
+     "",
+     "hypoesthesia"
+    ],
+    [
+     "Allodynia",
+     "Pain from a stimulus that normally doesn't hurt, such as light touch.",
+     "",
+     "allodynia"
+    ],
+    [
+     "Hyperalgesia",
+     "Exaggerated pain from a normally painful stimulus.",
+     "",
+     "hyperalgesia"
+    ],
+    [
+     "Paresthesia",
+     "Abnormal tingling or pins-and-needles sensation without a stimulus.",
+     "",
+     "paresthesia"
+    ],
+    [
+     "Dysesthesia",
+     "Unpleasant abnormal sensation, spontaneous or provoked.",
+     "",
+     "dysesthesia"
+    ],
+    [
+     "Stocking-glove pattern",
+     "Sensory change in the feet and hands that is distal and symmetric.",
+     "",
+     "stocking-glove pattern"
+    ],
+    [
+     "Sensory level",
+     "A horizontal line on the trunk below which sensation is reduced.",
+     "",
+     "sensory level"
+    ],
+    [
+     "Nuchal rigidity",
+     "Resistance to passive flexion of the neck.",
+     "",
+     "nuchal rigidity"
+    ],
+    [
+     "Kernig sign",
+     "Resistance or pain on extending the knee with the hip flexed to 90 degrees.",
+     "epo"
+    ],
+    [
+     "Brudzinski sign",
+     "Passive neck flexion causes involuntary flexion of the hips and knees.",
+     "epo"
+    ],
+    [
+     "Decorticate posturing",
+     "Arms flexed and drawn to the chest, legs extended.",
+     "",
+     "decorticate posturing"
+    ],
+    [
+     "Decerebrate posturing",
+     "Arms and legs extended, with the arms internally rotated.",
+     "",
+     "decerebrate posturing"
+    ]
+   ]
+  },
+  {
+   "id": "eyes",
+   "group": "Neurologic",
+   "name": "Eyes & pupils",
+   "spec": false,
+   "terms": [
+    [
+     "Anisocoria",
+     "Unequal pupil sizes; note which is larger and whether the difference changes with light.",
+     "",
+     "anisocoria"
+    ],
+    [
+     "Miosis",
+     "Constricted pupil.",
+     "",
+     "miosis"
+    ],
+    [
+     "Mydriasis",
+     "Dilated pupil.",
+     "",
+     "mydriasis"
+    ],
+    [
+     "PERRLA",
+     "Pupils equal, round, reactive to light and accommodation."
+    ],
+    [
+     "Relative afferent pupillary defect",
+     "Both pupils appear to dilate when the light swings to the affected eye.",
+     "",
+     "relative afferent pupillary defect"
+    ],
+    [
+     "Nystagmus",
+     "Rhythmic involuntary eye oscillation, named for the direction of its fast phase.",
+     "",
+     "nystagmus"
+    ],
+    [
+     "Ptosis",
+     "Drooping of the upper eyelid.",
+     "",
+     "ptosis"
+    ],
+    [
+     "Lid lag",
+     "The upper lid trails the eye on downward gaze, exposing sclera above the iris.",
+     "",
+     "lid lag"
+    ],
+    [
+     "Proptosis",
+     "Forward protrusion of the eye.",
+     "",
+     "proptosis"
+    ],
+    [
+     "Conjunctival injection",
+     "Redness from dilated conjunctival vessels.",
+     "",
+     "conjunctival injection"
+    ],
+    [
+     "Ciliary flush",
+     "Ring of redness around the edge of the cornea.",
+     "",
+     "ciliary flush"
+    ],
+    [
+     "Chemosis",
+     "Swelling of the conjunctiva.",
+     "",
+     "chemosis"
+    ],
+    [
+     "Scleral icterus",
+     "Yellowing of the whites of the eyes.",
+     "",
+     "scleral icterus"
+    ],
+    [
+     "Subconjunctival hemorrhage",
+     "Flat, bright-red patch of blood under the conjunctiva.",
+     "",
+     "subconjunctival hemorrhage"
+    ],
+    [
+     "Hyphema",
+     "Layer of blood settled in the front chamber of the eye.",
+     "",
+     "hyphema"
+    ],
+    [
+     "Hypopyon",
+     "Layer of white cells settled in the front chamber of the eye.",
+     "",
+     "hypopyon"
+    ],
+    [
+     "Strabismus",
+     "Misaligned eyes; esotropia turns inward and exotropia outward.",
+     "",
+     "strabismus"
+    ],
+    [
+     "Periorbital edema",
+     "Swelling of the tissue around the eye.",
+     "",
+     "periorbital edema"
+    ],
+    [
+     "Papilledema",
+     "Swelling of the optic discs from raised intracranial pressure.",
+     "",
+     "papilledema"
+    ],
+    [
+     "Kayser–Fleischer ring",
+     "Brown-green ring at the edge of the cornea from copper deposits.",
+     "epo",
+     "Kayser-Fleischer ring"
+    ]
+   ]
+  },
+  {
+   "id": "cranial",
+   "group": "Neurologic",
+   "name": "Neuro: cranial nerves & eye movements",
+   "spec": true,
+   "terms": [
+    [
+     "Lagophthalmos",
+     "Incomplete closure of the eyelids.",
+     "spec",
+     "lagophthalmos"
+    ],
+    [
+     "Bell phenomenon",
+     "The eye rolls up and out on attempted closure, visible when the lid can't close.",
+     "epo spec"
+    ],
+    [
+     "Forehead sparing",
+     "Lower facial weakness with preserved forehead wrinkling, typical of an upper motor neuron facial palsy.",
+     "spec",
+     "forehead sparing"
+    ],
+    [
+     "Internuclear ophthalmoplegia",
+     "Impaired adduction of one eye, with nystagmus of the abducting eye, on looking to the side.",
+     "spec",
+     "internuclear ophthalmoplegia"
+    ],
+    [
+     "One-and-a-half syndrome",
+     "Gaze palsy to one side plus an internuclear ophthalmoplegia, leaving only abduction of the opposite eye.",
+     "spec",
+     "one-and-a-half syndrome"
+    ],
+    [
+     "Skew deviation",
+     "Vertical misalignment of the eyes from a brainstem or cerebellar lesion.",
+     "spec",
+     "skew deviation"
+    ],
+    [
+     "Head impulse test",
+     "Small, quick head turns while the patient fixes on the examiner's nose; a catch-up saccade suggests a peripheral vestibular deficit.",
+     "spec",
+     "head impulse test"
+    ],
+    [
+     "Gaze-evoked nystagmus",
+     "Nystagmus that appears on looking to the side and beats in that direction.",
+     "spec",
+     "gaze-evoked nystagmus"
+    ],
+    [
+     "Direction-changing nystagmus",
+     "Horizontal nystagmus whose fast phase reverses with the direction of gaze.",
+     "spec",
+     "direction-changing nystagmus"
+    ],
+    [
+     "Saccadic pursuit",
+     "Jerky, step-like following of a moving target.",
+     "spec",
+     "saccadic pursuit"
+    ],
+    [
+     "Square-wave jerks",
+     "Small involuntary saccades away from and back to the point of fixation.",
+     "spec",
+     "square-wave jerks"
+    ],
+    [
+     "Opsoclonus",
+     "Chaotic, multidirectional, back-to-back saccades.",
+     "spec",
+     "opsoclonus"
+    ],
+    [
+     "Ocular bobbing",
+     "Fast downward jerks of both eyes with a slow drift back, seen in coma.",
+     "spec",
+     "ocular bobbing"
+    ],
+    [
+     "Light-near dissociation",
+     "Pupils constrict better to near focus than to light.",
+     "spec",
+     "light-near dissociation"
+    ],
+    [
+     "Argyll Robertson pupil",
+     "Small, irregular pupils with light-near dissociation, classic in neurosyphilis.",
+     "epo old spec"
+    ],
+    [
+     "Adie tonic pupil",
+     "Dilated pupil with a poor light reaction and slow, sustained constriction to near focus.",
+     "epo spec"
+    ],
+    [
+     "Horner syndrome",
+     "Ptosis, a small pupil and sometimes reduced sweating on one side of the face.",
+     "epo spec"
+    ],
+    [
+     "Oculocephalic reflex",
+     "In coma, the eyes move opposite to passive head turning when the brainstem is intact (doll's eyes).",
+     "spec",
+     "oculocephalic reflex"
+    ],
+    [
+     "Weber test",
+     "Tuning fork on the forehead; sound goes to the ear with conductive loss, or away from the ear with sensorineural loss.",
+     "epo spec"
+    ],
+    [
+     "Rinne test",
+     "Compares air and bone conduction; bone heard louder than air suggests conductive hearing loss.",
+     "epo spec"
+    ],
+    [
+     "Jaw jerk",
+     "Jaw closure when the chin is tapped; a brisk jerk suggests an upper motor neuron lesion above the pons.",
+     "spec",
+     "jaw jerk"
+    ],
+    [
+     "Uvular deviation",
+     "The uvula pulls away from the weak side of the palate.",
+     "spec",
+     "uvular deviation"
+    ],
+    [
+     "Tongue deviation",
+     "The protruded tongue points toward the side of a lower motor neuron hypoglossal lesion.",
+     "spec",
+     "tongue deviation"
+    ],
+    [
+     "Corneal reflex",
+     "Blinking when the cornea is touched; tests the fifth and seventh cranial nerves.",
+     "spec",
+     "corneal reflex"
+    ],
+    [
+     "Hemifacial spasm",
+     "Involuntary twitching of one side of the face, often starting around the eye.",
+     "spec",
+     "hemifacial spasm"
+    ]
+   ]
+  },
+  {
+   "id": "neuro-deep",
+   "group": "Neurologic",
+   "name": "Neuro: deeper signs",
+   "spec": true,
+   "terms": [
+    [
+     "Glabellar tap sign",
+     "Blinking that doesn't settle with repeated taps between the eyebrows (Myerson sign).",
+     "spec",
+     "glabellar tap sign"
+    ],
+    [
+     "Palmomental reflex",
+     "A twitch of the chin muscle when the palm is stroked.",
+     "spec",
+     "palmomental reflex"
+    ],
+    [
+     "Snout reflex",
+     "Pursing of the lips when the upper lip is tapped.",
+     "spec",
+     "snout reflex"
+    ],
+    [
+     "Grasp reflex",
+     "Involuntary grasping of an object stroked across the palm.",
+     "spec",
+     "grasp reflex"
+    ],
+    [
+     "Rooting reflex",
+     "Turning toward a touch at the corner of the mouth, abnormal in adults.",
+     "spec",
+     "rooting reflex"
+    ],
+    [
+     "Pendular reflexes",
+     "The leg swings back and forth several times after a knee jerk.",
+     "spec",
+     "pendular reflexes"
+    ],
+    [
+     "Hung-up reflexes",
+     "A slow relaxation phase after a tendon reflex, classically at the ankle.",
+     "spec",
+     "hung-up reflexes"
+    ],
+    [
+     "Inverted supinator reflex",
+     "Tapping the brachioradialis gives finger flexion instead of elbow flexion.",
+     "spec",
+     "inverted supinator reflex"
+    ],
+    [
+     "Crossed adductor reflex",
+     "Tapping one knee or adductor makes the opposite leg adduct.",
+     "spec",
+     "crossed adductor reflex"
+    ],
+    [
+     "Pectoralis reflex",
+     "Shoulder adduction when the pectoralis tendon is tapped; brisk suggests a lesion above C5.",
+     "spec",
+     "pectoralis reflex"
+    ],
+    [
+     "Chaddock sign",
+     "An upgoing big toe when the outer foot is stroked below the ankle.",
+     "epo spec"
+    ],
+    [
+     "Oppenheim sign",
+     "An upgoing big toe when the shin is stroked firmly downward.",
+     "epo spec"
+    ],
+    [
+     "Gordon sign",
+     "An upgoing big toe when the calf is squeezed.",
+     "epo spec"
+    ],
+    [
+     "Hoover sign (legs)",
+     "Hip extension appears in the weak leg when the other leg is flexed against resistance, pointing to functional weakness.",
+     "epo spec"
+    ],
+    [
+     "Give-way weakness",
+     "Strength that suddenly collapses after a brief normal effort.",
+     "spec",
+     "give-way weakness"
+    ],
+    [
+     "Drift without pronation",
+     "An outstretched arm drifts down without turning palm-down, pointing to functional weakness.",
+     "spec",
+     "drift without pronation"
+    ],
+    [
+     "Lhermitte sign",
+     "An electric sensation down the spine or limbs on bending the neck forward.",
+     "epo spec"
+    ],
+    [
+     "Uhthoff phenomenon",
+     "Temporary worsening of neurological symptoms with heat, such as a hot bath or exercise.",
+     "epo spec"
+    ],
+    [
+     "Gowers sign",
+     "Using the hands to walk up the thighs when rising from the floor.",
+     "epo spec"
+    ],
+    [
+     "Beevor sign",
+     "The umbilicus moves upward when a supine patient lifts the head.",
+     "epo spec"
+    ],
+    [
+     "Rebound phenomenon",
+     "The arm overshoots and doesn't check itself when sudden resistance is released.",
+     "spec",
+     "rebound phenomenon"
+    ],
+    [
+     "Titubation",
+     "Rhythmic nodding or swaying of the head or trunk.",
+     "spec",
+     "titubation"
+    ],
+    [
+     "Mirror movements",
+     "Involuntary copying movements in the opposite limb.",
+     "spec",
+     "mirror movements"
+    ],
+    [
+     "Alien limb",
+     "A limb that makes purposeful-seeming movements outside the person's control.",
+     "spec",
+     "alien limb"
+    ],
+    [
+     "Astereognosis",
+     "Inability to identify an object by touch despite normal basic sensation.",
+     "spec",
+     "astereognosis"
+    ],
+    [
+     "Agraphesthesia",
+     "Inability to identify numbers traced on the skin.",
+     "spec",
+     "agraphesthesia"
+    ],
+    [
+     "Extinction",
+     "A stimulus on one side is missed only when both sides are stimulated at once.",
+     "spec",
+     "extinction"
+    ],
+    [
+     "Anosognosia",
+     "Unawareness of one's own deficit.",
+     "spec",
+     "anosognosia"
+    ],
+    [
+     "Finger agnosia",
+     "Inability to name or point to one's own fingers on request.",
+     "spec",
+     "finger agnosia"
+    ],
+    [
+     "Constructional apraxia",
+     "Difficulty copying or drawing figures despite intact strength and vision.",
+     "spec",
+     "constructional apraxia"
+    ],
+    [
+     "Ideomotor apraxia",
+     "Inability to perform a learned gesture on command despite intact strength and understanding.",
+     "spec",
+     "ideomotor apraxia"
+    ],
+    [
+     "Applause sign",
+     "Clapping more than three times when asked to clap three times.",
+     "spec",
+     "applause sign"
+    ]
+   ]
+  },
+  {
+   "id": "appearance",
+   "group": "Mental status",
+   "name": "Appearance, behavior & alertness",
+   "spec": false,
+   "terms": [
+    [
+     "Alert",
+     "Awake and responsive to normal conversation.",
+     "",
+     "alert"
+    ],
+    [
+     "Lethargic",
+     "Drowsy; drifts off but rouses to voice.",
+     "",
+     "lethargic"
+    ],
+    [
+     "Obtunded",
+     "Reduced alertness with slowed responses; needs repeated stimulation to stay engaged.",
+     "",
+     "obtunded"
+    ],
+    [
+     "Stuporous",
+     "Rouses only to vigorous or painful stimulation.",
+     "",
+     "stuporous"
+    ],
+    [
+     "Comatose",
+     "Unrousable and unresponsive.",
+     "",
+     "comatose"
+    ],
+    [
+     "Fluctuating attention",
+     "Alertness or attention that waxes and wanes over minutes to hours.",
+     "",
+     "fluctuating attention"
+    ],
+    [
+     "Inattentive",
+     "Can't focus or sustain attention, for example unable to say the months backward.",
+     "",
+     "inattentive"
+    ],
+    [
+     "Disheveled",
+     "Untidy, unkempt appearance.",
+     "",
+     "disheveled"
+    ],
+    [
+     "Well-groomed",
+     "Neat, clean, cared-for appearance.",
+     "",
+     "well-groomed"
+    ],
+    [
+     "Diaphoretic",
+     "Visibly sweating.",
+     "",
+     "diaphoretic"
+    ],
+    [
+     "Cachectic",
+     "Marked wasting of fat and muscle.",
+     "",
+     "cachectic"
+    ],
+    [
+     "Toxic-appearing",
+     "Looks seriously ill: for example lethargic, mottled or poorly perfused.",
+     "",
+     "toxic-appearing"
+    ],
+    [
+     "No acute distress",
+     "Appears comfortable, without visible pain or labored breathing.",
+     "",
+     "no acute distress"
+    ],
+    [
+     "Psychomotor agitation",
+     "Excessive, purposeless, restless activity.",
+     "",
+     "psychomotor agitation"
+    ],
+    [
+     "Psychomotor retardation",
+     "Generalized slowing of movement, speech and thought.",
+     "",
+     "psychomotor retardation"
+    ],
+    [
+     "Hypervigilant",
+     "Watchfully scanning the surroundings; startles easily.",
+     "",
+     "hypervigilant"
+    ],
+    [
+     "Guarded",
+     "Cautious, withholding, reluctant to share.",
+     "",
+     "guarded"
+    ],
+    [
+     "Cooperative",
+     "Engaged and willing to take part in the interview and exam.",
+     "",
+     "cooperative"
+    ],
+    [
+     "Withdrawn",
+     "Disengaged, with minimal interaction.",
+     "",
+     "withdrawn"
+    ],
+    [
+     "Eye contact",
+     "Describe as good, intermittent, poor or intense.",
+     "",
+     "eye contact"
+    ],
+    [
+     "Waxy flexibility",
+     "Limbs stay where the examiner places them, with slight, even resistance.",
+     "",
+     "waxy flexibility"
+    ],
+    [
+     "Posturing",
+     "Spontaneously holding an unusual position against gravity.",
+     "",
+     "posturing"
+    ],
+    [
+     "Negativism",
+     "Opposing or not responding to instructions without apparent reason.",
+     "",
+     "negativism"
+    ],
+    [
+     "Echopraxia",
+     "Imitating the examiner's movements.",
+     "",
+     "echopraxia"
+    ]
+   ]
+  },
+  {
+   "id": "affect",
+   "group": "Mental status",
+   "name": "Affect & mood",
+   "spec": false,
+   "terms": [
+    [
+     "Affect",
+     "Observed, moment-to-moment expression of emotion.",
+     "",
+     "affect"
+    ],
+    [
+     "Mood",
+     "The patient's own report of their sustained emotional state.",
+     "",
+     "mood"
+    ],
+    [
+     "Euthymic",
+     "Mood in the normal range, neither low nor elevated.",
+     "",
+     "euthymic"
+    ],
+    [
+     "Dysphoric",
+     "Unpleasant emotional state, such as sad, irritable or uneasy.",
+     "",
+     "dysphoric"
+    ],
+    [
+     "Depressed",
+     "Low, sad expression of emotion.",
+     "",
+     "depressed"
+    ],
+    [
+     "Anxious",
+     "Apprehensive, tense, worried expression.",
+     "",
+     "anxious"
+    ],
+    [
+     "Irritable",
+     "Easily annoyed or provoked.",
+     "",
+     "irritable"
+    ],
+    [
+     "Euphoric",
+     "Intense, exaggerated sense of well-being.",
+     "",
+     "euphoric"
+    ],
+    [
+     "Expansive",
+     "Unrestrained expression of feelings, often overvaluing oneself.",
+     "",
+     "expansive"
+    ],
+    [
+     "Elevated",
+     "Mood higher than normal.",
+     "",
+     "elevated"
+    ],
+    [
+     "Full range",
+     "Normal variety of expression that shifts with the conversation.",
+     "",
+     "full range"
+    ],
+    [
+     "Restricted",
+     "Mildly reduced range or intensity of expression; also called constricted.",
+     "",
+     "restricted"
+    ],
+    [
+     "Blunted",
+     "Markedly reduced intensity of emotional expression.",
+     "",
+     "blunted"
+    ],
+    [
+     "Flat",
+     "Little or no emotional expression: immobile face, monotone voice.",
+     "",
+     "flat"
+    ],
+    [
+     "Labile",
+     "Abrupt, rapid shifts in expressed emotion.",
+     "",
+     "labile"
+    ],
+    [
+     "Congruent",
+     "Affect matches the patient's stated mood.",
+     "",
+     "congruent"
+    ],
+    [
+     "Incongruent",
+     "Affect doesn't match the stated mood or the content being discussed.",
+     "",
+     "incongruent"
+    ],
+    [
+     "Appropriate",
+     "Affect fits the content and the situation.",
+     "",
+     "appropriate"
+    ],
+    [
+     "Inappropriate",
+     "Affect doesn't fit the content, such as laughing while describing a loss.",
+     "",
+     "inappropriate"
+    ],
+    [
+     "Reactive",
+     "Expression changes in response to the conversation or the examiner.",
+     "",
+     "reactive"
+    ],
+    [
+     "Nonreactive",
+     "Expression stays fixed regardless of the topic.",
+     "",
+     "nonreactive"
+    ],
+    [
+     "Bright",
+     "Cheerful, animated expression.",
+     "",
+     "bright"
+    ],
+    [
+     "Tearful",
+     "Visibly teary or crying.",
+     "",
+     "tearful"
+    ],
+    [
+     "Shallow",
+     "Emotional expression that seems superficial or lacking depth.",
+     "",
+     "shallow"
+    ],
+    [
+     "Perplexed",
+     "Puzzled, bewildered expression.",
+     "",
+     "perplexed"
+    ],
+    [
+     "Apathetic",
+     "Lack of interest, concern or emotional engagement.",
+     "",
+     "apathetic"
+    ],
+    [
+     "Anhedonia",
+     "Reduced ability to feel pleasure or interest, as reported by the patient.",
+     "",
+     "anhedonia"
+    ],
+    [
+     "Alexithymia",
+     "Difficulty identifying and putting words to one's emotions.",
+     "",
+     "alexithymia"
+    ],
+    [
+     "Pseudobulbar affect",
+     "Involuntary episodes of laughing or crying out of proportion to, or unrelated to, the feeling.",
+     "",
+     "pseudobulbar affect"
+    ]
+   ]
+  },
+  {
+   "id": "speech",
+   "group": "Mental status",
+   "name": "Speech & language",
+   "spec": false,
+   "terms": [
+    [
+     "Pressured speech",
+     "Rapid, urgent, increased speech that is hard to interrupt.",
+     "",
+     "pressured speech"
+    ],
+    [
+     "Slowed speech",
+     "Reduced rate, often with pauses.",
+     "",
+     "slowed speech"
+    ],
+    [
+     "Increased latency",
+     "Long delay before responding.",
+     "",
+     "increased latency"
+    ],
+    [
+     "Poverty of speech",
+     "Reduced amount of spontaneous speech, with brief, minimal answers.",
+     "",
+     "poverty of speech"
+    ],
+    [
+     "Poverty of content",
+     "Adequate amount of speech that conveys little information.",
+     "",
+     "poverty of content"
+    ],
+    [
+     "Mutism",
+     "No speech, despite apparent alertness.",
+     "",
+     "mutism"
+    ],
+    [
+     "Monotone",
+     "Speech lacking normal changes in pitch and stress.",
+     "",
+     "monotone"
+    ],
+    [
+     "Hypophonia",
+     "Soft, low-volume speech.",
+     "",
+     "hypophonia"
+    ],
+    [
+     "Dysarthria",
+     "Impaired articulation from motor dysfunction; speech sounds slurred.",
+     "",
+     "dysarthria"
+    ],
+    [
+     "Scanning speech",
+     "Words broken into separate syllables with irregular stress.",
+     "",
+     "scanning speech"
+    ],
+    [
+     "Dysprosody",
+     "Abnormal rhythm, stress or intonation of speech.",
+     "",
+     "dysprosody"
+    ],
+    [
+     "Expressive aphasia",
+     "Nonfluent, effortful, telegraphic speech with relatively preserved comprehension.",
+     "",
+     "expressive aphasia"
+    ],
+    [
+     "Receptive aphasia",
+     "Fluent speech that carries little meaning, with poor comprehension.",
+     "",
+     "receptive aphasia"
+    ],
+    [
+     "Anomia",
+     "Difficulty naming objects or finding words.",
+     "",
+     "anomia"
+    ],
+    [
+     "Paraphasia",
+     "Substituted sounds (phonemic) or words (semantic) within speech.",
+     "",
+     "paraphasia"
+    ],
+    [
+     "Neologism",
+     "A newly invented word without a shared meaning.",
+     "",
+     "neologism"
+    ],
+    [
+     "Echolalia",
+     "Repeating the examiner's words or phrases.",
+     "",
+     "echolalia"
+    ],
+    [
+     "Palilalia",
+     "Repeating one's own words or phrases, often faster each time.",
+     "spec",
+     "palilalia"
+    ],
+    [
+     "Stuttering",
+     "Disrupted fluency with repetitions, prolongations or blocks.",
+     "",
+     "stuttering"
+    ],
+    [
+     "Clanging",
+     "Words chosen for their sound or rhyme rather than their meaning.",
+     "",
+     "clanging"
+    ],
+    [
+     "Verbigeration",
+     "Repetition of meaningless words or phrases.",
+     "old",
+     "verbigeration"
+    ],
+    [
+     "Word salad",
+     "Incoherent jumble of words and phrases.",
+     "",
+     "word salad"
+    ]
+   ]
+  },
+  {
+   "id": "thought",
+   "group": "Mental status",
+   "name": "Thought & perception",
+   "spec": false,
+   "terms": [
+    [
+     "Linear thought process",
+     "Ideas follow logically from one to the next.",
+     "",
+     "linear thought process"
+    ],
+    [
+     "Goal-directed",
+     "Thinking reaches the point of the question.",
+     "",
+     "goal-directed"
+    ],
+    [
+     "Circumstantial",
+     "Excessive, unnecessary detail, but eventually reaches the point.",
+     "",
+     "circumstantial"
+    ],
+    [
+     "Tangential",
+     "Drifts away from the question and never returns to it.",
+     "",
+     "tangential"
+    ],
+    [
+     "Loose associations",
+     "Shifts between unrelated ideas without logical connection (derailment).",
+     "",
+     "loose associations"
+    ],
+    [
+     "Flight of ideas",
+     "Rapid jumps between topics with discernible links, often with pressured speech.",
+     "",
+     "flight of ideas"
+    ],
+    [
+     "Thought blocking",
+     "Sudden halt in the train of thought, mid-sentence.",
+     "",
+     "thought blocking"
+    ],
+    [
+     "Perseveration",
+     "Persistent return to the same idea or response despite a change of topic.",
+     "",
+     "perseveration"
+    ],
+    [
+     "Concrete thinking",
+     "Literal interpretation, with difficulty thinking abstractly.",
+     "",
+     "concrete thinking"
+    ],
+    [
+     "Incoherent",
+     "Speech so disorganized it can't be understood.",
+     "",
+     "incoherent"
+    ],
+    [
+     "Delusion",
+     "Fixed, false belief held despite contrary evidence and not explained by culture.",
+     "",
+     "delusion"
+    ],
+    [
+     "Paranoid",
+     "Believing one is being harmed, followed or plotted against.",
+     "",
+     "paranoid"
+    ],
+    [
+     "Grandiose",
+     "Inflated beliefs about one's power, identity or importance.",
+     "",
+     "grandiose"
+    ],
+    [
+     "Ideas of reference",
+     "Belief that unrelated events or remarks refer specifically to oneself.",
+     "",
+     "ideas of reference"
+    ],
+    [
+     "Thought insertion",
+     "Belief that thoughts are being placed in one's mind by an outside force.",
+     "",
+     "thought insertion"
+    ],
+    [
+     "Thought broadcasting",
+     "Belief that others can hear or know one's thoughts.",
+     "",
+     "thought broadcasting"
+    ],
+    [
+     "Overvalued idea",
+     "Unreasonable, persistent belief held with less than delusional certainty.",
+     "",
+     "overvalued idea"
+    ],
+    [
+     "Obsessions",
+     "Intrusive, unwanted, recurring thoughts, images or urges that cause distress.",
+     "",
+     "obsessions"
+    ],
+    [
+     "Preoccupation",
+     "Thoughts that keep returning to one theme.",
+     "",
+     "preoccupation"
+    ],
+    [
+     "Hallucination",
+     "Perception without an external stimulus; name the sense (auditory, visual, tactile, olfactory).",
+     "",
+     "hallucination"
+    ],
+    [
+     "Command hallucinations",
+     "Hallucinated voices telling the person to do something.",
+     "",
+     "command hallucinations"
+    ],
+    [
+     "Illusion",
+     "Misperception of a real stimulus.",
+     "",
+     "illusion"
+    ],
+    [
+     "Responding to internal stimuli",
+     "Behavior suggesting reaction to unseen stimuli, such as pausing, glancing or muttering.",
+     "",
+     "responding to internal stimuli"
+    ],
+    [
+     "Depersonalization",
+     "Feeling detached from one's own body or thoughts.",
+     "",
+     "depersonalization"
+    ],
+    [
+     "Derealization",
+     "Feeling that the surroundings are unreal or dreamlike.",
+     "",
+     "derealization"
+    ],
+    [
+     "Passive suicidal ideation",
+     "Wishing to be dead or not to wake up, without thoughts of acting on it.",
+     "",
+     "passive suicidal ideation"
+    ],
+    [
+     "Active suicidal ideation",
+     "Thoughts of killing oneself; document plan, intent and access to means.",
+     "",
+     "active suicidal ideation"
+    ],
+    [
+     "Homicidal ideation",
+     "Thoughts of harming or killing someone else; document target, plan and intent.",
+     "",
+     "homicidal ideation"
+    ],
+    [
+     "Insight",
+     "Awareness of one's condition and its effects; often graded good, fair or poor.",
+     "",
+     "insight"
+    ],
+    [
+     "Judgment",
+     "Ability to make sound decisions, judged from recent behavior.",
+     "",
+     "judgment"
+    ],
+    [
+     "Capgras delusion",
+     "Belief that a familiar person has been replaced by an identical impostor.",
+     "epo"
+    ],
+    [
+     "Cotard delusion",
+     "Belief that one is dead, rotting or missing organs.",
+     "epo"
+    ],
+    [
+     "De Clérambault syndrome",
+     "Delusional belief that another person, often of higher status, is in love with one.",
+     "epo",
+     "De Clerambault syndrome"
+    ],
+    [
+     "Delusional infestation",
+     "Fixed belief of being infested with parasites or insects (Ekbom syndrome).",
+     "",
+     "delusional infestation"
+    ],
+    [
+     "Formication",
+     "Sensation of insects crawling on or under the skin.",
+     "",
+     "formication"
+    ],
+    [
+     "Confabulation",
+     "Filling memory gaps with invented details, without intent to deceive.",
+     "",
+     "confabulation"
+    ],
+    [
+     "Reduplicative paramnesia",
+     "Belief that a place has been duplicated or relocated.",
+     "spec",
+     "reduplicative paramnesia"
+    ]
+   ]
+  },
+  {
+   "id": "breathing",
+   "group": "Heart & lungs",
+   "name": "Breathing & lung sounds",
+   "spec": false,
+   "terms": [
+    [
+     "Tachypnea",
+     "Abnormally fast breathing.",
+     "",
+     "tachypnea"
+    ],
+    [
+     "Bradypnea",
+     "Abnormally slow breathing.",
+     "",
+     "bradypnea"
+    ],
+    [
+     "Hyperpnea",
+     "Abnormally deep breathing.",
+     "",
+     "hyperpnea"
+    ],
+    [
+     "Kussmaul respirations",
+     "Deep, labored breathing, often rapid.",
+     "epo"
+    ],
+    [
+     "Cheyne-Stokes respirations",
+     "Breaths that wax and wane in depth in cycles, separated by pauses.",
+     "epo"
+    ],
+    [
+     "Ataxic respirations",
+     "Irregular breaths of varying depth with irregular pauses (Biot breathing).",
+     "",
+     "ataxic respirations"
+    ],
+    [
+     "Apnea",
+     "Absence of breathing.",
+     "",
+     "apnea"
+    ],
+    [
+     "Accessory muscle use",
+     "Visible recruitment of neck and chest-wall muscles to breathe.",
+     "",
+     "accessory muscle use"
+    ],
+    [
+     "Retractions",
+     "Skin pulled inward between, below or above the ribs or sternum on inspiration.",
+     "",
+     "retractions"
+    ],
+    [
+     "Nasal flaring",
+     "Nostrils widening with each breath.",
+     "",
+     "nasal flaring"
+    ],
+    [
+     "Pursed-lip breathing",
+     "Exhaling slowly through puckered lips.",
+     "",
+     "pursed-lip breathing"
+    ],
+    [
+     "Tripod positioning",
+     "Sitting forward with the hands braced on the knees.",
+     "",
+     "tripod positioning"
+    ],
+    [
+     "Paradoxical breathing",
+     "The abdomen or a chest segment moves inward on inspiration instead of outward.",
+     "",
+     "paradoxical breathing"
+    ],
+    [
+     "Splinting",
+     "Shallow, guarded breathing to avoid pain.",
+     "",
+     "splinting"
+    ],
+    [
+     "Grunting",
+     "Short, low-pitched sound at the end of expiration.",
+     "",
+     "grunting"
+    ],
+    [
+     "Stridor",
+     "Harsh, high-pitched sound from the upper airway, usually on inspiration.",
+     "",
+     "stridor"
+    ],
+    [
+     "Wheeze",
+     "Continuous, musical, high-pitched sound, usually on expiration.",
+     "",
+     "wheeze"
+    ],
+    [
+     "Rhonchi",
+     "Low-pitched, snoring, continuous sounds that may clear with coughing.",
+     "",
+     "rhonchi"
+    ],
+    [
+     "Fine crackles",
+     "Brief, high-pitched, discontinuous pops.",
+     "",
+     "fine crackles"
+    ],
+    [
+     "Coarse crackles",
+     "Louder, lower-pitched, longer discontinuous bubbling sounds.",
+     "",
+     "coarse crackles"
+    ],
+    [
+     "Pleural friction rub",
+     "Creaking or grating sound in both phases of breathing, usually localized.",
+     "",
+     "pleural friction rub"
+    ],
+    [
+     "Vesicular breath sounds",
+     "Soft, low-pitched normal sounds in which inspiration is longer than expiration.",
+     "",
+     "vesicular breath sounds"
+    ],
+    [
+     "Bronchial breath sounds",
+     "Loud, high-pitched, hollow sounds with a long expiration; abnormal over peripheral lung.",
+     "",
+     "bronchial breath sounds"
+    ],
+    [
+     "Diminished breath sounds",
+     "Quieter than expected over an area.",
+     "",
+     "diminished breath sounds"
+    ],
+    [
+     "Prolonged expiration",
+     "Expiratory phase noticeably longer than normal.",
+     "",
+     "prolonged expiration"
+    ],
+    [
+     "Egophony",
+     "A spoken 'ee' sounds like 'ay' through the stethoscope.",
+     "",
+     "egophony"
+    ],
+    [
+     "Whispered pectoriloquy",
+     "Whispered words heard unusually clearly through the stethoscope.",
+     "",
+     "whispered pectoriloquy"
+    ],
+    [
+     "Tactile fremitus",
+     "Palpable vibration with speech; increased over consolidation, decreased over air or fluid.",
+     "",
+     "tactile fremitus"
+    ],
+    [
+     "Dullness",
+     "Flat, thudlike percussion note over fluid or solid tissue.",
+     "",
+     "dullness"
+    ],
+    [
+     "Hyperresonance",
+     "Booming percussion note over excess air.",
+     "",
+     "hyperresonance"
+    ],
+    [
+     "Barking cough",
+     "Harsh, seal-like cough.",
+     "",
+     "barking cough"
+    ],
+    [
+     "Productive cough",
+     "Cough that brings up sputum; describe its color and amount.",
+     "",
+     "productive cough"
+    ],
+    [
+     "Bronchophony",
+     "Spoken words sound louder and clearer than normal through the stethoscope.",
+     "",
+     "bronchophony"
+    ],
+    [
+     "Agonal breathing",
+     "Irregular, gasping breaths with long pauses.",
+     "",
+     "agonal breathing"
+    ],
+    [
+     "Apneustic breathing",
+     "Deep breaths held at full inspiration before release.",
+     "spec",
+     "apneustic breathing"
+    ],
+    [
+     "Succussion splash",
+     "Sloshing sound when the patient is gently shaken, from air and fluid in the same space.",
+     "",
+     "succussion splash"
+    ]
+   ]
+  },
+  {
+   "id": "heart",
+   "group": "Heart & lungs",
+   "name": "Heart sounds & murmurs",
+   "spec": false,
+   "terms": [
+    [
+     "S1",
+     "First heart sound, from mitral and tricuspid closure, marking the start of systole."
+    ],
+    [
+     "S2",
+     "Second heart sound, from aortic and pulmonic closure, marking the start of diastole."
+    ],
+    [
+     "Physiologic splitting",
+     "S2 splits into two parts on inspiration and merges on expiration.",
+     "",
+     "physiologic splitting"
+    ],
+    [
+     "Wide fixed splitting",
+     "An S2 split that stays the same through the breathing cycle.",
+     "",
+     "wide fixed splitting"
+    ],
+    [
+     "Paradoxical splitting",
+     "S2 splits on expiration and narrows on inspiration.",
+     "",
+     "paradoxical splitting"
+    ],
+    [
+     "S3",
+     "Low-pitched sound in early diastole, just after S2."
+    ],
+    [
+     "S4",
+     "Low-pitched sound in late diastole, just before S1."
+    ],
+    [
+     "Gallop",
+     "A cadence like a galloping horse from an added S3 or S4.",
+     "",
+     "gallop"
+    ],
+    [
+     "Ejection click",
+     "High-pitched sound in early systole, just after S1.",
+     "",
+     "ejection click"
+    ],
+    [
+     "Midsystolic click",
+     "Sharp click in mid-systole, sometimes followed by a late murmur.",
+     "",
+     "midsystolic click"
+    ],
+    [
+     "Opening snap",
+     "High-pitched sound in early diastole, shortly after S2.",
+     "",
+     "opening snap"
+    ],
+    [
+     "Systolic murmur",
+     "Murmur between S1 and S2.",
+     "",
+     "systolic murmur"
+    ],
+    [
+     "Diastolic murmur",
+     "Murmur between S2 and the next S1.",
+     "",
+     "diastolic murmur"
+    ],
+    [
+     "Continuous murmur",
+     "Murmur that begins in systole and continues through S2 into diastole.",
+     "",
+     "continuous murmur"
+    ],
+    [
+     "Holosystolic",
+     "Even intensity throughout systole, from S1 to S2.",
+     "",
+     "holosystolic"
+    ],
+    [
+     "Crescendo-decrescendo",
+     "Murmur that rises and then falls in intensity, diamond-shaped.",
+     "",
+     "crescendo-decrescendo"
+    ],
+    [
+     "Decrescendo",
+     "Murmur that starts loud and fades.",
+     "",
+     "decrescendo"
+    ],
+    [
+     "Rumble",
+     "Low-pitched diastolic murmur, best heard with the bell.",
+     "",
+     "rumble"
+    ],
+    [
+     "Blowing",
+     "Higher-pitched, breathy murmur quality.",
+     "",
+     "blowing"
+    ],
+    [
+     "Harsh",
+     "Rough, grating murmur quality.",
+     "",
+     "harsh"
+    ],
+    [
+     "Murmur grade",
+     "1 faint; 2 soft but heard at once; 3 moderately loud; 4 loud with a thrill; 5 heard with the stethoscope partly off the chest; 6 heard with it fully off.",
+     "",
+     "murmur grade"
+    ],
+    [
+     "Radiation",
+     "Where a murmur is also heard beyond its loudest point.",
+     "",
+     "radiation"
+    ],
+    [
+     "Thrill",
+     "Palpable vibration over the chest from turbulent flow.",
+     "",
+     "thrill"
+    ],
+    [
+     "Heave",
+     "Sustained outward lift felt with the palm on the chest wall.",
+     "",
+     "heave"
+    ],
+    [
+     "Displaced PMI",
+     "Apical impulse lateral or inferior to its usual position."
+    ],
+    [
+     "Pericardial friction rub",
+     "Scratchy, grating sound with up to three components per cardiac cycle.",
+     "",
+     "pericardial friction rub"
+    ],
+    [
+     "Irregularly irregular",
+     "Rhythm with no repeating pattern.",
+     "",
+     "irregularly irregular"
+    ],
+    [
+     "Regularly irregular",
+     "Irregular rhythm with a repeating pattern.",
+     "",
+     "regularly irregular"
+    ],
+    [
+     "Pericardial knock",
+     "High-pitched early diastolic sound, earlier than an S3.",
+     "spec",
+     "pericardial knock"
+    ],
+    [
+     "Venous hum",
+     "Continuous humming over the neck veins that stops when lying flat or with gentle jugular pressure.",
+     "",
+     "venous hum"
+    ],
+    [
+     "Machinery murmur",
+     "Continuous rumbling murmur that peaks around S2.",
+     "",
+     "machinery murmur"
+    ],
+    [
+     "Innocent murmur",
+     "Soft systolic murmur without structural heart disease.",
+     "",
+     "innocent murmur"
+    ]
+   ]
+  },
+  {
+   "id": "circulation",
+   "group": "Heart & lungs",
+   "name": "Pulses, veins & edema",
+   "spec": false,
+   "terms": [
+    [
+     "Pulse grade",
+     "Often 0 absent, 1+ diminished, 2+ normal, 3+ full, 4+ bounding.",
+     "",
+     "pulse grade"
+    ],
+    [
+     "Bounding pulse",
+     "Strong, forceful pulse that is easy to feel.",
+     "",
+     "bounding pulse"
+    ],
+    [
+     "Thready pulse",
+     "Weak, faint pulse, often rapid.",
+     "",
+     "thready pulse"
+    ],
+    [
+     "Pulsus paradoxus",
+     "Fall in systolic pressure of more than 10 mmHg during inspiration.",
+     "",
+     "pulsus paradoxus"
+    ],
+    [
+     "Pulsus alternans",
+     "Regular rhythm with alternating strong and weak beats.",
+     "",
+     "pulsus alternans"
+    ],
+    [
+     "Pulsus parvus et tardus",
+     "Weak, delayed carotid upstroke.",
+     "",
+     "pulsus parvus et tardus"
+    ],
+    [
+     "Water-hammer pulse",
+     "Rapid, forceful upstroke followed by a sudden collapse.",
+     "old",
+     "water-hammer pulse"
+    ],
+    [
+     "Bruit",
+     "Whooshing sound over an artery from turbulent flow.",
+     "fr",
+     "bruit"
+    ],
+    [
+     "Capillary refill time",
+     "Seconds for color to return after the nail bed is blanched.",
+     "",
+     "capillary refill time"
+    ],
+    [
+     "Jugular venous distension",
+     "Visibly raised pressure in the neck veins.",
+     "",
+     "jugular venous distension"
+    ],
+    [
+     "JVP",
+     "Height of the jugular venous pulsation above the sternal angle, in centimeters."
+    ],
+    [
+     "Hepatojugular reflux",
+     "Sustained rise in JVP with firm pressure on the abdomen.",
+     "",
+     "hepatojugular reflux"
+    ],
+    [
+     "Pitting edema",
+     "Swelling that holds an indentation after pressure.",
+     "",
+     "pitting edema"
+    ],
+    [
+     "Pitting grade",
+     "1+ to 4+ by the depth of the pit, roughly 2 to 8 mm, and how long it lasts.",
+     "",
+     "pitting grade"
+    ],
+    [
+     "Nonpitting edema",
+     "Firm swelling that doesn't hold an indentation.",
+     "",
+     "nonpitting edema"
+    ],
+    [
+     "Dependent edema",
+     "Swelling in the lowest parts of the body, such as the ankles or sacrum.",
+     "",
+     "dependent edema"
+    ],
+    [
+     "Anasarca",
+     "Severe, generalized edema.",
+     "",
+     "anasarca"
+    ],
+    [
+     "Stemmer sign",
+     "The skin at the base of the second toe can't be pinched up into a fold.",
+     "epo spec"
+    ],
+    [
+     "Lipodermatosclerosis",
+     "Hardened, tapered skin of the lower leg from chronic venous disease.",
+     "",
+     "lipodermatosclerosis"
+    ],
+    [
+     "Dependent rubor",
+     "The foot turns dusky red when lowered.",
+     "",
+     "dependent rubor"
+    ],
+    [
+     "Elevation pallor",
+     "The foot blanches when raised.",
+     "",
+     "elevation pallor"
+    ],
+    [
+     "Livedo reticularis",
+     "Net-like, violaceous, mottled skin pattern.",
+     "",
+     "livedo reticularis"
+    ],
+    [
+     "Varicosities",
+     "Dilated, tortuous superficial veins.",
+     "",
+     "varicosities"
+    ]
+   ]
+  },
+  {
+   "id": "abdomen",
+   "group": "Abdomen & musculoskeletal",
+   "name": "Abdomen",
+   "spec": false,
+   "terms": [
+    [
+     "Distended",
+     "Abdomen visibly enlarged or protruding.",
+     "",
+     "distended"
+    ],
+    [
+     "Scaphoid",
+     "Concave, sunken abdomen.",
+     "",
+     "scaphoid"
+    ],
+    [
+     "Normoactive bowel sounds",
+     "Regular gurgles at a normal rate.",
+     "",
+     "normoactive bowel sounds"
+    ],
+    [
+     "Hypoactive bowel sounds",
+     "Infrequent, faint bowel sounds.",
+     "",
+     "hypoactive bowel sounds"
+    ],
+    [
+     "Hyperactive bowel sounds",
+     "Frequent, loud bowel sounds.",
+     "",
+     "hyperactive bowel sounds"
+    ],
+    [
+     "Tinkling bowel sounds",
+     "High-pitched, musical bowel sounds.",
+     "",
+     "tinkling bowel sounds"
+    ],
+    [
+     "Borborygmi",
+     "Loud, prolonged gurgles, often audible without a stethoscope.",
+     "",
+     "borborygmi"
+    ],
+    [
+     "Tympany",
+     "Drum-like percussion note over gas.",
+     "",
+     "tympany"
+    ],
+    [
+     "Shifting dullness",
+     "An area of dullness that moves when the patient changes position.",
+     "",
+     "shifting dullness"
+    ],
+    [
+     "Fluid wave",
+     "A tap on one flank is felt on the other through abdominal fluid.",
+     "",
+     "fluid wave"
+    ],
+    [
+     "Voluntary guarding",
+     "Conscious tensing of the abdominal muscles that relaxes with distraction.",
+     "",
+     "voluntary guarding"
+    ],
+    [
+     "Involuntary guarding",
+     "Reflexive tensing of the abdominal muscles that persists despite distraction.",
+     "",
+     "involuntary guarding"
+    ],
+    [
+     "Abdominal rigidity",
+     "Constant, board-like stiffness of the abdominal wall.",
+     "",
+     "abdominal rigidity"
+    ],
+    [
+     "Rebound tenderness",
+     "Pain on sudden release of pressure.",
+     "",
+     "rebound tenderness"
+    ],
+    [
+     "Percussion tenderness",
+     "Pain when the abdomen is percussed.",
+     "",
+     "percussion tenderness"
+    ],
+    [
+     "Murphy sign",
+     "Inspiration stops abruptly when the right upper quadrant is palpated.",
+     "epo"
+    ],
+    [
+     "McBurney point tenderness",
+     "Tenderness one third of the way from the right anterior superior iliac spine to the umbilicus.",
+     "epo"
+    ],
+    [
+     "Rovsing sign",
+     "Right lower quadrant pain when the left lower quadrant is pressed.",
+     "epo"
+    ],
+    [
+     "Psoas sign",
+     "Abdominal pain with passive hip extension, or with active hip flexion against resistance.",
+     "",
+     "psoas sign"
+    ],
+    [
+     "Obturator sign",
+     "Pain with passive internal rotation of the flexed hip.",
+     "",
+     "obturator sign"
+    ],
+    [
+     "Costovertebral angle tenderness",
+     "Pain when the back over the kidney is tapped.",
+     "",
+     "costovertebral angle tenderness"
+    ],
+    [
+     "Hepatomegaly",
+     "Enlarged liver; describe its span and its edge (smooth, firm, nodular, tender).",
+     "",
+     "hepatomegaly"
+    ],
+    [
+     "Splenomegaly",
+     "Enlarged spleen, palpable below the left costal margin.",
+     "",
+     "splenomegaly"
+    ],
+    [
+     "Caput medusae",
+     "Dilated veins radiating from the umbilicus.",
+     "lit",
+     "caput medusae"
+    ],
+    [
+     "Cullen sign",
+     "Bruising around the umbilicus.",
+     "epo"
+    ],
+    [
+     "Grey Turner sign",
+     "Bruising of the flanks.",
+     "epo"
+    ],
+    [
+     "Striae",
+     "Linear stretch marks; note their color (pink, purple, silver).",
+     "",
+     "striae"
+    ],
+    [
+     "Reducible hernia",
+     "Hernia whose contents can be pushed back into place.",
+     "",
+     "reducible hernia"
+    ],
+    [
+     "Bulging flanks",
+     "Flanks that bulge outward when the patient lies supine.",
+     "",
+     "bulging flanks"
+    ]
+   ]
+  },
+  {
+   "id": "msk",
+   "group": "Abdomen & musculoskeletal",
+   "name": "Joints, spine & posture",
+   "spec": false,
+   "terms": [
+    [
+     "Effusion",
+     "Excess fluid within a joint, seen as swelling and felt as fullness.",
+     "",
+     "effusion"
+    ],
+    [
+     "Patellar tap",
+     "The patella bounces off the femur after fluid is pushed down from above it.",
+     "",
+     "patellar tap"
+    ],
+    [
+     "Synovial thickening",
+     "Soft, boggy swelling of the joint lining.",
+     "",
+     "synovial thickening"
+    ],
+    [
+     "Joint crepitus",
+     "Grinding or crackling felt or heard with joint movement.",
+     "",
+     "joint crepitus"
+    ],
+    [
+     "Limited range of motion",
+     "Movement short of normal; give degrees, and active versus passive.",
+     "",
+     "limited range of motion"
+    ],
+    [
+     "Contracture",
+     "Fixed shortening of soft tissue that limits passive range.",
+     "",
+     "contracture"
+    ],
+    [
+     "Ankylosis",
+     "Stiffening or fusion of a joint.",
+     "",
+     "ankylosis"
+    ],
+    [
+     "Instability",
+     "Abnormal joint movement beyond its normal limits.",
+     "",
+     "instability"
+    ],
+    [
+     "Varus",
+     "Distal part angled toward the midline, as in bowlegs.",
+     "",
+     "varus"
+    ],
+    [
+     "Valgus",
+     "Distal part angled away from the midline, as in knock-knees.",
+     "",
+     "valgus"
+    ],
+    [
+     "Kyphosis",
+     "Exaggerated forward rounding of the upper back.",
+     "",
+     "kyphosis"
+    ],
+    [
+     "Lordosis",
+     "Inward curve of the lower back; hyperlordosis when exaggerated.",
+     "",
+     "lordosis"
+    ],
+    [
+     "Scoliosis",
+     "Sideways curve of the spine, often with rotation.",
+     "",
+     "scoliosis"
+    ],
+    [
+     "Step-off",
+     "Palpable misalignment between adjacent vertebrae or bone fragments.",
+     "",
+     "step-off"
+    ],
+    [
+     "Point tenderness",
+     "Pain on pressure over one precise spot.",
+     "",
+     "point tenderness"
+    ],
+    [
+     "Swan-neck deformity",
+     "Finger with the PIP joint hyperextended and the DIP joint flexed.",
+     "",
+     "swan-neck deformity"
+    ],
+    [
+     "Boutonnière deformity",
+     "Finger with the PIP joint flexed and the DIP joint hyperextended.",
+     "fr",
+     "boutonniere deformity"
+    ],
+    [
+     "Ulnar deviation",
+     "Fingers angled toward the little-finger side at the knuckles.",
+     "",
+     "ulnar deviation"
+    ],
+    [
+     "Heberden nodes",
+     "Bony swellings at the DIP joints.",
+     "epo"
+    ],
+    [
+     "Bouchard nodes",
+     "Bony swellings at the PIP joints.",
+     "epo"
+    ],
+    [
+     "Tophus",
+     "Firm, chalky, whitish deposit near a joint or on the ear.",
+     "",
+     "tophus"
+    ],
+    [
+     "Opisthotonus",
+     "Severe arching of the back with the head and heels bent backward.",
+     "",
+     "opisthotonus"
+    ],
+    [
+     "Antalgic posture",
+     "Holding the body in a position that eases pain.",
+     "",
+     "antalgic posture"
+    ]
+   ]
+  },
+  {
+   "id": "masses",
+   "group": "Abdomen & musculoskeletal",
+   "name": "Masses, lumps & nodes",
+   "spec": false,
+   "terms": [
+    [
+     "Mobile",
+     "Moves freely over underlying structures.",
+     "",
+     "mobile"
+    ],
+    [
+     "Fixed",
+     "Tethered to underlying or overlying tissue.",
+     "",
+     "fixed"
+    ],
+    [
+     "Tethered",
+     "Partly fixed, so skin or tissue pulls or puckers with movement.",
+     "",
+     "tethered"
+    ],
+    [
+     "Soft",
+     "Yields easily to pressure.",
+     "",
+     "soft"
+    ],
+    [
+     "Doughy",
+     "Soft, kneadable consistency.",
+     "",
+     "doughy"
+    ],
+    [
+     "Rubbery",
+     "Firm but springy.",
+     "",
+     "rubbery"
+    ],
+    [
+     "Firm",
+     "Resists pressure without being hard.",
+     "",
+     "firm"
+    ],
+    [
+     "Hard",
+     "Very firm, stone- or bone-like.",
+     "",
+     "hard"
+    ],
+    [
+     "Fluctuant mass",
+     "Fluid-filled feel, with a wave transmitted on pressure.",
+     "",
+     "fluctuant mass"
+    ],
+    [
+     "Well-circumscribed",
+     "Distinct, easily outlined borders.",
+     "",
+     "well-circumscribed"
+    ],
+    [
+     "Poorly circumscribed",
+     "Borders hard to define.",
+     "",
+     "poorly circumscribed"
+    ],
+    [
+     "Smooth",
+     "Even surface.",
+     "",
+     "smooth"
+    ],
+    [
+     "Nodular",
+     "Lumpy, irregular surface.",
+     "",
+     "nodular"
+    ],
+    [
+     "Lobulated",
+     "Made up of rounded lobes.",
+     "",
+     "lobulated"
+    ],
+    [
+     "Matted nodes",
+     "Lymph nodes stuck together in a clump.",
+     "",
+     "matted nodes"
+    ],
+    [
+     "Shotty nodes",
+     "Small, firm, pellet-like nodes.",
+     "",
+     "shotty nodes"
+    ],
+    [
+     "Expansile pulsation",
+     "A mass that pushes outward in all directions with each beat.",
+     "",
+     "expansile pulsation"
+    ],
+    [
+     "Transmitted pulsation",
+     "Pulsation passed through a mass from an underlying artery, moving it in one direction only.",
+     "",
+     "transmitted pulsation"
+    ],
+    [
+     "Transilluminates",
+     "Glows when a light is held against it, suggesting fluid.",
+     "",
+     "transilluminates"
+    ],
+    [
+     "Punctum",
+     "Small central opening on the skin over a lump.",
+     "",
+     "punctum"
+    ],
+    [
+     "Ballottable",
+     "Can be bounced between the examiner's hands.",
+     "",
+     "ballottable"
+    ]
+   ]
+  },
+  {
+   "id": "eponyms",
+   "group": "General & eponymous",
+   "name": "Eponymous signs & maneuvers",
+   "spec": false,
+   "terms": [
+    [
+     "Valsalva maneuver",
+     "Forced exhalation against a closed airway; used to change murmur intensity and in other bedside tests.",
+     "epo"
+    ],
+    [
+     "Müller maneuver",
+     "Forced inspiration against a closed airway, the reverse of Valsalva.",
+     "epo spec",
+     "Muller maneuver"
+    ],
+    [
+     "Jendrassik maneuver",
+     "Hooking the fingers together and pulling them apart to reinforce lower-limb reflexes.",
+     "epo"
+    ],
+    [
+     "Dix–Hallpike maneuver",
+     "Moving from sitting to lying with the head turned 45 degrees and extended, to provoke positional vertigo and nystagmus.",
+     "epo",
+     "Dix-Hallpike maneuver"
+    ],
+    [
+     "Epley maneuver",
+     "Sequence of head positions that moves loose debris out of the posterior canal in positional vertigo.",
+     "epo"
+    ],
+    [
+     "Fukuda stepping test",
+     "Marching in place with eyes closed; turning more than about 45 degrees in 50 steps suggests vestibular asymmetry.",
+     "epo spec"
+    ],
+    [
+     "Sharpened Romberg test",
+     "Romberg test done in heel-to-toe stance, which makes it harder.",
+     "epo"
+    ],
+    [
+     "Chvostek sign",
+     "Twitching of the facial muscles when the facial nerve is tapped in front of the ear.",
+     "epo"
+    ],
+    [
+     "Trousseau sign",
+     "Carpal spasm when a blood pressure cuff is held above systolic pressure for up to three minutes.",
+     "epo"
+    ],
+    [
+     "Allen test",
+     "Compressing the radial and ulnar arteries, then releasing one, to see whether color returns to the hand.",
+     "epo"
+    ],
+    [
+     "Adson test",
+     "Weakening of the radial pulse with the neck extended and turned toward the arm during a deep breath.",
+     "epo spec"
+    ],
+    [
+     "Roos test",
+     "Symptoms reproduced while opening and closing the hands with the arms raised in a surrender position.",
+     "epo spec"
+    ],
+    [
+     "Pemberton sign",
+     "Facial flushing and distended neck veins when both arms are held raised above the head.",
+     "epo"
+    ],
+    [
+     "Buerger test",
+     "Leg pallor on elevation and dusky rubor when it is lowered again.",
+     "epo"
+    ],
+    [
+     "Schamroth window sign",
+     "Loss of the diamond-shaped gap when the nails of matching fingers are held back to back.",
+     "epo"
+    ],
+    [
+     "Levine sign",
+     "A clenched fist held over the chest while describing chest pain.",
+     "epo"
+    ],
+    [
+     "Frank sign",
+     "Diagonal crease across the earlobe.",
+     "epo"
+    ],
+    [
+     "Kussmaul sign",
+     "Jugular venous pressure that rises, rather than falls, on inspiration.",
+     "epo"
+    ],
+    [
+     "Beck triad",
+     "Low blood pressure, distended neck veins and muffled heart sounds together.",
+     "epo"
+    ],
+    [
+     "Cushing triad",
+     "High blood pressure with a wide pulse pressure, slow heart rate and irregular breathing together.",
+     "epo"
+    ],
+    [
+     "Hamman crunch",
+     "Crunching or clicking sound in time with the heartbeat over the precordium.",
+     "epo spec"
+    ],
+    [
+     "Battle sign",
+     "Bruising behind the ear over the mastoid.",
+     "epo"
+    ],
+    [
+     "Kehr sign",
+     "Pain at the tip of the left shoulder from irritation under the diaphragm.",
+     "epo"
+    ],
+    [
+     "Carnett sign",
+     "Abdominal tenderness that stays the same or worsens when the abdominal wall muscles are tensed.",
+     "epo"
+    ],
+    [
+     "Courvoisier sign",
+     "A palpable, nontender gallbladder in a patient with painless jaundice.",
+     "epo"
+    ],
+    [
+     "Blumberg sign",
+     "Rebound tenderness: pain on sudden release of abdominal pressure.",
+     "epo"
+    ],
+    [
+     "Dunphy sign",
+     "Increased abdominal pain with coughing.",
+     "epo"
+    ],
+    [
+     "Markle sign",
+     "Abdominal pain when dropping from tiptoes onto the heels (heel jar).",
+     "epo"
+    ],
+    [
+     "Sister Mary Joseph nodule",
+     "Firm nodule at the umbilicus.",
+     "epo"
+    ],
+    [
+     "Virchow node",
+     "Enlarged left supraclavicular lymph node.",
+     "epo"
+    ],
+    [
+     "Homans sign",
+     "Calf pain on passive dorsiflexion of the foot; historical and unreliable.",
+     "epo old"
+    ],
+    [
+     "Quincke pulse",
+     "Visible pulsation in the nail-bed capillaries when light pressure is put on the nail.",
+     "epo"
+    ],
+    [
+     "de Musset sign",
+     "Head bobbing in time with the heartbeat; named for the French poet Alfred de Musset.",
+     "epo lit",
+     "De Musset sign"
+    ],
+    [
+     "Duroziez sign",
+     "To-and-fro bruit over the femoral artery when it is partly compressed with the stethoscope.",
+     "epo spec"
+    ],
+    [
+     "Traube sign",
+     "Pistol-shot sound heard over the femoral artery.",
+     "epo spec"
+    ],
+    [
+     "Müller sign",
+     "Pulsation of the uvula in time with the heartbeat.",
+     "epo spec",
+     "Muller sign"
+    ],
+    [
+     "Corrigan pulse",
+     "Another name for the water-hammer pulse: a rapid upstroke and sudden collapse.",
+     "epo"
+    ],
+    [
+     "Austin Flint murmur",
+     "Low-pitched rumble at the apex in mid to late diastole, heard with severe aortic regurgitation.",
+     "epo"
+    ],
+    [
+     "Graham Steell murmur",
+     "High-pitched early diastolic murmur at the left sternal border from pulmonary regurgitation.",
+     "epo spec"
+    ],
+    [
+     "Carvallo sign",
+     "A tricuspid regurgitation murmur that grows louder with inspiration.",
+     "epo"
+    ],
+    [
+     "Still murmur",
+     "Musical, vibratory, innocent systolic murmur in children.",
+     "epo"
+    ],
+    [
+     "Hoover sign (chest)",
+     "The lower rib margins move inward on inspiration instead of outward.",
+     "epo"
+    ]
+   ]
+  },
+  {
+   "id": "facies",
+   "group": "General & eponymous",
+   "name": "Facies & habitus",
+   "spec": false,
+   "terms": [
+    [
+     "Hippocratic facies",
+     "Sunken eyes, hollow temples, a pinched nose and gray, cool skin in extreme illness or approaching death.",
+     "old",
+     "hippocratic facies"
+    ],
+    [
+     "Moon facies",
+     "Round, full face from fat deposition, seen with excess glucocorticoids.",
+     "",
+     "moon facies"
+    ],
+    [
+     "Cushingoid",
+     "Features of glucocorticoid excess, such as a round face, dorsocervical fat pad, central obesity and wide purple striae.",
+     "",
+     "cushingoid"
+    ],
+    [
+     "Buffalo hump",
+     "Fat pad over the back of the lower neck and upper back.",
+     "",
+     "buffalo hump"
+    ],
+    [
+     "Myxedematous facies",
+     "Puffy face with swelling around the eyes, dry coarse skin and thinning of the outer eyebrows.",
+     "",
+     "myxedematous facies"
+    ],
+    [
+     "Mitral facies",
+     "Purplish-red flush over the cheeks.",
+     "old",
+     "mitral facies"
+    ],
+    [
+     "Malar rash",
+     "Redness over the cheeks and bridge of the nose that spares the nasolabial folds.",
+     "",
+     "malar rash"
+    ],
+    [
+     "Heliotrope rash",
+     "Violaceous discoloration of the upper eyelids, sometimes with swelling.",
+     "",
+     "heliotrope rash"
+    ],
+    [
+     "Adenoid facies",
+     "Long face, open mouth and narrow upper jaw from chronic mouth breathing.",
+     "",
+     "adenoid facies"
+    ],
+    [
+     "Acromegalic facies",
+     "Coarse features with a prominent brow and jaw, a large nose and lips, and widely spaced teeth.",
+     "",
+     "acromegalic facies"
+    ],
+    [
+     "Leonine facies",
+     "Thickened, furrowed facial skin likened to a lion's face.",
+     "old",
+     "leonine facies"
+    ],
+    [
+     "Myopathic facies",
+     "Long, expressionless face with drooping eyelids and a slack, open mouth.",
+     "",
+     "myopathic facies"
+    ],
+    [
+     "Hatchet face",
+     "Long, thin face with hollow temples and drooping eyelids.",
+     "",
+     "hatchet face"
+    ],
+    [
+     "Elfin facies",
+     "Broad forehead, short upturned nose, full cheeks and a wide mouth.",
+     "",
+     "elfin facies"
+    ],
+    [
+     "Coarse facies",
+     "Thickened facial features with a broad nose and full lips.",
+     "",
+     "coarse facies"
+    ],
+    [
+     "Risus sardonicus",
+     "Fixed grin with raised eyebrows from facial muscle spasm; named for a Sardinian legend.",
+     "lit",
+     "risus sardonicus"
+    ],
+    [
+     "Plethoric",
+     "Ruddy, congested-looking complexion.",
+     "",
+     "plethoric"
+    ],
+    [
+     "Temporal wasting",
+     "Hollowing at the temples from loss of muscle.",
+     "",
+     "temporal wasting"
+    ],
+    [
+     "Xanthelasma",
+     "Soft yellow plaques on the eyelids.",
+     "",
+     "xanthelasma"
+    ],
+    [
+     "Corneal arcus",
+     "Gray-white ring at the edge of the cornea.",
+     "",
+     "corneal arcus"
+    ],
+    [
+     "Marfanoid habitus",
+     "Tall, slender build with long limbs and fingers.",
+     "",
+     "marfanoid habitus"
+    ],
+    [
+     "Sarcopenic",
+     "Visibly reduced muscle mass and strength, especially in older adults.",
+     "",
+     "sarcopenic"
+    ]
+   ]
+  },
+  {
+   "id": "older",
+   "group": "Words with a history",
+   "name": "Older & historical terms",
+   "spec": false,
+   "terms": [
+    [
+     "Râles",
+     "Older word for crackles, from the French for rattle.",
+     "old fr",
+     "rales"
+    ],
+    [
+     "Sibilant rhonchi",
+     "Older term for high-pitched wheezes.",
+     "old",
+     "sibilant rhonchi"
+    ],
+    [
+     "Sonorous rhonchi",
+     "Older term for low-pitched, snoring airway sounds.",
+     "old",
+     "sonorous rhonchi"
+    ],
+    [
+     "Amphoric breath sounds",
+     "Hollow sounds like blowing across the mouth of a bottle, heard over a large cavity.",
+     "old",
+     "amphoric breath sounds"
+    ],
+    [
+     "Dropsy",
+     "Older word for edema.",
+     "old",
+     "dropsy"
+    ],
+    [
+     "Apoplexy",
+     "Older word for stroke; it survives in terms like pituitary apoplexy.",
+     "old",
+     "apoplexy"
+    ],
+    [
+     "Phthisis",
+     "Wasting disease, especially pulmonary tuberculosis; Greek for wasting away.",
+     "old",
+     "phthisis"
+    ],
+    [
+     "Consumption",
+     "Older word for tuberculosis, named for the way it wasted the body.",
+     "old",
+     "consumption"
+    ],
+    [
+     "Hectic fever",
+     "Daily spiking fever with flushed cheeks, as in advanced tuberculosis.",
+     "old",
+     "hectic fever"
+    ],
+    [
+     "Quinsy",
+     "Peritonsillar abscess.",
+     "old",
+     "quinsy"
+    ],
+    [
+     "Ague",
+     "Fever with shaking chills, usually from malaria.",
+     "old",
+     "ague"
+    ],
+    [
+     "Catarrh",
+     "Inflamed mucous membranes with discharge, especially of the nose and throat.",
+     "old",
+     "catarrh"
+    ],
+    [
+     "Grippe",
+     "Influenza, from the French for seized.",
+     "old fr",
+     "grippe"
+    ],
+    [
+     "Chlorosis",
+     "Iron-deficiency anemia in young women, named for a greenish pallor.",
+     "old",
+     "chlorosis"
+    ],
+    [
+     "Struma",
+     "Older word for goiter.",
+     "old",
+     "struma"
+    ],
+    [
+     "Scrofula",
+     "Tuberculous swelling of the lymph nodes of the neck.",
+     "old",
+     "scrofula"
+    ],
+    [
+     "Lues",
+     "Syphilis.",
+     "old",
+     "lues"
+    ],
+    [
+     "General paresis",
+     "Dementia, personality change and psychosis from late neurosyphilis.",
+     "old",
+     "general paresis"
+    ],
+    [
+     "Saint Anthony's fire",
+     "Ergotism, and in some older uses erysipelas.",
+     "old"
+    ],
+    [
+     "Lockjaw",
+     "Trismus, especially from tetanus.",
+     "old",
+     "lockjaw"
+    ],
+    [
+     "Hydrophobia",
+     "Rabies, named for the throat spasms set off by trying to drink.",
+     "old",
+     "hydrophobia"
+    ],
+    [
+     "Milk leg",
+     "Painful, swollen, pale leg from deep vein thrombosis after childbirth (phlegmasia alba dolens).",
+     "old",
+     "milk leg"
+    ],
+    [
+     "Lumbago",
+     "Low back pain.",
+     "old",
+     "lumbago"
+    ],
+    [
+     "Shaking palsy",
+     "James Parkinson's 1817 name for Parkinson disease.",
+     "old",
+     "shaking palsy"
+    ],
+    [
+     "Saint Vitus' dance",
+     "Older name for Sydenham chorea.",
+     "old"
+    ],
+    [
+     "Falling sickness",
+     "Older name for epilepsy.",
+     "old",
+     "falling sickness"
+    ],
+    [
+     "Astasia-abasia",
+     "Inability to stand or walk normally despite normal leg strength; an older label for a functional gait disorder.",
+     "old",
+     "astasia-abasia"
+    ],
+    [
+     "Neurasthenia",
+     "Older diagnosis of fatigue, weakness and so-called nervous exhaustion.",
+     "old",
+     "neurasthenia"
+    ],
+    [
+     "Hysteria",
+     "Obsolete label for what is now called functional neurological disorder or somatic symptom disorder; avoid it in current notes.",
+     "old",
+     "hysteria"
+    ],
+    [
+     "Melancholia",
+     "Older term for severe depression; it survives in the specifier with melancholic features.",
+     "old",
+     "melancholia"
+    ],
+    [
+     "Dementia praecox",
+     "Early name for schizophrenia.",
+     "old",
+     "dementia praecox"
+    ],
+    [
+     "Manic-depressive illness",
+     "Older name for bipolar disorder.",
+     "old",
+     "manic-depressive illness"
+    ],
+    [
+     "Hypochondriasis",
+     "Older term for illness anxiety disorder.",
+     "old",
+     "hypochondriasis"
+    ],
+    [
+     "Housemaid's knee",
+     "Prepatellar bursitis: swelling over the front of the kneecap.",
+     "old",
+     "housemaid's knee"
+    ],
+    [
+     "Clergyman's knee",
+     "Infrapatellar bursitis: swelling just below the kneecap.",
+     "old",
+     "clergyman's knee"
+    ],
+    [
+     "Weaver's bottom",
+     "Ischial bursitis: pain and swelling over the sitting bone.",
+     "old",
+     "weaver's bottom"
+    ],
+    [
+     "Puddle sign",
+     "Dullness over the lowest part of the abdomen with the patient on hands and knees, for small-volume ascites; rarely used now.",
+     "old",
+     "puddle sign"
+    ]
+   ]
+  },
+  {
+   "id": "french",
+   "group": "Words with a history",
+   "name": "French terms",
+   "spec": false,
+   "terms": [
+    [
+     "Café au lait macules",
+     "Uniformly light-brown, well-demarcated macules or patches; French for coffee with milk.",
+     "fr",
+     "cafe au lait macules"
+    ],
+    [
+     "En coup de sabre",
+     "Linear, depressed band of scleroderma on the forehead or scalp, like the mark of a sword cut.",
+     "fr",
+     "en coup de sabre"
+    ],
+    [
+     "En cuirasse",
+     "Thickened, hardened skin spreading over the chest wall like a breastplate.",
+     "fr",
+     "en cuirasse"
+    ],
+    [
+     "En plaque",
+     "Flat, sheet-like growth spreading along a surface.",
+     "fr",
+     "en plaque"
+    ],
+    [
+     "Main en griffe",
+     "Claw hand: fingers hyperextended at the knuckles and flexed at the finger joints.",
+     "fr",
+     "main en griffe"
+    ],
+    [
+     "Main d'accoucheur",
+     "Obstetrician's-hand posture of carpal spasm: wrist and knuckles flexed, fingers extended and drawn together.",
+     "fr",
+     "main d'accoucheur"
+    ],
+    [
+     "Marche à petits pas",
+     "Gait of very small, shuffling steps with a fairly upright posture, typical of many small strokes.",
+     "fr",
+     "marche a petits pas"
+    ],
+    [
+     "Mal perforant",
+     "Painless, punched-out ulcer over a pressure point on a foot that has lost sensation.",
+     "fr",
+     "mal perforant"
+    ],
+    [
+     "Coup de fouet",
+     "Sudden whip-crack calf pain from a tear in a calf muscle (tennis leg).",
+     "fr",
+     "coup de fouet"
+    ],
+    [
+     "Contrecoup",
+     "Brain injury on the side opposite the point of impact.",
+     "fr",
+     "contrecoup"
+    ],
+    [
+     "Chancre",
+     "Painless, firm, clean-based ulcer where an infection entered.",
+     "fr",
+     "chancre"
+    ],
+    [
+     "Malaise",
+     "Vague feeling of being generally unwell.",
+     "fr",
+     "malaise"
+    ],
+    [
+     "Mal de débarquement",
+     "Persistent rocking or swaying sensation after travel such as a boat trip.",
+     "fr",
+     "mal de debarquement"
+    ],
+    [
+     "Déjà vu",
+     "A false feeling that a new experience has happened before.",
+     "fr",
+     "deja vu"
+    ],
+    [
+     "Jamais vu",
+     "A feeling that a familiar situation is strange or new.",
+     "fr",
+     "jamais vu"
+    ],
+    [
+     "Folie à deux",
+     "A delusion shared by two people in a close relationship.",
+     "fr",
+     "folie a deux"
+    ],
+    [
+     "La belle indifférence",
+     "Apparent lack of concern about a striking symptom; once tied to conversion disorder, but unreliable.",
+     "fr old",
+     "la belle indifference"
+    ],
+    [
+     "Idée fixe",
+     "A fixed idea that dominates a person's thinking.",
+     "fr",
+     "idee fixe"
+    ],
+    [
+     "Bouffée délirante",
+     "Sudden, brief psychosis with shifting delusions, from the French psychiatric tradition.",
+     "fr spec",
+     "bouffee delirante"
+    ],
+    [
+     "Folie circulaire",
+     "Older French name for bipolar disorder.",
+     "fr old",
+     "folie circulaire"
+    ],
+    [
+     "Petit mal",
+     "Older term for absence seizures.",
+     "fr old",
+     "petit mal"
+    ],
+    [
+     "Grand mal",
+     "Older term for generalized tonic-clonic seizures.",
+     "fr old",
+     "grand mal"
+    ],
+    [
+     "Tic douloureux",
+     "Older term for trigeminal neuralgia: brief, electric facial pain.",
+     "fr old",
+     "tic douloureux"
+    ],
+    [
+     "Bruit de diable",
+     "Venous hum: a continuous humming over the neck veins.",
+     "fr old",
+     "bruit de diable"
+    ],
+    [
+     "Frémissement cataire",
+     "Purring thrill felt over the heart, like a cat's purr.",
+     "fr old",
+     "fremissement cataire"
+    ],
+    [
+     "Tache cérébrale",
+     "A red line that lingers after the skin is stroked, once linked to meningitis.",
+     "fr old",
+     "tache cerebrale"
+    ],
+    [
+     "Taches de bougie",
+     "Candle-wax drip spots along the retinal veins.",
+     "fr spec",
+     "taches de bougie"
+    ],
+    [
+     "Fou rire prodromique",
+     "Uncontrollable laughter just before a stroke.",
+     "fr spec",
+     "fou rire prodromique"
+    ]
+   ]
+  },
+  {
+   "id": "literary",
+   "group": "Words with a history",
+   "name": "From literature & myth",
+   "spec": false,
+   "terms": [
+    [
+     "Pickwickian",
+     "Older term for obesity with daytime sleepiness and underbreathing, now obesity hypoventilation syndrome; after Joe, the sleepy boy in The Pickwick Papers.",
+     "lit old",
+     "pickwickian"
+    ],
+    [
+     "Munchausen syndrome",
+     "Older name for factitious disorder imposed on self; after the tall-tale-telling Baron Munchausen.",
+     "lit old",
+     "munchausen syndrome"
+    ],
+    [
+     "Munchausen syndrome by proxy",
+     "Older name for factitious disorder imposed on another.",
+     "lit old",
+     "munchausen syndrome by proxy"
+    ],
+    [
+     "Alice in Wonderland syndrome",
+     "Distorted perception of body size or of objects, such as things looking too small or too large.",
+     "lit spec"
+    ],
+    [
+     "Lilliputian hallucinations",
+     "Seeing tiny people or objects; after the Lilliputians of Gulliver's Travels.",
+     "lit",
+     "lilliputian hallucinations"
+    ],
+    [
+     "Brobdingnagian hallucinations",
+     "Seeing giant people or objects; after the giants of Gulliver's Travels.",
+     "lit spec",
+     "brobdingnagian hallucinations"
+    ],
+    [
+     "Ondine's curse",
+     "Older name for congenital central hypoventilation, in which breathing fails during sleep; after a water-nymph legend.",
+     "lit old",
+     "ondine's curse"
+    ],
+    [
+     "Othello syndrome",
+     "Delusional jealousy about a partner's infidelity.",
+     "lit",
+     "othello syndrome"
+    ],
+    [
+     "Fregoli delusion",
+     "Belief that different people are one person in disguise; after a quick-change stage actor.",
+     "lit",
+     "fregoli delusion"
+    ],
+    [
+     "Ophelia syndrome",
+     "Memory loss and mood change from limbic encephalitis with Hodgkin lymphoma.",
+     "lit spec",
+     "ophelia syndrome"
+    ],
+    [
+     "Rapunzel syndrome",
+     "Hairball in the stomach with a tail reaching into the small bowel.",
+     "lit spec",
+     "rapunzel syndrome"
+    ],
+    [
+     "Lazarus sign",
+     "Spontaneous reflex arm movements that can occur after brain death.",
+     "lit",
+     "lazarus sign"
+    ],
+    [
+     "Diogenes syndrome",
+     "Severe self-neglect with squalor and hoarding, often in older adults.",
+     "lit",
+     "diogenes syndrome"
+    ],
+    [
+     "Stendhal syndrome",
+     "Racing heart, dizziness or confusion when overwhelmed by art; after the novelist Stendhal.",
+     "lit spec",
+     "stendhal syndrome"
+    ],
+    [
+     "Lady Windermere syndrome",
+     "Mycobacterium avium lung infection in older women; after an Oscar Wilde play.",
+     "lit spec"
+    ],
+    [
+     "Sleeping Beauty syndrome",
+     "Popular name for Kleine–Levin syndrome, with recurring episodes of excessive sleep.",
+     "lit spec"
+    ],
+    [
+     "Narcissistic",
+     "Grandiose and needing admiration; after Narcissus, who fell in love with his reflection.",
+     "lit",
+     "narcissistic"
+    ],
+    [
+     "Priapism",
+     "Persistent, often painful erection; after the god Priapus.",
+     "lit",
+     "priapism"
+    ],
+    [
+     "Satyriasis",
+     "Older term for excessive sexual desire in men; after the satyrs of myth.",
+     "lit old",
+     "satyriasis"
+    ],
+    [
+     "Chimerism",
+     "Having cells from two genetically different origins; after the mythical Chimera.",
+     "lit",
+     "chimerism"
+    ]
+   ]
+  },
+  {
+   "id": "ortho-shoulder",
+   "group": "Orthopedics & sports",
+   "name": "Ortho: shoulder & elbow",
+   "spec": true,
+   "terms": [
+    [
+     "Neer sign",
+     "Pain on passive forward flexion of the internally rotated arm with the scapula held still.",
+     "epo spec"
+    ],
+    [
+     "Hawkins–Kennedy test",
+     "Pain when the shoulder and elbow are flexed to 90 degrees and the arm is turned inward.",
+     "epo spec",
+     "Hawkins-Kennedy test"
+    ],
+    [
+     "Painful arc",
+     "Pain during active abduction between about 60 and 120 degrees.",
+     "spec",
+     "painful arc"
+    ],
+    [
+     "Empty can test",
+     "Pain or weakness resisting downward pressure with the arms at 90 degrees in the scapular plane, thumbs down.",
+     "spec",
+     "empty can test"
+    ],
+    [
+     "Drop arm test",
+     "The arm can't be lowered slowly from 90 degrees of abduction and drops.",
+     "spec",
+     "drop arm test"
+    ],
+    [
+     "External rotation lag sign",
+     "The arm can't hold full passive external rotation and springs back inward.",
+     "spec",
+     "external rotation lag sign"
+    ],
+    [
+     "Lift-off test",
+     "Inability to lift the back of the hand away from the lower back.",
+     "spec",
+     "lift-off test"
+    ],
+    [
+     "Belly-press test",
+     "Inability to press the hand into the belly while keeping the elbow forward.",
+     "spec",
+     "belly-press test"
+    ],
+    [
+     "Speed test",
+     "Pain in the bicipital groove resisting forward flexion with the elbow straight and palm up.",
+     "epo spec"
+    ],
+    [
+     "Yergason test",
+     "Pain in the bicipital groove resisting supination with the elbow bent to 90 degrees.",
+     "epo spec"
+    ],
+    [
+     "O'Brien test",
+     "Deep shoulder pain resisting downward force with the arm forward, slightly across the body and thumb down, eased with the palm up.",
+     "epo spec"
+    ],
+    [
+     "Apprehension test",
+     "Apprehension, more than pain, when the abducted arm is rotated outward.",
+     "spec",
+     "apprehension test"
+    ],
+    [
+     "Relocation test",
+     "Backward pressure on the front of the shoulder relieves the apprehension.",
+     "spec",
+     "relocation test"
+    ],
+    [
+     "Sulcus sign",
+     "A dimple below the acromion when the arm is pulled downward.",
+     "spec",
+     "sulcus sign"
+    ],
+    [
+     "Cross-body adduction test",
+     "Pain at the acromioclavicular joint when the arm is brought across the chest.",
+     "spec",
+     "cross-body adduction test"
+    ],
+    [
+     "Popeye sign",
+     "A bunched biceps bulge low in the arm after the long head tendon ruptures.",
+     "spec",
+     "popeye sign"
+    ],
+    [
+     "Hook test",
+     "The examiner can't hook a finger under the distal biceps tendon at the elbow crease.",
+     "spec",
+     "hook test"
+    ],
+    [
+     "Cozen test",
+     "Lateral elbow pain resisting wrist extension with the fist clenched.",
+     "epo spec"
+    ],
+    [
+     "Mill test",
+     "Lateral elbow pain with passive wrist flexion and forearm pronation, elbow straight.",
+     "epo spec"
+    ],
+    [
+     "Golfer's elbow test",
+     "Medial elbow pain resisting wrist flexion.",
+     "spec",
+     "golfer's elbow test"
+    ],
+    [
+     "Moving valgus stress test",
+     "Medial elbow pain under valgus stress as the elbow moves from flexion toward extension.",
+     "spec",
+     "moving valgus stress test"
+    ],
+    [
+     "Elbow flexion test",
+     "Tingling in the little and ring fingers with the elbow held fully bent.",
+     "spec",
+     "elbow flexion test"
+    ],
+    [
+     "Scapular winging",
+     "The inner border of the shoulder blade lifts off the chest wall, especially pushing against a wall.",
+     "spec",
+     "scapular winging"
+    ],
+    [
+     "Scapular dyskinesis",
+     "Altered shoulder-blade position or motion, such as early shrugging or tipping.",
+     "spec",
+     "scapular dyskinesis"
+    ]
+   ]
+  },
+  {
+   "id": "ortho-hand",
+   "group": "Orthopedics & sports",
+   "name": "Ortho: hand & wrist",
+   "spec": true,
+   "terms": [
+    [
+     "Tinel sign",
+     "Tingling in a nerve's territory when the nerve is tapped.",
+     "epo spec"
+    ],
+    [
+     "Phalen test",
+     "Numbness or tingling in the thumb, index and middle fingers with the wrists held fully flexed for up to 60 seconds.",
+     "epo spec"
+    ],
+    [
+     "Durkan test",
+     "Median nerve symptoms with direct thumb pressure over the carpal tunnel for up to 30 seconds.",
+     "epo spec"
+    ],
+    [
+     "Finkelstein test",
+     "Pain over the radial styloid with ulnar deviation while the thumb is tucked in the fist (strictly, the Eichhoff maneuver).",
+     "epo spec"
+    ],
+    [
+     "Froment sign",
+     "The thumb tip flexes when pinching paper, making up for a weak adductor pollicis.",
+     "epo spec"
+    ],
+    [
+     "Wartenberg sign",
+     "The little finger drifts away from the ring finger.",
+     "epo spec"
+    ],
+    [
+     "Card test",
+     "Inability to hold a card between straightened fingers.",
+     "spec",
+     "card test"
+    ],
+    [
+     "Benediction sign",
+     "Index and middle fingers stay straight when trying to make a fist.",
+     "spec",
+     "benediction sign"
+    ],
+    [
+     "Trigger finger",
+     "A finger that catches or locks in flexion and snaps as it straightens.",
+     "spec",
+     "trigger finger"
+    ],
+    [
+     "Dupuytren contracture",
+     "Palpable cords and nodules in the palm drawing fingers into flexion.",
+     "epo spec"
+    ],
+    [
+     "Tabletop test",
+     "Inability to lay the palm flat on a table.",
+     "epo spec"
+    ],
+    [
+     "Bunnell–Littler test",
+     "The middle finger joint bends less with the knuckle straight than bent, showing intrinsic muscle tightness.",
+     "epo spec",
+     "Bunnell-Littler test"
+    ],
+    [
+     "Watson test",
+     "Pressure on the scaphoid during radial deviation causes pain or a clunk.",
+     "epo spec"
+    ],
+    [
+     "Snuffbox tenderness",
+     "Tenderness in the anatomic snuffbox at the base of the thumb.",
+     "spec",
+     "snuffbox tenderness"
+    ],
+    [
+     "Piano key sign",
+     "The ulnar head springs back up after being pressed down, like a piano key.",
+     "spec",
+     "piano key sign"
+    ],
+    [
+     "Ulnar fovea sign",
+     "Tenderness in the soft spot between the ulnar styloid and the flexor carpi ulnaris tendon.",
+     "spec",
+     "ulnar fovea sign"
+    ],
+    [
+     "Kanavel signs",
+     "Finger held flexed, uniform swelling, tenderness along the flexor sheath and pain on passive extension.",
+     "epo spec"
+    ],
+    [
+     "Elson test",
+     "With the middle finger bent 90 degrees over a table edge, a rigid fingertip on trying to straighten suggests a central slip rupture.",
+     "epo spec"
+    ],
+    [
+     "Thenar atrophy",
+     "Flattening of the muscle bulk at the base of the thumb.",
+     "spec",
+     "thenar atrophy"
+    ]
+   ]
+  },
+  {
+   "id": "ortho-spine",
+   "group": "Orthopedics & sports",
+   "name": "Ortho: spine, pelvis & hip",
+   "spec": true,
+   "terms": [
+    [
+     "Straight leg raise",
+     "Radiating pain below the knee between about 30 and 70 degrees of passive hip flexion (Lasègue sign).",
+     "spec",
+     "straight leg raise"
+    ],
+    [
+     "Crossed straight leg raise",
+     "Raising the unaffected leg reproduces pain in the affected leg.",
+     "spec",
+     "crossed straight leg raise"
+    ],
+    [
+     "Slump test",
+     "Seated and slumped with the neck bent, straightening the knee reproduces leg symptoms.",
+     "spec",
+     "slump test"
+    ],
+    [
+     "Femoral nerve stretch test",
+     "Front-of-thigh pain when the knee is bent with the patient lying face down.",
+     "spec",
+     "femoral nerve stretch test"
+    ],
+    [
+     "Spurling test",
+     "Arm pain with the neck extended, turned and pressed down toward the affected side.",
+     "epo spec"
+    ],
+    [
+     "Schober test",
+     "Less than about 5 cm of increase between marks 10 cm apart on bending forward suggests reduced lumbar flexion.",
+     "epo spec"
+    ],
+    [
+     "FABER test",
+     "Pain or limited motion with the hip flexed, abducted and externally rotated into a figure four (Patrick test).",
+     "spec"
+    ],
+    [
+     "FADIR test",
+     "Pain with the hip flexed, adducted and internally rotated.",
+     "spec"
+    ],
+    [
+     "Gaenslen test",
+     "Sacroiliac pain with one hip extended off the table edge while the other is held flexed.",
+     "epo spec"
+    ],
+    [
+     "Thigh thrust test",
+     "Buttock pain with downward pressure through the bent thigh.",
+     "spec",
+     "thigh thrust test"
+    ],
+    [
+     "Ober test",
+     "The upper leg stays raised instead of dropping, showing a tight iliotibial band.",
+     "epo spec"
+    ],
+    [
+     "Thomas test",
+     "The opposite thigh lifts off the table when one knee is hugged to the chest, showing a hip flexion contracture.",
+     "epo spec"
+    ],
+    [
+     "Trendelenburg test",
+     "Standing on one leg, the pelvis drops on the lifted side, showing weak abductors in the stance hip.",
+     "epo spec"
+    ],
+    [
+     "Log roll test",
+     "Hip pain when the relaxed, straight leg is rolled inward and outward.",
+     "spec",
+     "log roll test"
+    ],
+    [
+     "Stinchfield test",
+     "Groin pain resisting a straight leg raise at about 30 degrees.",
+     "epo spec"
+    ],
+    [
+     "Galeazzi sign",
+     "One knee sits lower than the other with the hips and knees bent and feet together.",
+     "epo spec"
+    ],
+    [
+     "Ortolani maneuver",
+     "A clunk as a dislocated infant hip slides back in with abduction.",
+     "epo spec"
+    ],
+    [
+     "Barlow maneuver",
+     "An infant hip that slips out with adduction and gentle backward pressure.",
+     "epo spec"
+    ],
+    [
+     "Waddell signs",
+     "Nonorganic signs in low back pain, such as widespread superficial tenderness and findings that vanish with distraction.",
+     "epo spec"
+    ],
+    [
+     "True leg length",
+     "Distance from the anterior superior iliac spine to the medial malleolus.",
+     "spec",
+     "true leg length"
+    ],
+    [
+     "Apparent leg length",
+     "Distance from the umbilicus to the medial malleolus, which reflects pelvic tilt.",
+     "spec",
+     "apparent leg length"
+    ]
+   ]
+  },
+  {
+   "id": "ortho-knee",
+   "group": "Orthopedics & sports",
+   "name": "Ortho: knee, ankle & foot",
+   "spec": true,
+   "terms": [
+    [
+     "Lachman test",
+     "Increased forward glide of the tibia with a soft endpoint at 20 to 30 degrees of knee flexion.",
+     "epo spec"
+    ],
+    [
+     "Anterior drawer (knee)",
+     "Forward glide of the tibia with the knee bent to 90 degrees.",
+     "spec",
+     "anterior drawer (knee)"
+    ],
+    [
+     "Posterior drawer",
+     "Backward glide of the tibia with the knee bent to 90 degrees.",
+     "spec",
+     "posterior drawer"
+    ],
+    [
+     "Posterior sag sign",
+     "The tibia sags backward with the hips and knees bent to 90 degrees.",
+     "spec",
+     "posterior sag sign"
+    ],
+    [
+     "Pivot shift test",
+     "A clunk as the slipped outer tibial plateau reduces when the straight knee is bent under valgus and inward rotation.",
+     "spec",
+     "pivot shift test"
+    ],
+    [
+     "McMurray test",
+     "A painful click along the joint line when the bent knee is rotated and straightened.",
+     "epo spec"
+    ],
+    [
+     "Thessaly test",
+     "Joint-line pain or catching when twisting on the slightly bent standing knee.",
+     "spec",
+     "thessaly test"
+    ],
+    [
+     "Apley grind test",
+     "Knee pain with downward pressure and rotation of the bent knee, patient face down.",
+     "epo spec"
+    ],
+    [
+     "Joint line tenderness",
+     "Tenderness along the inner or outer joint line of the knee.",
+     "spec",
+     "joint line tenderness"
+    ],
+    [
+     "Valgus stress test",
+     "Inner-knee gapping or pain under valgus force at 0 and 30 degrees.",
+     "spec",
+     "valgus stress test"
+    ],
+    [
+     "Varus stress test",
+     "Outer-knee gapping or pain under varus force at 0 and 30 degrees.",
+     "spec",
+     "varus stress test"
+    ],
+    [
+     "Patellar apprehension test",
+     "Guarding or apprehension when the kneecap is pushed outward.",
+     "spec",
+     "patellar apprehension test"
+    ],
+    [
+     "Patellar grind test",
+     "Pain when the quadriceps is tightened against downward pressure on the kneecap (Clarke sign).",
+     "spec",
+     "patellar grind test"
+    ],
+    [
+     "J sign",
+     "The kneecap shifts outward near full extension, tracing an upside-down J.",
+     "spec"
+    ],
+    [
+     "Q angle",
+     "Angle between the line from the anterior superior iliac spine to the kneecap and the line from the kneecap to the tibial tubercle.",
+     "spec"
+    ],
+    [
+     "Noble test",
+     "Outer knee pain at about 30 degrees of flexion with pressure over the iliotibial band.",
+     "epo spec"
+    ],
+    [
+     "Ottawa ankle rules",
+     "Bone tenderness at the back edge or tip of either malleolus, or inability to take four steps, calls for an x-ray.",
+     "spec",
+     "ottawa ankle rules"
+    ],
+    [
+     "Anterior drawer (ankle)",
+     "Forward glide of the talus when the heel is drawn forward.",
+     "spec",
+     "anterior drawer (ankle)"
+    ],
+    [
+     "Talar tilt test",
+     "Increased tilt of the talus under inversion stress.",
+     "spec",
+     "talar tilt test"
+    ],
+    [
+     "Squeeze test",
+     "Squeezing the tibia and fibula at mid-calf causes pain low at the ankle syndesmosis.",
+     "spec",
+     "squeeze test"
+    ],
+    [
+     "External rotation test",
+     "Pain at the ankle syndesmosis when the foot is turned outward with the knee bent.",
+     "spec",
+     "external rotation test"
+    ],
+    [
+     "Thompson test",
+     "Squeezing the calf fails to point the foot down.",
+     "epo spec"
+    ],
+    [
+     "Mulder click",
+     "A palpable click between the metatarsal heads when the forefoot is squeezed.",
+     "epo spec"
+    ],
+    [
+     "Windlass test",
+     "Heel or arch pain on passively bending the big toe upward.",
+     "spec",
+     "windlass test"
+    ],
+    [
+     "Silfverskiöld test",
+     "Ankle dorsiflexion improves when the knee is bent, pointing to a tight gastrocnemius.",
+     "epo spec",
+     "Silfverskiold test"
+    ],
+    [
+     "Too-many-toes sign",
+     "More outer toes visible from behind on the affected foot.",
+     "spec",
+     "too-many-toes sign"
+    ],
+    [
+     "Single-heel rise test",
+     "Inability to rise onto the toes of one foot, or the heel not swinging inward as it rises.",
+     "spec",
+     "single-heel rise test"
+    ],
+    [
+     "Pes planus",
+     "Flat foot, with a lowered or absent arch.",
+     "spec",
+     "pes planus"
+    ],
+    [
+     "Pes cavus",
+     "High-arched foot.",
+     "spec",
+     "pes cavus"
+    ],
+    [
+     "Hallux valgus",
+     "Big toe angled toward the second toe, with a bump at its base.",
+     "spec",
+     "hallux valgus"
+    ],
+    [
+     "Hammer toe",
+     "A lesser toe bent down at its middle joint.",
+     "spec",
+     "hammer toe"
+    ],
+    [
+     "Claw toe",
+     "A toe extended at its base and bent at both of its smaller joints.",
+     "spec",
+     "claw toe"
+    ]
+   ]
+  },
+  {
+   "id": "sports",
+   "group": "Orthopedics & sports",
+   "name": "Sports medicine",
+   "spec": true,
+   "terms": [
+    [
+     "Beighton score",
+     "A 0 to 9 hypermobility score from bending the little fingers and thumbs, hyperextending elbows and knees, and palms flat to the floor.",
+     "epo spec"
+    ],
+    [
+     "Post-traumatic amnesia",
+     "A gap in memory for events after an injury.",
+     "spec",
+     "post-traumatic amnesia"
+    ],
+    [
+     "Retrograde amnesia",
+     "Lost memory for events just before an injury.",
+     "spec",
+     "retrograde amnesia"
+    ],
+    [
+     "Maddocks questions",
+     "Sideline orientation questions about the current game, such as the venue and the score.",
+     "epo spec"
+    ],
+    [
+     "Balance Error Scoring System",
+     "Counts balance errors over 20 seconds in three stances on firm and foam surfaces.",
+     "spec"
+    ],
+    [
+     "Vestibular ocular motor screening",
+     "Scores symptoms provoked by pursuits, saccades, convergence and head-eye movements after concussion.",
+     "spec",
+     "vestibular ocular motor screening"
+    ],
+    [
+     "Dynamic knee valgus",
+     "The knee collapses inward when squatting, landing or cutting.",
+     "spec",
+     "dynamic knee valgus"
+    ],
+    [
+     "Y-balance test",
+     "Maximum reach in three directions while balancing on one leg.",
+     "spec"
+    ],
+    [
+     "Limb symmetry index",
+     "The injured limb's performance as a percentage of the uninjured side.",
+     "spec",
+     "limb symmetry index"
+    ],
+    [
+     "Single-leg hop test",
+     "Hop distance on each leg, compared as a limb symmetry index.",
+     "spec",
+     "single-leg hop test"
+    ],
+    [
+     "Turf toe",
+     "Sprain of the big-toe base joint from forced upward bending.",
+     "spec",
+     "turf toe"
+    ],
+    [
+     "Jersey finger",
+     "Avulsion of the deep flexor tendon so the fingertip can't bend, classically the ring finger.",
+     "spec",
+     "jersey finger"
+    ],
+    [
+     "Mallet finger",
+     "A drooping fingertip that can't actively straighten at the last joint.",
+     "spec",
+     "mallet finger"
+    ],
+    [
+     "Gamekeeper's thumb",
+     "Chronic laxity of the ligament on the inner side of the thumb's base joint.",
+     "spec",
+     "gamekeeper's thumb"
+    ],
+    [
+     "Skier's thumb",
+     "Acute tear of the ligament on the inner side of the thumb's base joint.",
+     "spec",
+     "skier's thumb"
+    ],
+    [
+     "Boxer's fracture",
+     "Fracture of the neck of the fifth metacarpal.",
+     "spec",
+     "boxer's fracture"
+    ],
+    [
+     "Stinger",
+     "Brief burning pain and weakness down one arm after a hit to the neck or shoulder.",
+     "spec",
+     "stinger"
+    ],
+    [
+     "Hip pointer",
+     "Bruising of the iliac crest.",
+     "spec",
+     "hip pointer"
+    ],
+    [
+     "Little League elbow",
+     "Inner elbow pain from traction on the growth center of the medial epicondyle in young throwers.",
+     "spec"
+    ],
+    [
+     "Little League shoulder",
+     "Stress injury of the upper humeral growth plate in young throwers.",
+     "spec"
+    ],
+    [
+     "Jumper's knee",
+     "Patellar tendinopathy at the lower pole of the kneecap.",
+     "spec",
+     "jumper's knee"
+    ],
+    [
+     "Runner's knee",
+     "Pain around the kneecap from patellofemoral overload.",
+     "spec",
+     "runner's knee"
+    ],
+    [
+     "Shin splints",
+     "Diffuse tenderness along the inner tibia from repetitive loading.",
+     "spec",
+     "shin splints"
+    ],
+    [
+     "Athletic pubalgia",
+     "Chronic groin pain where the lower abdominal wall meets the adductors.",
+     "spec",
+     "athletic pubalgia"
+    ],
+    [
+     "Exertional compartment syndrome",
+     "Reproducible leg pain and tightness during exercise that eases with rest.",
+     "spec",
+     "exertional compartment syndrome"
+    ]
+   ]
+  },
+  {
+   "id": "eye-outer",
+   "group": "Eye findings",
+   "name": "Eye: lids, surface and pupils",
+   "spec": true,
+   "hint": "eye",
+   "terms": [
+    [
+     "Leukocoria",
+     "A white pupil in place of the red reflex, as in cataract or retinoblastoma."
+    ],
+    [
+     "Dendritic ulcer",
+     "A branching ulcer of the cornea that takes up fluorescein stain, typical of herpes simplex."
+    ],
+    [
+     "Episcleritis",
+     "Patchy, mildly tender redness on the white of the eye that blanches with drops and spares vision."
+    ]
+   ]
+  },
+  {
+   "id": "eye-fundus",
+   "group": "Eye findings",
+   "name": "Eye: the fundus",
+   "spec": true,
+   "hint": "fundus",
+   "terms": [
+    [
+     "Cotton wool spots",
+     "Fluffy white patches in the retina from ischemia of the nerve fiber layer, as in hypertension or diabetes."
+    ],
+    [
+     "Flame hemorrhages",
+     "Streaky bleeds in the superficial retina, fanning along the nerve fibers, as in hypertension."
+    ],
+    [
+     "Dot-and-blot hemorrhages",
+     "Small round bleeds in the deeper retina, typical of diabetic retinopathy."
+    ],
+    [
+     "Hard exudates",
+     "Yellow, waxy, sharp-edged deposits of lipid in the retina."
+    ],
+    [
+     "Drusen",
+     "Small yellow deposits beneath the retina, a sign of age-related macular degeneration."
+    ],
+    [
+     "AV nicking",
+     "A retinal vein pinched where a thickened artery crosses it, a sign of long-standing hypertension."
+    ],
+    [
+     "Copper wiring",
+     "A burnished, coppery gleam along sclerosed retinal arteries.",
+     "old"
+    ],
+    [
+     "Cherry-red spot",
+     "A red fovea standing out against a pale, swollen retina, as in central retinal artery occlusion."
+    ],
+    [
+     "Roth spots",
+     "Retinal hemorrhages with pale centers, as in infective endocarditis.",
+     "epo"
+    ],
+    [
+     "Hollenhorst plaque",
+     "A bright, glinting cholesterol embolus lodged at a branch of a retinal artery.",
+     "epo"
+    ],
+    [
+     "Optic disc cupping",
+     "A widened, deepened central cup of the optic disc, a sign of glaucoma."
+    ],
+    [
+     "Neovascularization",
+     "Fine, fragile new vessels growing on the retina or disc, a sign of proliferative retinopathy."
+    ]
+   ]
+  },
+  {
+   "id": "rad-chest",
+   "group": "Radiology findings",
+   "name": "Radiology: the chest",
+   "spec": true,
+   "hint": "radiology",
+   "terms": [
+    [
+     "Air bronchogram",
+     "Branching lucent airways made visible against surrounding airspace opacity, as in pneumonia."
+    ],
+    [
+     "Silhouette sign",
+     "Loss of a normal border, such as the heart or the diaphragm, where an opacity of the same density touches it."
+    ],
+    [
+     "Kerley B lines",
+     "Short horizontal lines at the lung edges from thickened interlobular septa, as in interstitial edema.",
+     "epo"
+    ],
+    [
+     "Ground-glass opacity",
+     "A hazy increase in lung density through which vessels and airways can still be seen."
+    ],
+    [
+     "Tree-in-bud",
+     "Small nodules with branching lines, like a budding twig, from infection or inflammation of the small airways."
+    ],
+    [
+     "Honeycombing",
+     "Clustered cysts with thick walls at the lung bases and edges, a sign of end-stage fibrosis."
+    ],
+    [
+     "Deep sulcus sign",
+     "An abnormally deep, dark costophrenic angle on a supine film, a sign of pneumothorax."
+    ],
+    [
+     "Meniscus sign",
+     "The curved upper edge of fluid rising along the chest wall, the outline of a pleural effusion."
+    ],
+    [
+     "Cephalization",
+     "Upper-lobe vessels larger than lower-lobe vessels, a sign of raised pulmonary venous pressure."
+    ],
+    [
+     "Bat-wing opacity",
+     "Airspace shadowing spreading out from both hila, typical of pulmonary edema."
+    ],
+    [
+     "Hampton hump",
+     "A wedge-shaped opacity against the pleura from a pulmonary infarct.",
+     "epo"
+    ],
+    [
+     "Westermark sign",
+     "A region of lung made dark by lost blood flow beyond a pulmonary embolus.",
+     "epo"
+    ],
+    [
+     "Cavitation",
+     "A gas-filled space forming within a mass or consolidation, with a wall around it."
+    ]
+   ]
+  },
+  {
+   "id": "rad-abdomen-bone",
+   "group": "Radiology findings",
+   "name": "Radiology: abdomen and bone",
+   "spec": true,
+   "hint": "radiology",
+   "terms": [
+    [
+     "Pneumoperitoneum",
+     "Free air in the abdomen, seen under the diaphragm on an upright film, usually from a perforated viscus."
+    ],
+    [
+     "Rigler sign",
+     "Both sides of the bowel wall outlined, because gas lies outside the bowel as well as inside it.",
+     "epo"
+    ],
+    [
+     "Air-fluid levels",
+     "Flat lines between gas and fluid in loops of bowel on an upright film, as in obstruction."
+    ],
+    [
+     "Coffee bean sign",
+     "A huge gas-filled loop folded on itself like a coffee bean, a sign of sigmoid volvulus."
+    ],
+    [
+     "Thumbprinting",
+     "Thickened, rounded folds indenting the column of bowel gas, as in ischemic or infectious colitis."
+    ],
+    [
+     "Target sign",
+     "Rings of bowel within bowel on ultrasound or CT, a sign of intussusception."
+    ],
+    [
+     "Periosteal reaction",
+     "New bone laid down under the periosteum, in layers, spicules or a lifted edge, in answer to infection, tumor or injury."
+    ],
+    [
+     "Codman triangle",
+     "A triangle of new bone where a growing tumor lifts the periosteum away from the cortex.",
+     "epo"
+    ],
+    [
+     "Lytic lesion",
+     "An area where bone has been destroyed, seen as a dark hole."
+    ],
+    [
+     "Sclerotic lesion",
+     "An area of abnormally dense, white bone."
+    ],
+    [
+     "Pencil-in-cup deformity",
+     "A tapered bone end sitting in a widened, cupped joint surface, typical of psoriatic arthritis."
+    ]
+   ]
+  },
+  {
+   "id": "ekg-waves",
+   "group": "EKG findings",
+   "name": "EKG: waves, segments and intervals",
+   "spec": true,
+   "hint": "ECG",
+   "terms": [
+    [
+     "ST elevation",
+     "The ST segment raised above the baseline, as in acute myocardial injury or pericarditis."
+    ],
+    [
+     "ST depression",
+     "The ST segment pushed below the baseline, as in ischemia or digoxin effect."
+    ],
+    [
+     "T-wave inversion",
+     "A T wave pointing the opposite way from usual, as in ischemia, strain or after an infarct."
+    ],
+    [
+     "Peaked T waves",
+     "Tall, narrow, tented T waves, an early sign of hyperkalemia."
+    ],
+    [
+     "U wave",
+     "A small wave after the T wave, prominent in hypokalemia."
+    ],
+    [
+     "Delta wave",
+     "A slurred upstroke at the start of the QRS complex, from pre-excitation as in Wolff-Parkinson-White syndrome."
+    ],
+    [
+     "Osborn wave",
+     "A positive hump at the J point, seen in hypothermia.",
+     "epo"
+    ],
+    [
+     "Epsilon wave",
+     "A small notch just after the QRS complex in the right chest leads, a sign of arrhythmogenic right ventricular cardiomyopathy."
+    ],
+    [
+     "Prolonged QT",
+     "A longer than normal interval from the start of the QRS to the end of the T wave, corrected for heart rate, raising the risk of torsades."
+    ],
+    [
+     "Low voltage",
+     "Small QRS complexes in every lead, as with effusion, obesity or infiltration of the heart."
+    ],
+    [
+     "Electrical alternans",
+     "QRS complexes alternating in size from beat to beat, a sign of a large pericardial effusion."
+    ],
+    [
+     "Pathological Q waves",
+     "Deep, wide Q waves marking an old myocardial infarction."
+    ],
+    [
+     "S1Q3T3",
+     "A deep S wave in lead I with a Q wave and an inverted T wave in lead III, a sign of acute right heart strain.",
+     "epo"
+    ],
+    [
+     "Brugada pattern",
+     "Coved ST elevation in the right chest leads falling into an inverted T wave.",
+     "epo"
+    ]
+   ]
+  },
+  {
+   "id": "ekg-rhythms",
+   "group": "EKG findings",
+   "name": "EKG: rhythms and blocks",
+   "spec": true,
+   "hint": "ECG",
+   "terms": [
+    [
+     "First-degree AV block",
+     "A PR interval longer than 200 milliseconds, with every P wave conducted."
+    ],
+    [
+     "Wenckebach",
+     "The PR interval lengthening beat by beat until a P wave is not conducted: Mobitz type I block.",
+     "epo"
+    ],
+    [
+     "Complete heart block",
+     "P waves and QRS complexes beating independently, with no conduction between atria and ventricles."
+    ],
+    [
+     "Right bundle branch block",
+     "A wide QRS with an rSR prime pattern in V1 and a broad S wave in the lateral leads."
+    ],
+    [
+     "Left bundle branch block",
+     "A wide QRS with a broad, notched R wave in the lateral leads and a deep S wave in V1."
+    ],
+    [
+     "Sawtooth flutter waves",
+     "Regular sawtooth atrial waves at about 300 a minute, best seen in the inferior leads."
+    ],
+    [
+     "Fibrillatory waves",
+     "A chaotic, wavering baseline with no P waves, under an irregularly irregular rhythm."
+    ],
+    [
+     "Torsades de pointes",
+     "Polymorphic ventricular tachycardia whose complexes twist around the baseline.",
+     "fr"
+    ],
+    [
+     "Ventricular bigeminy",
+     "Each normal beat followed by a premature ventricular beat."
+    ],
+    [
+     "Sinus arrhythmia",
+     "The normal speeding and slowing of the sinus rate with breathing."
+    ],
+    [
+     "Junctional escape rhythm",
+     "A slow, narrow-complex rhythm without normal P waves, taking over when the sinus node fails."
+    ]
+   ]
+  },
+  {
+   "id": "informatics",
+   "group": "By special request",
+   "name": "Informatics",
+   "spec": true,
+   "request": true,
+   "hint": "health informatics",
+   "terms": [
+    [
+     "Interoperability",
+     "The ability of different systems to exchange information and make use of it."
+    ],
+    [
+     "FHIR",
+     "A standard for exchanging health records as small resources over the web."
+    ],
+    [
+     "Clinical decision support",
+     "Tools that bring knowledge to the point of care, such as alerts, order sets and reminders."
+    ],
+    [
+     "Alert fatigue",
+     "Clinicians passing over warnings because there are too many of them."
+    ],
+    [
+     "Structured data",
+     "Information recorded in defined fields and codes, so a computer can count and compare it."
+    ],
+    [
+     "SNOMED CT",
+     "A large clinical terminology whose concepts are linked to one another by meaning."
+    ],
+    [
+     "LOINC",
+     "The standard codes for laboratory tests and clinical observations."
+    ],
+    [
+     "ICD-10",
+     "The international classification used to code diagnoses."
+    ],
+    [
+     "Copy-forward",
+     "Carrying text from an earlier note into a new one, a risk to accuracy."
+    ],
+    [
+     "Data provenance",
+     "The record of where a piece of data came from and how it changed."
+    ],
+    [
+     "Patient matching",
+     "Linking the records that belong to the same person across systems."
+    ]
+   ]
+  },
+  {
+   "id": "ai",
+   "group": "By special request",
+   "name": "Artificial intelligence",
+   "spec": true,
+   "request": true,
+   "hint": "artificial intelligence",
+   "terms": [
+    [
+     "AI hallucination",
+     "A fluent, confident statement from an AI model that is not true."
+    ],
+    [
+     "Large language model",
+     "A neural network trained on vast amounts of text to predict and produce language."
+    ],
+    [
+     "Prompt",
+     "The instructions and context given to an AI model."
+    ],
+    [
+     "Fine-tuning",
+     "Further training of a model on a smaller, particular set of examples."
+    ],
+    [
+     "Training data",
+     "The examples a model learned from."
+    ],
+    [
+     "Overfitting",
+     "A model learning its training examples so closely that it fails on new ones."
+    ],
+    [
+     "Algorithmic bias",
+     "Systematic error that treats some groups unfairly, often learned from skewed data."
+    ],
+    [
+     "Calibration",
+     "How closely a model's predicted risks match what actually happens."
+    ],
+    [
+     "Human in the loop",
+     "A design in which a person reviews or approves a model's output before it acts."
+    ],
+    [
+     "Retrieval-augmented generation",
+     "An AI answering from documents it looks up at the moment of the question."
+    ],
+    [
+     "Context window",
+     "How much text a model can take into account at once."
+    ],
+    [
+     "Model drift",
+     "A model's performance changing as the world, or the data it sees, changes."
+    ],
+    [
+     "Explainability",
+     "How well a model's output can be understood and traced to its reasons."
+    ]
+   ]
+  }
+ ]
+}

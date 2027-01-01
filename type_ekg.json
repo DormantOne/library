@@ -1,0 +1,137 @@
+{
+ "_howToEdit": [
+  "Open this set as typewriter.html?ekg: the typewriter reads type_ekg.json beside it, and keeps this set's record apart from every other set's. A new set works the same way: copy this file as type_NAME.json and open typewriter.html?NAME.",
+  "builtIn false means the typewriter uses only the words in this file; leave it out, or set it to true, to add these words to the built-in lexicon. Include all, in the decks, brings in every other word too.",
+  "vocabulary is a list of topics. Each has an id, a group (the heading it is listed under), a name, and its terms, each written as [term, definition] or [term, definition, flags]. A fourth item, when given, is the exact form to type.",
+  "The flags: epo keeps an eponym's capital letter; old marks an older term; fr a French one; lit a literary one. spec true keeps a topic out of the everyday deck.",
+  "hint is added when a word is looked up in pictures or videos (\"ECG\", \"fundus\"), so the search finds the right thing. request true keeps a topic out of the decks until it is asked for, under By special request.",
+  "Words in a definition that would give the answer away are hidden on the card automatically."
+ ],
+ "title": "EKG findings",
+ "builtIn": false,
+ "vocabulary": [
+  {
+   "id": "ekg-waves",
+   "group": "EKG findings",
+   "name": "EKG: waves, segments and intervals",
+   "spec": true,
+   "hint": "ECG",
+   "terms": [
+    [
+     "ST elevation",
+     "The ST segment raised above the baseline, as in acute myocardial injury or pericarditis."
+    ],
+    [
+     "ST depression",
+     "The ST segment pushed below the baseline, as in ischemia or digoxin effect."
+    ],
+    [
+     "T-wave inversion",
+     "A T wave pointing the opposite way from usual, as in ischemia, strain or after an infarct."
+    ],
+    [
+     "Peaked T waves",
+     "Tall, narrow, tented T waves, an early sign of hyperkalemia."
+    ],
+    [
+     "U wave",
+     "A small wave after the T wave, prominent in hypokalemia."
+    ],
+    [
+     "Delta wave",
+     "A slurred upstroke at the start of the QRS complex, from pre-excitation as in Wolff-Parkinson-White syndrome."
+    ],
+    [
+     "Osborn wave",
+     "A positive hump at the J point, seen in hypothermia.",
+     "epo"
+    ],
+    [
+     "Epsilon wave",
+     "A small notch just after the QRS complex in the right chest leads, a sign of arrhythmogenic right ventricular cardiomyopathy."
+    ],
+    [
+     "Prolonged QT",
+     "A longer than normal interval from the start of the QRS to the end of the T wave, corrected for heart rate, raising the risk of torsades."
+    ],
+    [
+     "Low voltage",
+     "Small QRS complexes in every lead, as with effusion, obesity or infiltration of the heart."
+    ],
+    [
+     "Electrical alternans",
+     "QRS complexes alternating in size from beat to beat, a sign of a large pericardial effusion."
+    ],
+    [
+     "Pathological Q waves",
+     "Deep, wide Q waves marking an old myocardial infarction."
+    ],
+    [
+     "S1Q3T3",
+     "A deep S wave in lead I with a Q wave and an inverted T wave in lead III, a sign of acute right heart strain.",
+     "epo"
+    ],
+    [
+     "Brugada pattern",
+     "Coved ST elevation in the right chest leads falling into an inverted T wave.",
+     "epo"
+    ]
+   ]
+  },
+  {
+   "id": "ekg-rhythms",
+   "group": "EKG findings",
+   "name": "EKG: rhythms and blocks",
+   "spec": true,
+   "hint": "ECG",
+   "terms": [
+    [
+     "First-degree AV block",
+     "A PR interval longer than 200 milliseconds, with every P wave conducted."
+    ],
+    [
+     "Wenckebach",
+     "The PR interval lengthening beat by beat until a P wave is not conducted: Mobitz type I block.",
+     "epo"
+    ],
+    [
+     "Complete heart block",
+     "P waves and QRS complexes beating independently, with no conduction between atria and ventricles."
+    ],
+    [
+     "Right bundle branch block",
+     "A wide QRS with an rSR prime pattern in V1 and a broad S wave in the lateral leads."
+    ],
+    [
+     "Left bundle branch block",
+     "A wide QRS with a broad, notched R wave in the lateral leads and a deep S wave in V1."
+    ],
+    [
+     "Sawtooth flutter waves",
+     "Regular sawtooth atrial waves at about 300 a minute, best seen in the inferior leads."
+    ],
+    [
+     "Fibrillatory waves",
+     "A chaotic, wavering baseline with no P waves, under an irregularly irregular rhythm."
+    ],
+    [
+     "Torsades de pointes",
+     "Polymorphic ventricular tachycardia whose complexes twist around the baseline.",
+     "fr"
+    ],
+    [
+     "Ventricular bigeminy",
+     "Each normal beat followed by a premature ventricular beat."
+    ],
+    [
+     "Sinus arrhythmia",
+     "The normal speeding and slowing of the sinus rate with breathing."
+    ],
+    [
+     "Junctional escape rhythm",
+     "A slow, narrow-complex rhythm without normal P waves, taking over when the sinus node fails."
+    ]
+   ]
+  }
+ ]
+}
