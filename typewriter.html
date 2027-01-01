@@ -2620,7 +2620,6 @@ const CTRL = [
   { id: 'ms', label: () => 'Type a manuscript' },
   { id: 'near', label: () => 'Nearer' },
   { id: 'far', label: () => 'Farther' },
-  { id: 'bars', label: () => CAM.vname === 'bars' ? 'Back to page' : 'Mechanism' },
   { id: 'almanac', label: () => 'The almanac' },
   { id: 'drawer', label: () => 'The drawer' },
   { id: 'record', label: () => 'Your record' },
@@ -2651,7 +2650,6 @@ function onControl(id) {
   else if (id === 'glow') { setSetting('glow', !s.glow); setGlow(expected()); }
   else if (id === 'blank') { setSetting('blank', !s.blank); setBlankKeys(s.blank); caption(s.blank ? 'Blank keys, as in the old typing schools. Now you have to know them.' : 'The letters are back on the keys.'); }
   else if (id === 'hold') { setSetting('mode', s.mode === 'hold' ? 'real' : 'hold'); caption(s.mode === 'hold' ? 'Now a wrong key stops short of the paper; press the right one to go on.' : 'Now mistakes print, as on a real machine. Backspace and strike over them, or carry on.'); }
-  else if (id === 'bars') goView(CAM.vname === 'bars' ? 'page' : 'bars');
   else if (id === 'near' || id === 'far') {
     const i = VIEW_ORDER.indexOf(CAM.vname);
     goView(i < 0 ? 'page' : VIEW_ORDER[clamp(i + (id === 'near' ? 1 : -1),0,VIEW_ORDER.length-1)]);
@@ -3638,7 +3636,7 @@ function openAlmanac() {
     : `<p>Sets of words of their own open the same way, each from its own file and with its own record: <i>typewriter.html?eye</i> reads type_eye.json, and <i>?radiology</i>, <i>?ekg</i> and <i>?general</i>, everything in one file, read theirs.</p>`;
   const m = modalBox('ledger almanacbox', `<h3>The almanac${VOCAB.title ? ': ' + esc(VOCAB.title) : ''}</h3>
     <section><h4>The idea</h4><p>Describing is the heart of it. If you can describe exactly what is in front of you, a gait, a rash, a shadow on a film, a wave on a tracing, you can look everything else up. Each card gives a description; you type the word that fits, and while you learn the words your fingers learn the keys.</p></section>
-    <section><h4>How it works</h4><p>Type the word that fits the card and press Return. The hands above the card show which finger to use; Tab shows the answer; Esc opens the decks. You can type with the mouse too: click the keys, the space bar and the return lever on the machine itself, and the knob at the right of the carriage to feed the paper.</p>
+    <section><h4>How it works</h4><p>Type the word that fits the card and press Return. The hands above the card show which finger to use; Tab shows the answer; Esc opens the decks. Scroll up to move closer and down to move farther away. You can type with the mouse too: click the keys, the space bar and the return lever on the machine itself, and the knob at the right of the carriage to feed the paper.</p>
     <p>After each answer, <i>See it</i> opens pictures or videos of the word in a new tab, and \u2606 emphasize brings it round more often. In the decks, \u2606 beside a topic does the same for the whole topic. Choose categories in Descriptions and press Practice selection to save them. Words you miss come back sooner and words you know come back less often; short drills work on your slowest letters.</p></section>
     <section><h4>The words</h4><p class="quiet">${visible.length} words in ${topics} topics. Search them, see them, and star the ones to practise more.</p>
       <input type="search" class="wsearch" placeholder="Search the words and their meanings" aria-label="Search the words">
@@ -3692,7 +3690,6 @@ const VIEWS = {
   page: { eye: [0, 1.045, 0.34], at: [0, 0.935, -0.07], fov: 0.50, label: 'close to the page' },
   sheet: { eye: [0, 1.0455, 0.125], at: [0, 0.930, -0.050], fov: 0.42, label: 'the page, close' },   // where a manuscript is written: the fresh lines just above the platen
   closer: {eye:[0,1.03,0.22],at:[0,0.932,-0.06],fov:0.46,label:'closer'},
-  bars: { eye: [0.066, 1.19, 0.19], at: [-0.018, 0.886, -0.013], fov: 0.60, label: 'the typebars' },
   desk: { eye: [-0.50, 1.01, 0.50], at: [0.02, 0.86, -0.06], fov: 0.64, label: 'the whole desk' },
 };
 const VIEW_ORDER = ['desk','typist','page','closer','sheet'];
@@ -3778,6 +3775,26 @@ function clickMachine(cx, cy) {
   if (k.id === 'tab') { keyTap(k, 0.1); AUDIO.lock(); }
 }
 function setupInput(cv) {
+  // One notch per distance, with accumulation for fine trackpad gestures.
+  let wheelSum=0,lastWheel=-Infinity,lastStep=-Infinity,lastDir=0;
+  addEventListener('wheel', e=>{
+    if(UI.intro || UI.modal || TWX.paused || e.defaultPrevented || e.ctrlKey || e.metaKey ||
+       e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX)>Math.abs(e.deltaY) ||
+       e.target.closest?.('.overlay,input,textarea,select,[contenteditable]')) return;
+    e.preventDefault();
+    const now=performance.now(), dir=Math.sign(e.deltaY);
+    if(now-lastWheel>180 || dir!==lastDir)wheelSum=0;
+    lastWheel=now;
+    if(dir===lastDir && now-lastStep<125 && e.deltaMode===0 && Math.abs(e.deltaY)<60)return;
+    lastDir=dir;
+    wheelSum+=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+    if(Math.abs(wheelSum)<36)return;
+    wheelSum=0;lastStep=now;
+    const next=VIEW_ORDER.indexOf(CAM.vname)-dir;
+    if(next<0 || next>=VIEW_ORDER.length)return;
+    onControl(dir<0?'near':'far');
+    CAM.dur=reducedMotion ? .08 : .42;
+  },{passive:false});
   addEventListener('keydown', onKeyDown, true);
   addEventListener('keyup', onKeyUp, true);
   addEventListener('blur', releaseAll);
