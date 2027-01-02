@@ -1,0 +1,761 @@
+{
+  "title": "Andrew I. Port's Library",
+  "shelfTitle": "Andrew I. Port's Library",
+  "booksTitle": "Books, essays, articles & conversations",
+  "description": "A link-rich reading library for historian Andrew I. Port. Each item separates verified verbatim excerpts from publisher copy, abstracts, interview descriptions, original reading notes, and works for which no lawful free excerpt was located. Free full text, free excerpts, previews, audio/video, library routes, and purchase options are identified separately.",
+  "author": "Andrew I. Port",
+  "books": [
+    {
+      "title": "Germany",
+      "author": "Andrew I. Port",
+      "kind": "book",
+      "year": "2025",
+      "about": "A concise postwar history of Germany that follows East and West in tandem, examining division, reunification, political culture, xenophobia, and the rise of extremist parties.",
+      "source": "https://www.politybooks.com/bookdetail?book_slug=germany--9781509546664",
+      "access": "No free full text or verified body-text excerpt located. The publisher page provides a description and table of contents. The New Books Network interview is a free way to hear Port discuss the book.",
+      "read": [
+        {
+          "label": "Polity Books — description and table of contents",
+          "url": "https://www.politybooks.com/bookdetail?book_slug=germany--9781509546664",
+          "note": "Free publisher page; not the complete book."
+        },
+        {
+          "label": "New Books Network — author interview",
+          "url": "https://newbooksnetwork.com/germany",
+          "note": "Free audio conversation, March 22, 2026."
+        }
+      ],
+      "purchase": [
+        {
+          "label": "Polity Books",
+          "url": "https://www.politybooks.com/bookdetail?book_slug=germany--9781509546664"
+        },
+        {
+          "label": "Wiley / Polity — ebook, paperback, and hardback",
+          "url": "https://www.wiley.com/en-us/germany-p-9781509546688"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Publisher description — not a passage from the book",
+          "text": "VERBATIM EXCERPT (22 words; Publisher description — this is third-person promotional copy, not a passage from Port's book.)\nTracing the histories of the Eastern and Western halves of postwar Germany in tandem, he highlights their obvious differences and unexpected commonalities.\n\nREADING NOTE\nThis is a concise postwar history that deliberately reads East and West together rather than treating the GDR as a sidebar to the Federal Republic. The useful promise is comparative: common pressures, divergent institutions, and the long aftermath of reunification. The linked contents page shows the book's chronological structure, from defeat in 1945 to the present-day 'German Question'."
+        }
+      ],
+      "leather": "#243b53",
+      "excerptStatus": "Publisher description — this is third-person promotional copy, not a passage from Port's book.",
+      "verbatimExcerpt": "Tracing the histories of the Eastern and Western halves of postwar Germany in tandem, he highlights their obvious differences and unexpected commonalities.",
+      "excerptType": "Publisher description — this is third-person promotional copy, not a passage from Port's book.",
+      "readingNote": "This is a concise postwar history that deliberately reads East and West together rather than treating the GDR as a sidebar to the Federal Republic. The useful promise is comparative: common pressures, divergent institutions, and the long aftermath of reunification. The linked contents page shows the book's chronological structure, from defeat in 1945 to the present-day 'German Question'.",
+      "excerptWordCount": 22
+    },
+    {
+      "title": "Never Again: Germans and Genocide after the Holocaust",
+      "author": "Andrew I. Port",
+      "kind": "book",
+      "year": "2023",
+      "about": "A study of how Nazi genocide and Holocaust memory shaped East and West German responses to mass violence in Cambodia, Bosnia, and Rwanda, and the tension between “never again Auschwitz” and “never again war.”",
+      "source": "https://www.hup.harvard.edu/books/9780674275225",
+      "access": "No free complete copy located. A free book excerpt, a Google Books limited preview, a free interview, and a public author interview are available. The complete book can be purchased or borrowed through a library.",
+      "read": [
+        {
+          "label": "Asia’s Auschwitz — free excerpt from the book",
+          "url": "https://publicseminar.org/essays/asias-auschwitz/",
+          "note": "A substantial excerpt from Never Again; the brief sample above is taken from Port’s narration in this piece."
+        },
+        {
+          "label": "Google Books limited preview",
+          "url": "https://books.google.com/books/about/Never_Again.html?id=5DemEAAAQBAJ",
+          "note": "Preview only; availability varies."
+        },
+        {
+          "label": "Journal of the History of Ideas — interview with Port",
+          "url": "https://jhiblog.org/2023/05/02/never-again-auschwitz-or-never-again-war-an-interview-with-andrew-i-port/",
+          "note": "Free full interview; discusses the book’s central dilemma."
+        },
+        {
+          "label": "New Books Network — author interview",
+          "url": "https://newbooksnetwork.com/never-again",
+          "note": "Free audio conversation, January 11, 2026."
+        }
+      ],
+      "purchase": [
+        {
+          "label": "Harvard University Press",
+          "url": "https://www.hup.harvard.edu/books/9780674275225"
+        },
+        {
+          "label": "VitalSource ebook",
+          "url": "https://www.vitalsource.com/products/never-again-andrew-i-port-v9780674293373"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Brief excerpt from Port’s free book-excerpt essay",
+          "text": "VERBATIM EXCERPT\nNo separate verbatim sample in this entry. A free excerpt from the book is provided in entry 7, “Asia’s Auschwitz.”\n\nREADING NOTE\nThe central question is what Germans meant by “never again”: a duty to prevent another genocide, or a warning against renewed German militarism and war. Port follows reactions to Cambodia, Bosnia, and Rwanda to show how Holocaust memory changed from a relatively distant reference point into a major influence on foreign policy. The full book is not freely available in the sources located, but the linked excerpt and interviews give a meaningful introduction."
+        }
+      ],
+      "leather": "#5a3b2e",
+      "excerptStatus": "No separate verbatim sample in this entry. A free excerpt from the book is provided in entry 7, “Asia’s Auschwitz.”",
+      "verbatimExcerpt": "",
+      "excerptType": "No separate verbatim sample in this entry. A free excerpt from the book is provided in entry 7, “Asia’s Auschwitz.”",
+      "readingNote": "The central question is what Germans meant by “never again”: a duty to prevent another genocide, or a warning against renewed German militarism and war. Port follows reactions to Cambodia, Bosnia, and Rwanda to show how Holocaust memory changed from a relatively distant reference point into a major influence on foreign policy. The full book is not freely available in the sources located, but the linked excerpt and interviews give a meaningful introduction.",
+      "excerptWordCount": 0
+    },
+    {
+      "title": "Conflict and Stability in the German Democratic Republic",
+      "author": "Andrew I. Port",
+      "kind": "book",
+      "year": "2007",
+      "about": "A local history of Saalfeld that examines opposition, discontent, negotiation, and everyday social relations to explain the durability of the East German state.",
+      "source": "https://www.cambridge.org/9780521866514",
+      "access": "Cambridge provides a free official front-matter PDF, including the book description. No unrestricted publisher-hosted full text was confirmed. Check a public or university library for the complete book.",
+      "read": [
+        {
+          "label": "Cambridge University Press — free front matter PDF",
+          "url": "https://assets.cambridge.org/97805218/66514/frontmatter/9780521866514_frontmatter.pdf",
+          "note": "Official front matter and description; not the complete book."
+        },
+        {
+          "label": "Google Books record and preview information",
+          "url": "https://books.google.com/books/about/Conflict_and_Stability_in_the_German_Dem.html?id=FU2KvtGbmMkC",
+          "note": "Preview availability varies."
+        },
+        {
+          "label": "Andrew I. Port — CV and bibliography",
+          "url": "https://wayne.academia.edu/AndrewPort/CurriculumVitae",
+          "note": "Bibliographic confirmation."
+        }
+      ],
+      "purchase": [
+        {
+          "label": "Cambridge University Press",
+          "url": "https://www.cambridge.org/9780521866514"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Publisher front-matter description — not body text",
+          "text": "VERBATIM EXCERPT (22 words; Publisher front-matter description — useful synopsis, not a passage from the book's main text.)\nWhy did the German Democratic Republic last for so long—longer, in fact, than the Weimar Republic and the Third Reich combined?\n\nREADING NOTE\nPort uses a local study of Saalfeld to explain the durability of East Germany. The method is concrete: follow conflicts in workplaces and communities, examine residents' testimony and archival records, and ask how officials mixed coercion with compromise. The argument complicates a simple picture of a regime sustained by repression alone."
+        }
+      ],
+      "leather": "#384f3a",
+      "excerptStatus": "Publisher front-matter description — useful synopsis, not a passage from the book's main text.",
+      "verbatimExcerpt": "Why did the German Democratic Republic last for so long—longer, in fact, than the Weimar Republic and the Third Reich combined?",
+      "excerptType": "Publisher front-matter description — useful synopsis, not a passage from the book's main text.",
+      "readingNote": "Port uses a local study of Saalfeld to explain the durability of East Germany. The method is concrete: follow conflicts in workplaces and communities, examine residents' testimony and archival records, and ask how officials mixed coercion with compromise. The argument complicates a simple picture of a regime sustained by repression alone.",
+      "excerptWordCount": 22
+    },
+    {
+      "title": "Becoming East German: Socialist Structures and Sensibilities after Hitler",
+      "author": "Mary Fulbrook and Andrew I. Port (co-editors)",
+      "kind": "edited book",
+      "year": "2013",
+      "about": "A co-edited collection on everyday life, memory, identity, and social experience in East Germany after Hitler. Port contributed the introduction and a chapter on working-class behavior in Nazi Germany and the GDR.",
+      "source": "https://www.berghahnbooks.com/title/FulbrookBecoming",
+      "access": "The publisher provides Port’s complete introduction as a free PDF, along with the table of contents. This is not the complete edited collection.",
+      "read": [
+        {
+          "label": "Port’s introduction — The Banalities of East German Historiography (free PDF)",
+          "url": "https://www.berghahnbooks.com/downloads/intros/FulbrookBecoming_intro.pdf",
+          "note": "Free author-written introduction; this is the best substantial free sample of Port’s contribution."
+        },
+        {
+          "label": "Berghahn Books — book page, contents, and purchase options",
+          "url": "https://www.berghahnbooks.com/title/FulbrookBecoming",
+          "note": "Publisher page for the full edited volume."
+        },
+        {
+          "label": "JSTOR — book record and chapter listing",
+          "url": "https://www.jstor.org/stable/j.ctt9qct3r",
+          "note": "Institutional access may be required for the full collection."
+        }
+      ],
+      "purchase": [
+        {
+          "label": "Berghahn Books",
+          "url": "https://www.berghahnbooks.com/title/FulbrookBecoming"
+        },
+        {
+          "label": "Ingram Academic paperback listing",
+          "url": "https://ingramacademic.com/products/becoming-east-german-9781785330278"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from Port’s free introduction",
+          "text": "VERBATIM EXCERPT (21 words; Port's own prose from the free publisher-hosted introduction, “The Banalities of East German Historiography.”)\nThese questions have become the banalities of East German historiography—history as comfort food for those most interested in moralistic posturing.\n\nREADING NOTE\nThis is the strongest free sample of Port's historiographical voice in the collection. He challenges a scholarship that reduces East German history to the state, the Stasi, repression, and resistance, and argues for attention to social life, ordinary agency, and the unexpected consequences of policy. The tone is confident and occasionally combative, but the larger point is methodological: the GDR should be studied as a society, not only as a dictatorship."
+        }
+      ],
+      "leather": "#4a355f",
+      "excerptStatus": "Port's own prose from the free publisher-hosted introduction, “The Banalities of East German Historiography.”",
+      "verbatimExcerpt": "These questions have become the banalities of East German historiography—history as comfort food for those most interested in moralistic posturing.",
+      "excerptType": "Port's own prose from the free publisher-hosted introduction, “The Banalities of East German Historiography.”",
+      "readingNote": "This is the strongest free sample of Port's historiographical voice in the collection. He challenges a scholarship that reduces East German history to the state, the Stasi, repression, and resistance, and argues for attention to social life, ordinary agency, and the unexpected consequences of policy. The tone is confident and occasionally combative, but the larger point is methodological: the GDR should be studied as a society, not only as a dictatorship.",
+      "excerptWordCount": 21
+    },
+    {
+      "title": "Germany, Genocide, and Gaza",
+      "author": "Andrew I. Port",
+      "kind": "essay",
+      "year": "March 6, 2024",
+      "about": "An essay on German memory culture, Holocaust remembrance, antisemitism, and the political debate over Germany’s responses to Israel and Gaza.",
+      "source": "https://publicseminar.org/2024/03/germany-genocide-and-gaza/",
+      "access": "Free full text at Public Seminar.",
+      "read": [
+        {
+          "label": "Public Seminar — full essay",
+          "url": "https://publicseminar.org/2024/03/germany-genocide-and-gaza/",
+          "note": "Free full text, March 6, 2024."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt",
+          "text": "VERBATIM EXCERPT (22 words; Port's own prose from a free full-text essay.)\nWhat should we make of recent claims that we have been too quick to praise the Germans for their “culture of remembrance”?\n\nREADING NOTE\nA direct intervention in the debate over Germany's memory culture and its response to Gaza. Port sets out the criticism of the old success-story narrative, traces the debate's intellectual background, and asks how Holocaust remembrance should be evaluated when Germany confronts conflicts beyond its own past. Read it as a polemical essay in a live political argument, not as a neutral survey."
+        }
+      ],
+      "leather": "#67512c",
+      "excerptStatus": "Port's own prose from a free full-text essay.",
+      "verbatimExcerpt": "What should we make of recent claims that we have been too quick to praise the Germans for their “culture of remembrance”?",
+      "excerptType": "Port's own prose from a free full-text essay.",
+      "readingNote": "A direct intervention in the debate over Germany's memory culture and its response to Gaza. Port sets out the criticism of the old success-story narrative, traces the debate's intellectual background, and asks how Holocaust remembrance should be evaluated when Germany confronts conflicts beyond its own past. Read it as a polemical essay in a live political argument, not as a neutral survey.",
+      "excerptWordCount": 22
+    },
+    {
+      "title": "Embracing Democracy: The Storming of the US Capitol and the Mixed Lessons of Weimar Germany",
+      "author": "Andrew I. Port",
+      "kind": "essay",
+      "year": "January 21, 2021",
+      "about": "A comparison of the January 6 attack on the US Capitol with the 1922 assassination of Walther Rathenau, emphasizing less familiar lessons from Weimar democracy.",
+      "source": "https://publicseminar.org/essays/embracing-democracy-the-storming-of-the-us-capitol-and-the-positive-lessons-of-weimar-germany/",
+      "access": "Free full text at Public Seminar.",
+      "read": [
+        {
+          "label": "Public Seminar — full essay",
+          "url": "https://publicseminar.org/essays/embracing-democracy-the-storming-of-the-us-capitol-and-the-positive-lessons-of-weimar-germany/",
+          "note": "Free full text, January 21, 2021."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt",
+          "text": "VERBATIM EXCERPT (25 words; Port's own prose from a free full-text essay; two short, non-contiguous phrases are joined by an ellipsis.)\nBut there is an earlier date in modern German history that may provide a more appropriate analogy … a second chance for the Weimar Republic itself.\n\nREADING NOTE\nRather than reaching automatically for the Beer Hall Putsch or the Reichstag fire, Port turns to the 1922 assassination of Walther Rathenau. He asks how a democracy can respond when political violence provokes a public backlash that strengthens democratic institutions instead of destroying them. The piece is written as a historical comparison, not a claim that the United States and Weimar Germany are identical."
+        }
+      ],
+      "leather": "#31545a",
+      "excerptStatus": "Port's own prose from a free full-text essay; two short, non-contiguous phrases are joined by an ellipsis.",
+      "verbatimExcerpt": "But there is an earlier date in modern German history that may provide a more appropriate analogy … a second chance for the Weimar Republic itself.",
+      "excerptType": "Port's own prose from a free full-text essay; two short, non-contiguous phrases are joined by an ellipsis.",
+      "readingNote": "Rather than reaching automatically for the Beer Hall Putsch or the Reichstag fire, Port turns to the 1922 assassination of Walther Rathenau. He asks how a democracy can respond when political violence provokes a public backlash that strengthens democratic institutions instead of destroying them. The piece is written as a historical comparison, not a claim that the United States and Weimar Germany are identical.",
+      "excerptWordCount": 25
+    },
+    {
+      "title": "Asia's Auschwitz",
+      "author": "Andrew I. Port",
+      "kind": "book excerpt / essay",
+      "year": "May 22, 2023",
+      "about": "An excerpt from Never Again about West German discussion of the Khmer Rouge’s crimes and the shifting public meaning of the Holocaust.",
+      "source": "https://publicseminar.org/essays/asias-auschwitz/",
+      "access": "Free full text of an excerpt from Never Again; not the complete book.",
+      "read": [
+        {
+          "label": "Public Seminar — full excerpt",
+          "url": "https://publicseminar.org/essays/asias-auschwitz/",
+          "note": "Free excerpt from Never Again, May 22, 2023."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Reading preview (original summary, not a second quotation)",
+          "text": "VERBATIM EXCERPT (21 words; Port's own prose from a freely available excerpt of Never Again; two short phrases are joined by an ellipsis.)\n“Whatever its stylistic or pedagogical demerits, Holocaust marked an important shift in the way West Germans related to the Nazi genocide.”\n\nREADING NOTE\nThis is the best free taste of Never Again. Port follows West German reactions to the Khmer Rouge and shows how the 1979 television broadcast of the American miniseries Holocaust changed the emotional vocabulary with which many Germans understood Nazi crimes. The striking method is to connect diplomatic language, journalism, television, public opinion, and policy rather than treating memory as something that changes only in academic debate."
+        }
+      ],
+      "leather": "#60414d",
+      "excerptStatus": "Port's own prose from a freely available excerpt of Never Again; two short phrases are joined by an ellipsis.",
+      "verbatimExcerpt": "Whatever its stylistic or pedagogical demerits, Holocaust marked an important shift in the way West Germans related to the Nazi genocide.",
+      "excerptType": "Port's own prose from a freely available excerpt of Never Again; two short phrases are joined by an ellipsis.",
+      "readingNote": "This is the best free taste of Never Again. Port follows West German reactions to the Khmer Rouge and shows how the 1979 television broadcast of the American miniseries Holocaust changed the emotional vocabulary with which many Germans understood Nazi crimes. The striking method is to connect diplomatic language, journalism, television, public opinion, and policy rather than treating memory as something that changes only in academic debate.",
+      "excerptWordCount": 21
+    },
+    {
+      "title": "The Wrath of Moses, or The Shadow Side of German Memory Culture",
+      "author": "Andrew I. Port",
+      "kind": "essay",
+      "year": "June 2021",
+      "about": "Port’s contribution to the public debate over Holocaust remembrance, the limits of German memory culture, and the arguments surrounding Dirk Moses’s “German Catechism.”",
+      "source": "https://newfascismsyllabus.com/wp-content/uploads/2021/08/The-Catechism-Debate.pdf",
+      "access": "Free PDF in the multi-author Catechism Debate collection. Port’s essay begins on PDF page 46 (printed page 44); search the PDF by title.",
+      "read": [
+        {
+          "label": "New Fascism Syllabus — The Catechism Debate (free PDF)",
+          "url": "https://newfascismsyllabus.com/wp-content/uploads/2021/08/The-Catechism-Debate.pdf",
+          "note": "Port’s essay is titled “The Wrath of Moses” and begins around PDF page 46."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt",
+          "text": "VERBATIM EXCERPT (19 words; Port's own prose from his contribution to the free multi-author Catechism Debate PDF; two short phrases are joined by an ellipsis.)\nThe poor Germans: damned if they don’t, damned if they do … The thrust of Moses’s arguments seems eminently reasonable.\n\nREADING NOTE\nPort enters the argument over the limits and contradictions of German Holocaust memory. He takes the substance of the criticism seriously while objecting to polemical framing that can make a difficult argument harder to assess. The piece is especially useful alongside his Gaza essay: read the two together to see how he approaches public controversies over remembrance, antisemitism, colonial history, and Israel/Palestine."
+        }
+      ],
+      "leather": "#39465b",
+      "excerptStatus": "Port's own prose from his contribution to the free multi-author Catechism Debate PDF; two short phrases are joined by an ellipsis.",
+      "verbatimExcerpt": "The poor Germans: damned if they don’t, damned if they do … The thrust of Moses’s arguments seems eminently reasonable.",
+      "excerptType": "Port's own prose from his contribution to the free multi-author Catechism Debate PDF; two short phrases are joined by an ellipsis.",
+      "readingNote": "Port enters the argument over the limits and contradictions of German Holocaust memory. He takes the substance of the criticism seriously while objecting to polemical framing that can make a difficult argument harder to assess. The piece is especially useful alongside his Gaza essay: read the two together to see how he approaches public controversies over remembrance, antisemitism, colonial history, and Israel/Palestine.",
+      "excerptWordCount": 19
+    },
+    {
+      "title": "'Never Again Auschwitz' or 'Never Again War'? An Interview with Andrew I. Port",
+      "author": "Jonathon Catlin and Andrew I. Port",
+      "kind": "interview",
+      "year": "May 2, 2023",
+      "about": "A long-form interview about the central dilemma of Never Again: whether Holocaust memory should lead Germany toward intervention to prevent genocide or toward military restraint.",
+      "source": "https://jhiblog.org/2023/05/02/never-again-auschwitz-or-never-again-war-an-interview-with-andrew-i-port/",
+      "access": "Free full-text interview at the Journal of the History of Ideas Blog; an author-uploaded copy is also listed on Academia.edu.",
+      "read": [
+        {
+          "label": "Journal of the History of Ideas Blog — full interview",
+          "url": "https://jhiblog.org/2023/05/02/never-again-auschwitz-or-never-again-war-an-interview-with-andrew-i-port/",
+          "note": "Free full text, May 2, 2023."
+        },
+        {
+          "label": "Academia.edu — interview copy",
+          "url": "https://www.academia.edu/101798488/_Never_Again_Auschwitz_or_Never_Again_War_An_Interview_with_Andrew_I_Port",
+          "note": "Author-uploaded copy of the interview."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from Port’s answer",
+          "text": "VERBATIM EXCERPT (11 words; A short direct answer attributed to Port in a free written interview.)\nMost striking to me was the fungible quality of that history.\n\nREADING NOTE\nThe interview explores the central dilemma of Never Again and the ways in which Holocaust memory can be mobilized to support different, even opposing, foreign-policy positions. This short line signals one of Port's concerns: historical memory is not a fixed instruction manual; people can adapt it to different political purposes. The original interview page was intermittently inaccessible during this revision, so use the linked source for the full context."
+        }
+      ],
+      "leather": "#243b53",
+      "excerptStatus": "A short direct answer attributed to Port in a free written interview.",
+      "verbatimExcerpt": "Most striking to me was the fungible quality of that history.",
+      "excerptType": "A short direct answer attributed to Port in a free written interview.",
+      "readingNote": "The interview explores the central dilemma of Never Again and the ways in which Holocaust memory can be mobilized to support different, even opposing, foreign-policy positions. This short line signals one of Port's concerns: historical memory is not a fixed instruction manual; people can adapt it to different political purposes. The original interview page was intermittently inaccessible during this revision, so use the linked source for the full context.",
+      "excerptWordCount": 11
+    },
+    {
+      "title": "Rethinking Regime Stability: The Life Stories of 'Loyal' East German Activists in the Early German Democratic Republic",
+      "author": "Andrew I. Port",
+      "kind": "journal article",
+      "year": "2017",
+      "about": "An article using workers’ life stories from the early GDR to explain how ordinary support, self-interest, and workplace politics contributed to the durability of a regime that many people disliked.",
+      "source": "https://doi.org/10.1515/jbwg-2017-0014",
+      "access": "Open-access publisher article. RePEc provides a direct full-text download with no download restriction.",
+      "read": [
+        {
+          "label": "RePEc — abstract and full-text download",
+          "url": "https://ideas.repec.org/a/bpj/jbwige/v58y2017i2p367-412n3.html",
+          "note": "Open access; publisher download link is listed."
+        },
+        {
+          "label": "De Gruyter — journal issue",
+          "url": "https://www.degruyterbrill.com/journal/key/jbwg/58/2/html",
+          "note": "Official journal issue and article listing."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from the article abstract",
+          "text": "VERBATIM EXCERPT (20 words; Port's article abstract, reproduced on RePEc; 20 words.)\nTheir early support of the SED state and its economic goals ensured the longer-term stability of a largely unloved regime.\n\nREADING NOTE\nThe article uses short autobiographical “life stories” collected from roughly 370 workers at the Maxhütte steel mill in the early 1950s. Those records help Port recover the motives and political behavior of people who were neither obvious dissidents nor simple ideological loyalists. It is a good example of his bottom-up method: regime durability is explained through ordinary people's work, aspirations, and practical accommodation."
+        }
+      ],
+      "leather": "#5a3b2e",
+      "excerptStatus": "Port's article abstract, reproduced on RePEc; 20 words.",
+      "verbatimExcerpt": "Their early support of the SED state and its economic goals ensured the longer-term stability of a largely unloved regime.",
+      "excerptType": "Port's article abstract, reproduced on RePEc; 20 words.",
+      "readingNote": "The article uses short autobiographical “life stories” collected from roughly 370 workers at the Maxhütte steel mill in the early 1950s. Those records help Port recover the motives and political behavior of people who were neither obvious dissidents nor simple ideological loyalists. It is a good example of his bottom-up method: regime durability is explained through ordinary people's work, aspirations, and practical accommodation.",
+      "excerptWordCount": 20
+    },
+    {
+      "title": "Love, Lust, and Lies under Communism: Family Values and Adulterous Liaisons in Early East Germany",
+      "author": "Andrew I. Port",
+      "kind": "journal article",
+      "year": "2011",
+      "about": "A social history of adultery and party intervention in the private lives of early East Germans.",
+      "source": "https://www.cambridge.org/core/journals/central-european-history/article/abs/love-lust-and-lies-under-communism-family-values-and-adulterous-liaisons-in-early-east-germany/7E6A54DB9E46E47BF5A27E2A526EB562",
+      "access": "Cambridge provides the title, abstract, and opening extract for free. The complete article generally requires institutional access, a subscription, or purchase.",
+      "read": [
+        {
+          "label": "Cambridge Core — abstract and opening extract",
+          "url": "https://www.cambridge.org/core/journals/central-european-history/article/abs/love-lust-and-lies-under-communism-family-values-and-adulterous-liaisons-in-early-east-germany/7E6A54DB9E46E47BF5A27E2A526EB562",
+          "note": "Free extract; full text access may be restricted."
+        }
+      ],
+      "purchase": [
+        {
+          "label": "Cambridge Core access options",
+          "url": "https://www.cambridge.org/core/journals/central-european-history/article/abs/love-lust-and-lies-under-communism-family-values-and-adulterous-liaisons-in-early-east-germany/7E6A54DB9E46E47BF5A27E2A526EB562"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from the opening extract",
+          "text": "VERBATIM EXCERPT (25 words; Port's own opening prose from the free Cambridge Core extract.)\nAccording to a joke that made the rounds in the former Soviet Union, women from different countries held on to their husbands in different ways:\n\nREADING NOTE\nThe joke is a deliberately sharp entry into a serious subject: how party officials reached into members' marriages and private relationships in early East Germany. Port studies adultery, family expectations, and the ways local functionaries became involved in domestic disputes. It is social history with an arresting opening, showing how political power could enter intimate life."
+        }
+      ],
+      "leather": "#384f3a",
+      "excerptStatus": "Port's own opening prose from the free Cambridge Core extract.",
+      "verbatimExcerpt": "According to a joke that made the rounds in the former Soviet Union, women from different countries held on to their husbands in different ways:",
+      "excerptType": "Port's own opening prose from the free Cambridge Core extract.",
+      "readingNote": "The joke is a deliberately sharp entry into a serious subject: how party officials reached into members' marriages and private relationships in early East Germany. Port studies adultery, family expectations, and the ways local functionaries became involved in domestic disputes. It is social history with an arresting opening, showing how political power could enter intimate life.",
+      "excerptWordCount": 25
+    },
+    {
+      "title": "Courting China, Condemning China: East and West German Cold War Diplomacy in the Shadow of the Cambodian Genocide",
+      "author": "Andrew I. Port",
+      "kind": "journal article",
+      "year": "2015",
+      "about": "An article on how East and West German diplomacy toward Cambodia was shaped by Cold War priorities, economic interests, and competing relationships with China.",
+      "source": "https://doi.org/10.1093/gerhis/ghv102",
+      "access": "The abstract and bibliographic details are free. Full text generally requires Oxford Academic access, a library subscription, or purchase.",
+      "read": [
+        {
+          "label": "Oxford Academic — article and abstract",
+          "url": "https://doi.org/10.1093/gerhis/ghv102",
+          "note": "Abstract free; full text may be restricted."
+        }
+      ],
+      "leather": "#4a355f",
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from the article abstract",
+          "text": "VERBATIM EXCERPT (24 words; Port's article abstract on the Oxford Academic platform; the ellipsis marks the continuation of the sentence.)\nAfter the overthrow of Pol Pot and the genocidal Khmer Rouge in early 1979, a major international dispute erupted over who had the right…\n\nREADING NOTE\nThis article compares the two German states' positions after Vietnam overthrew the Khmer Rouge. The contrast is provocative: East Germany recognized the new Vietnamese-backed government, while West Germany supported the Khmer Rouge's claim to represent Cambodia. Port uses archival evidence, contemporary media, interviews, and documentary films to show how Cold War alignment and economic interests could outweigh the human-rights language both states publicly claimed."
+        }
+      ],
+      "excerptStatus": "Port's article abstract on the Oxford Academic platform; the ellipsis marks the continuation of the sentence.",
+      "purchase": [
+        {
+          "label": "Oxford Academic — access and purchase options",
+          "url": "https://doi.org/10.1093/gerhis/ghv102"
+        }
+      ],
+      "verbatimExcerpt": "After the overthrow of Pol Pot and the genocidal Khmer Rouge in early 1979, a major international dispute erupted over who had the right…",
+      "excerptType": "Port's article abstract on the Oxford Academic platform; the ellipsis marks the continuation of the sentence.",
+      "readingNote": "This article compares the two German states' positions after Vietnam overthrew the Khmer Rouge. The contrast is provocative: East Germany recognized the new Vietnamese-backed government, while West Germany supported the Khmer Rouge's claim to represent Cambodia. Port uses archival evidence, contemporary media, interviews, and documentary films to show how Cold War alignment and economic interests could outweigh the human-rights language both states publicly claimed.",
+      "excerptWordCount": 24
+    },
+    {
+      "title": "When Workers Rumbled: The Wismut Upheaval of August 1951 in East Germany",
+      "author": "Andrew I. Port",
+      "kind": "journal article",
+      "year": "1997",
+      "about": "A microhistory of the 1951 Wismut miner upheaval in East Germany, showing how local protest, workplace conditions, and state responses shaped the early GDR.",
+      "source": "https://doi.org/10.1080/03071029708567997",
+      "access": "The publisher provides article details and a first-page preview. An Academia.edu page lists a scan bearing JSTOR’s copyright and terms notice, so it should not be treated as a confirmed authorized free copy. A library or publisher access may be needed for the full article.",
+      "read": [
+        {
+          "label": "Taylor & Francis — article record and access options",
+          "url": "https://doi.org/10.1080/03071029708567997",
+          "note": "Publisher record; complete article may require access."
+        },
+        {
+          "label": "Academia.edu — discovery record",
+          "url": "https://www.academia.edu/758731/When_workers_rumbled_the_Wismut_upheaval_of_August_1951_in_East_Germany",
+          "note": "Lists a copy, but the page reproduces JSTOR’s copyright/terms notice; rights status is unclear."
+        }
+      ],
+      "leather": "#67512c",
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from the article opening",
+          "text": "VERBATIM EXCERPT (25 words; Port's own narration from the article's opening page; the sentence describes a contemporary letter about the 1951 Wismut upheaval.)\nShe was describing events, prompted by the arrest there of several uranium miners, which culminated in the storming of the local prison and police precinct.\n\nREADING NOTE\nThis microhistory reconstructs a little-known 1951 miners' uprising in the uranium-producing region of East Germany, well before the better-known 1953 uprising. Port connects the immediate clash with housing shortages, harsh working conditions, resentment toward police, and the state's need to keep uranium production running. The result shows how protest could force concessions even within an authoritarian system."
+        }
+      ],
+      "excerptStatus": "Port's own narration from the article's opening page; the sentence describes a contemporary letter about the 1951 Wismut upheaval.",
+      "purchase": [
+        {
+          "label": "Taylor & Francis — access and purchase options",
+          "url": "https://doi.org/10.1080/03071029708567997"
+        }
+      ],
+      "verbatimExcerpt": "She was describing events, prompted by the arrest there of several uranium miners, which culminated in the storming of the local prison and police precinct.",
+      "excerptType": "Port's own narration from the article's opening page; the sentence describes a contemporary letter about the 1951 Wismut upheaval.",
+      "readingNote": "This microhistory reconstructs a little-known 1951 miners' uprising in the uranium-producing region of East Germany, well before the better-known 1953 uprising. Port connects the immediate clash with housing shortages, harsh working conditions, resentment toward police, and the state's need to keep uranium production running. The result shows how protest could force concessions even within an authoritarian system.",
+      "excerptWordCount": 25
+    },
+    {
+      "title": "History from Below, the History of Everyday Life, and Microhistory",
+      "author": "Andrew I. Port",
+      "kind": "encyclopedia essay",
+      "year": "2015",
+      "about": "An accessible conceptual overview of people’s history, everyday-life history, and microhistory, with emphasis on ordinary people and small-scale evidence.",
+      "source": "https://doi.org/10.1016/B978-0-08-097086-8.62156-6",
+      "access": "A full-text PDF is listed on ResearchGate as content uploaded by Andrew Port. ResearchGate may require sign-in; check the rights and access terms displayed on the page. The DOI links to the publisher record.",
+      "read": [
+        {
+          "label": "ResearchGate — author-uploaded full text",
+          "url": "https://www.researchgate.net/publication/304194393_History_from_Below_the_History_of_Everyday_Life_and_Microhistory",
+          "note": "Full-text PDF listed as uploaded by Andrew Port; sign-in may be required."
+        },
+        {
+          "label": "Elsevier / DOI record",
+          "url": "https://doi.org/10.1016/B978-0-08-097086-8.62156-6",
+          "note": "Publisher record."
+        }
+      ],
+      "leather": "#31545a",
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from the author-uploaded text",
+          "text": "VERBATIM EXCERPT (21 words; Port's own abstract, reproduced with an author-uploaded full-text record on ResearchGate.)\nPeople’s history focuses on the lives of ordinary people, with an eye to their struggles, everyday practices, beliefs, values, and mentalities.\n\nREADING NOTE\nA compact guide to three related approaches: history from below, the history of everyday life (Alltagsgeschichte), and microhistory. Port explains how reducing the scale—from institutions and national trends to an individual, community, or event—can reveal agency, identity, and lived experience that large-scale narratives miss. The linked page lists an author-uploaded PDF, although ResearchGate sign-in and its rights notices may apply."
+        }
+      ],
+      "excerptStatus": "Port's own abstract, reproduced with an author-uploaded full-text record on ResearchGate.",
+      "purchase": [
+        {
+          "label": "Elsevier / DOI — publisher access options",
+          "url": "https://doi.org/10.1016/B978-0-08-097086-8.62156-6"
+        }
+      ],
+      "verbatimExcerpt": "People’s history focuses on the lives of ordinary people, with an eye to their struggles, everyday practices, beliefs, values, and mentalities.",
+      "excerptType": "Port's own abstract, reproduced with an author-uploaded full-text record on ResearchGate.",
+      "readingNote": "A compact guide to three related approaches: history from below, the history of everyday life (Alltagsgeschichte), and microhistory. Port explains how reducing the scale—from institutions and national trends to an individual, community, or event—can reveal agency, identity, and lived experience that large-scale narratives miss. The linked page lists an author-uploaded PDF, although ResearchGate sign-in and its rights notices may apply.",
+      "excerptWordCount": 21
+    },
+    {
+      "title": "Holocaust Scholarship and Politics in the Public Sphere: Reexamining the Causes, Consequences, and Controversy of the Historikerstreit and the Goldhagen Debate",
+      "author": "Andrew I. Port (introduction and commentary), with forum contributors",
+      "kind": "journal forum / introduction",
+      "year": "2017",
+      "about": "A scholarly forum edited and introduced by Port, revisiting the Historikerstreit and the Goldhagen debate as contests over historical scholarship, public memory, and politics.",
+      "source": "https://www.cambridge.org/core/journals/central-european-history/article/holocaust-scholarship-and-politics-in-the-public-sphere-reexamining-the-causes-consequences-and-controversy-of-the-historikerstreit-and-the-goldhagen-debate/425284F6597A9A75A1B001DB674705E6",
+      "access": "The Cambridge Core page currently exposes the full forum text in HTML. Access arrangements can change; university or public-library access is another route.",
+      "read": [
+        {
+          "label": "Cambridge Core — full forum page",
+          "url": "https://www.cambridge.org/core/journals/central-european-history/article/holocaust-scholarship-and-politics-in-the-public-sphere-reexamining-the-causes-consequences-and-controversy-of-the-historikerstreit-and-the-goldhagen-debate/425284F6597A9A75A1B001DB674705E6",
+          "note": "Includes Port’s introduction and the forum contributions."
+        },
+        {
+          "label": "Cambridge Core blog — overview of the forum",
+          "url": "https://www.cambridge.org/core/blog/2017/10/10/ccc-50-3/",
+          "note": "Free overview of the scholarly exchange."
+        }
+      ],
+      "leather": "#60414d",
+      "chapters": [
+        {
+          "title": "Verbatim excerpt from Port’s introduction",
+          "text": "VERBATIM EXCERPT (22 words; Port's own opening prose from a free Cambridge Core forum introduction.)\nLast year marked the thirtieth anniversary of the so-called Historikerstreit (historians’ quarrel), as well as the twentieth anniversary of the lively debate.\n\nREADING NOTE\nThis introduction sets up a forum on two major public controversies over Holocaust history: the Historikerstreit and the debate around Daniel Goldhagen's Hitler's Willing Executioners. Port explains why these arguments mattered beyond specialist scholarship: they concerned the moral and political self-understanding of the Federal Republic. The linked Cambridge page includes the forum's text and contributions."
+        }
+      ],
+      "excerptStatus": "Port's own opening prose from a free Cambridge Core forum introduction.",
+      "verbatimExcerpt": "Last year marked the thirtieth anniversary of the so-called Historikerstreit (historians’ quarrel), as well as the twentieth anniversary of the lively debate.",
+      "excerptType": "Port's own opening prose from a free Cambridge Core forum introduction.",
+      "readingNote": "This introduction sets up a forum on two major public controversies over Holocaust history: the Historikerstreit and the debate around Daniel Goldhagen's Hitler's Willing Executioners. Port explains why these arguments mattered beyond specialist scholarship: they concerned the moral and political self-understanding of the Federal Republic. The linked Cambridge page includes the forum's text and contributions.",
+      "excerptWordCount": 22
+    },
+    {
+      "title": "Ostalgie, Anglo-American-Style",
+      "author": "Andrew I. Port",
+      "kind": "book chapter / essay",
+      "year": "2024",
+      "about": "A chapter on Ostalgie, or nostalgia for East Germany, in the 2024 Jahrbuch Deutsche Einheit.",
+      "source": "https://wayne.academia.edu/AndrewPort/CurriculumVitae",
+      "access": "Port’s CV and the 2024 yearbook contents verify the chapter and its pages (113–129). I did not locate a confirmed legal free full text.",
+      "read": [
+        {
+          "label": "H-Soz-Kult — 2024 Jahrbuch Deutsche Einheit contents",
+          "url": "https://www.hsozkult.de/journal/id/z6ann-145772",
+          "note": "Lists Port’s contribution, “Ostalgie, Anglo-American Style,” pp. 113–129."
+        },
+        {
+          "label": "Andrew I. Port — CV and bibliography",
+          "url": "https://wayne.academia.edu/AndrewPort/CurriculumVitae",
+          "note": "Bibliographic confirmation."
+        }
+      ],
+      "leather": "#39465b",
+      "chapters": [
+        {
+          "title": "Reading preview (original note; no verified verbatim excerpt)",
+          "text": "VERBATIM EXCERPT\nNo verified verbatim excerpt or free full text located.\n\nREADING NOTE\nThis chapter considers Ostalgie—nostalgia for East Germany—through an Anglo-American lens. The title suggests an inquiry into how the former GDR is remembered and represented outside Germany, rather than treating nostalgia as a uniquely German phenomenon. The yearbook contents and Port's CV verify the bibliographic entry, but I have not located a lawful full-text copy or a source passage suitable for quotation."
+        }
+      ],
+      "excerptStatus": "No verified verbatim excerpt or free full text located.",
+      "library": [
+        {
+          "label": "WorldCat — locate a library copy of Jahrbuch Deutsche Einheit",
+          "url": "https://search.worldcat.org/search?q=Jahrbuch+Deutsche+Einheit+2024"
+        }
+      ],
+      "verbatimExcerpt": "",
+      "excerptType": "No verified verbatim excerpt or free full text located.",
+      "readingNote": "This chapter considers Ostalgie—nostalgia for East Germany—through an Anglo-American lens. The title suggests an inquiry into how the former GDR is remembered and represented outside Germany, rather than treating nostalgia as a uniquely German phenomenon. The yearbook contents and Port's CV verify the bibliographic entry, but I have not located a lawful full-text copy or a source passage suitable for quotation.",
+      "excerptWordCount": 0
+    },
+    {
+      "title": "Letter from the Editor: So Long, and Thanks for All the Fish",
+      "author": "Andrew I. Port",
+      "kind": "editorial essay",
+      "year": "2019",
+      "about": "Port’s last editorial as editor-in-chief of Central European History, reflecting on the journal’s development and the changing practice of German and Central European history.",
+      "source": "https://www.academia.edu/39736091/Central_European_History_June_2019_Letter_from_the_Editor_So_Long_and_Thanks_for_All_the_Fish",
+      "access": "The full HTML text is publicly readable on Cambridge Core.",
+      "read": [
+        {
+          "label": "Cambridge Core — full editorial",
+          "url": "https://www.cambridge.org/core/journals/central-european-history/article/letter-from-the-editor-so-long-and-thanks-for-all-the-fish/A6E93FD634A2240877DAFA4665135E1E",
+          "note": "Free full HTML text."
+        },
+        {
+          "label": "JSTOR — issue contents",
+          "url": "https://www.jstor.org/stable/e26733020",
+          "note": "Issue record and table of contents."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Verbatim excerpt",
+          "text": "VERBATIM EXCERPT (25 words; Port's own prose from a free full-text editorial in Central European History.)\nIt is only fitting that, in my last issue, I take stock once again, this time of the journal’s trajectory over the past five years.\n\nREADING NOTE\nPort's farewell editorial looks back on his tenure as editor of Central European History and the directions the field had taken. It is part professional stocktaking, part reflection on how the journal's subject matter broadened into social and cultural history, gender and sexuality, memory, migration, colonialism, diplomacy, and everyday life. The tone is more personal and lightly wry than his research articles."
+        }
+      ],
+      "leather": "#243b53",
+      "excerptStatus": "Port's own prose from a free full-text editorial in Central European History.",
+      "verbatimExcerpt": "It is only fitting that, in my last issue, I take stock once again, this time of the journal’s trajectory over the past five years.",
+      "excerptType": "Port's own prose from a free full-text editorial in Central European History.",
+      "readingNote": "Port's farewell editorial looks back on his tenure as editor of Central European History and the directions the field had taken. It is part professional stocktaking, part reflection on how the journal's subject matter broadened into social and cultural history, gender and sexuality, memory, migration, colonialism, diplomacy, and everyday life. The tone is more personal and lightly wry than his research articles.",
+      "excerptWordCount": 25
+    },
+    {
+      "title": "Norbert Frei, Im Namen der Deutschen. Die Bundespräsidenten und die NS-Vergangenheit — book review",
+      "author": "Andrew I. Port",
+      "kind": "book review",
+      "year": "December 1, 2025",
+      "about": "A German-language review of Norbert Frei’s study of the West German federal presidents and their relationship to the Nazi past.",
+      "source": "https://doi.org/10.1515/hzhz-2025-1349",
+      "access": "Open-access full review at De Gruyter Brill; the review is in German.",
+      "read": [
+        {
+          "label": "De Gruyter Brill — open-access full review",
+          "url": "https://doi.org/10.1515/hzhz-2025-1349",
+          "note": "Free full text, published December 1, 2025."
+        }
+      ],
+      "leather": "#5a3b2e",
+      "chapters": [
+        {
+          "title": "Verbatim excerpt (German)",
+          "text": "VERBATIM EXCERPT (20 words; Port's own German-language prose from a free open-access book review.)\nDie Rede schlug ein wie eine Bombe und war indirekt ein Grund für den ein Jahr später ausbrechenden berüchtigten Historikerstreit.\n\nREADING NOTE\nA German-language review of Norbert Frei's study of the West German federal presidents and their handling of the Nazi past. Port considers speeches, public reactions, presidential advisers, personal biographies, and the way earlier formulations can acquire different meanings in later political circumstances. This is a review by Port, not a book he authored."
+        }
+      ],
+      "excerptStatus": "Port's own German-language prose from a free open-access book review.",
+      "verbatimExcerpt": "Die Rede schlug ein wie eine Bombe und war indirekt ein Grund für den ein Jahr später ausbrechenden berüchtigten Historikerstreit.",
+      "excerptType": "Port's own German-language prose from a free open-access book review.",
+      "readingNote": "A German-language review of Norbert Frei's study of the West German federal presidents and their handling of the Nazi past. Port considers speeches, public reactions, presidential advisers, personal biographies, and the way earlier formulations can acquire different meanings in later political circumstances. This is a review by Port, not a book he authored.",
+      "excerptWordCount": 20
+    },
+    {
+      "title": "'Never Again' — New Books Network interview",
+      "author": "Andrew I. Port (interviewee)",
+      "kind": "podcast interview",
+      "year": "January 11, 2026",
+      "about": "An audio conversation about Never Again and the dilemmas of German memory, genocide prevention, and the use of military force after the Holocaust.",
+      "source": "https://newbooksnetwork.com/never-again",
+      "access": "Free audio episode and show notes; no written transcript excerpt was verified.",
+      "read": [
+        {
+          "label": "New Books Network — listen to the interview",
+          "url": "https://newbooksnetwork.com/never-again",
+          "note": "Free audio episode, January 11, 2026."
+        }
+      ],
+      "leather": "#384f3a",
+      "chapters": [
+        {
+          "title": "Listening preview (original summary; no transcript excerpt verified)",
+          "text": "VERBATIM EXCERPT\nNo verified transcript excerpt; the accompanying summary is the podcast publisher's description, not Port's verbatim speech.\n\nREADING NOTE\nA free audio interview about Never Again. The episode description lays out the book's central dilemma—whether “never again” meant preventing genocide abroad or avoiding a return to German militarism—and previews Port's comparisons of Cambodia, Bosnia, and Rwanda. Listen to the episode for his spoken explanation; the text in this library is an original listening guide, not a transcript."
+        }
+      ],
+      "excerptStatus": "No verified transcript excerpt; the accompanying summary is the podcast publisher's description, not Port's verbatim speech.",
+      "verbatimExcerpt": "",
+      "excerptType": "No verified transcript excerpt; the accompanying summary is the podcast publisher's description, not Port's verbatim speech.",
+      "readingNote": "A free audio interview about Never Again. The episode description lays out the book's central dilemma—whether “never again” meant preventing genocide abroad or avoiding a return to German militarism—and previews Port's comparisons of Cambodia, Bosnia, and Rwanda. Listen to the episode for his spoken explanation; the text in this library is an original listening guide, not a transcript.",
+      "excerptWordCount": 0
+    },
+    {
+      "title": "Germany — New Books Network interview",
+      "author": "Andrew I. Port (interviewee)",
+      "kind": "podcast interview",
+      "year": "March 22, 2026",
+      "about": "An audio conversation about Port’s 2025 book Germany and the intertwined histories of East and West Germany since 1945.",
+      "source": "https://newbooksnetwork.com/germany",
+      "access": "Free audio episode and show notes; no written transcript excerpt was verified.",
+      "read": [
+        {
+          "label": "New Books Network — listen to the interview",
+          "url": "https://newbooksnetwork.com/germany",
+          "note": "Free audio episode, March 22, 2026."
+        }
+      ],
+      "leather": "#4a355f",
+      "chapters": [
+        {
+          "title": "Listening preview (original summary; no transcript excerpt verified)",
+          "text": "VERBATIM EXCERPT\nNo verified transcript excerpt; the accompanying summary is the podcast publisher's description, not Port's verbatim speech.\n\nREADING NOTE\nA free audio interview about Germany. Port discusses the book's approach to postwar history, particularly why East and West Germany are more revealing when traced in tandem. The episode is the best available way in this collection to hear him introduce the book directly; the short written note here is an original guide, not a transcript."
+        }
+      ],
+      "excerptStatus": "No verified transcript excerpt; the accompanying summary is the podcast publisher's description, not Port's verbatim speech.",
+      "verbatimExcerpt": "",
+      "excerptType": "No verified transcript excerpt; the accompanying summary is the podcast publisher's description, not Port's verbatim speech.",
+      "readingNote": "A free audio interview about Germany. Port discusses the book's approach to postwar history, particularly why East and West Germany are more revealing when traced in tandem. The episode is the best available way in this collection to hear him introduce the book directly; the short written note here is an original guide, not a transcript.",
+      "excerptWordCount": 0
+    },
+    {
+      "title": "Never Again: Germans and Genocide After the Holocaust — Public Lecture",
+      "author": "Andrew I. Port",
+      "kind": "lecture",
+      "year": "February 8, 2024",
+      "about": "A public lecture at USC Dornsife on how Holocaust memory shaped German responses to the genocides in Cambodia, Bosnia, and Rwanda.",
+      "source": "https://dornsife.usc.edu/cagr/2024/02/08/never-again-germans-and-genocide-after-the-holocaust/",
+      "access": "Free public lecture video hosted on YouTube; the USC event page supplies context and a written overview, not a full transcript.",
+      "read": [
+        {
+          "label": "USC Dornsife — event page and overview",
+          "url": "https://dornsife.usc.edu/cagr/2024/02/08/never-again-germans-and-genocide-after-the-holocaust/",
+          "note": "Free event page with Port's lecture description and a YouTube video."
+        },
+        {
+          "label": "YouTube — full public lecture",
+          "url": "https://www.youtube.com/watch?v=_N7SFtifqOM",
+          "note": "Free video of Port's February 8, 2024 public lecture."
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Listening preview",
+          "text": "LISTENING PREVIEW\nThis lecture starts from the gap between remembering the Holocaust and deciding what to do when genocide happens elsewhere. Port frames Germany's policy choices through the competing imperatives of military restraint and intervention to protect victims. It is a useful companion to the book and the free written excerpt “Asia’s Auschwitz.”\n\nThis is an original listening guide, not a verbatim transcript."
+        }
+      ],
+      "verbatimExcerpt": "",
+      "excerptType": "No verified transcript excerpt; video is freely available.",
+      "readingNote": "A public lecture that lets readers hear Port develop the central question of Never Again in his own voice.",
+      "excerptWordCount": 0,
+      "leather": "#4f4262"
+    }
+  ],
+  "notes": [
+    "This is a curated selection of 21 books, essays, articles, interviews, reviews, and one public lecture; it is not a complete bibliography. Port’s CV lists additional articles, chapters, reviews, edited work, and translated publications.",
+    "Verbatim samples are expanded where actual source text could be verified. This library uses a conservative editing limit of no more than 25 quoted words from any one source. That is a practical collection rule, not a legal definition or a guarantee that any particular quotation is fair use.",
+    "Copyright fair use is context-specific; there is no universal statutory word-count allowance. All reading and listening notes are original summaries written for this library, not quotations from Port.",
+    "Each sample identifies whether it is Port’s own prose, an abstract, publisher copy, or material quoted within an article. Publisher descriptions and front-matter blurbs are never passed off as passages from the book itself.",
+    "Where more than one library entry relates to the same source text, quotations are not repeated across entries. The Never Again book entry points readers to the separate Asia’s Auschwitz excerpt rather than duplicating its quotation.",
+    "An abstract, opening extract, preview, podcast, or lecture is not the same as a free complete book or article. Access status can change; check the linked publisher or library page.",
+    "A co-edited volume is marked as such; it should not be mistaken for a solo-authored book.",
+    "Port’s first book also appeared in German as Die rätselhafte Stabilität der DDR. Arbeit und Alltag im sozialistischen Deutschland (Ch. Links, 2010; Bundeszentrale für politische Bildung editions, 2011/2012). A confirmed free complete online edition was not located.",
+    "Port’s CV and other bibliographic records list Beyond Germany: The Holocaust and Its Impact and a Holocaust Studies special issue, Holocaust Semantics: The Persistence of Nazi Language and Tropes, as forthcoming. No current publisher record confirming publication was found, so they are not presented as available books here."
+  ],
+  "bibliography": "https://wayne.academia.edu/AndrewPort/CurriculumVitae",
+  "bibliographyNote": "Andrew I. Port’s CV is the principal bibliography source. Use the linked CV for additional publications not included in this curated reading shelf.",
+  "excerptGuide": {
+    "verbatim": "Exact source wording, quoted briefly. Each sample states whether it is Port’s own prose, an abstract, publisher description, a historical document quoted by Port, or another source type.",
+    "readingNotes": "Original summaries and reading impressions written for this library; they are not quotations.",
+    "accessLabels": "Free full text, free excerpt/preview, audio/video, library access, and purchase options are distinguished. A preview is never presented as the complete work.",
+    "copyrightNote": "The library uses a conservative limit of 25 quoted words per source as an editorial constraint. This is not a legal safe harbor; fair use depends on context and the applicable factors."
+  }
+}
